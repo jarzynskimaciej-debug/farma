@@ -3641,9 +3641,11 @@ function trybSerwera() {
   const kod = kodOk(Q.get('kod')) || 'FARMA', slot = clamp(parseInt(Q.get('slot') || '1', 10) || 1, 1, 5);
   document.title = 'Farma SERWER ' + kod;
   // ten sam świat nie może działać w dwóch oknach naraz (nadpisywałyby sobie zapis)
-  const zamek = 'farma_zamek_' + slot, ts = +LS.get(zamek, '0');
-  if (Date.now() - ts < 7000) { $('start').classList.add('hid'); const el = $('srv'); el.classList.remove('hid'); el.innerHTML = '<h3>⚠️ Świat ' + slot + ' (' + kod + ') już działa w innym oknie</h3><div class="small">Serwer tego świata już pracuje – to okno zamknie się samo.</div>'; setTimeout(() => { try { window.close(); } catch (e) {} }, 4000); return; }
-  LS.set(zamek, String(Date.now())); setInterval(() => LS.set(zamek, String(Date.now())), 2000); addEventListener('beforeunload', () => LS.set(zamek, '0'));
+  const zamek = 'farma_zamek_' + slot, odczyt = () => +LS.get(zamek, '0') || 0, ts0 = odczyt();
+  if (Date.now() - ts0 < 7000 && !trybSerwera.spr) {   // świeża blokada: inne okno albo ślad po własnym przeładowaniu – patrzymy, czy ktoś ją dalej odświeża
+    trybSerwera.spr = 1; $('start').classList.add('hid'); const el = $('srv'); el.classList.remove('hid'); el.innerHTML = '<h3>⏳ Sprawdzam, czy świat ' + slot + ' (' + kod + ') nie działa już w innym oknie…</h3>';
+    setTimeout(() => { if (odczyt() > ts0) { el.innerHTML = '<h3>⚠️ Świat ' + slot + ' (' + kod + ') już działa w innym oknie</h3><div class="small">Serwer tego świata już pracuje – to okno zamknie się samo.</div>'; setTimeout(() => { try { window.close(); } catch (e) {} }, 4000); } else trybSerwera(); }, 5200); return; }
+  let wychodze = false; LS.set(zamek, String(Date.now())); setInterval(() => { if (!wychodze) LS.set(zamek, String(Date.now())); }, 2000); addEventListener('beforeunload', () => { wychodze = true; LS.set(zamek, '0'); });
   K.spect = true; $('start').classList.add('hid');
   const srv = zalozSwiat(kod, slot);
   const el = $('srv'); el.classList.remove('hid');
