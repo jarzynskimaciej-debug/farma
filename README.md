@@ -1,6 +1,6 @@
 # Farma Razem
 
-Wspólna farma w rzucie izometrycznym do 6 osób: wspólna kasa, pory roku, dom, kopalnia, statki i wyspy.
+Wspólna farma w rzucie izometrycznym do 6 osób: wspólna kasa, pory roku, dom z pokojami i rzemiosłem, kopalnia z potworami i bossami (w budowie: ocean, statki i wyspy).
 
 **Zagraj:** https://jarzynskimaciej-debug.github.io/farma/
 
