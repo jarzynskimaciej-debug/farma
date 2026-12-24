@@ -10,4 +10,6 @@ Wspólna farma w rzucie izometrycznym do 6 osób: wspólna kasa, pory roku, dom 
 - Android (APK): https://jarzynskimaciej-debug.github.io/farma/FarmaRazem.apk
 - iPhone: otwórz link w Safari → Udostępnij → „Do ekranu początkowego”.
 
-Silnik 3D: three.js (MIT), połączenia: PeerJS (MIT).
+Serwery światów pracują na laptopie w jednym oknie „pilota” (`?pilot`). Domyślnie działa Świat 1; pozostałe włącza się w oknie pilota albo zdalnie – w menu gry przyciskiem „Serwery”.
+
+Silnik 3D: three.js (MIT), połączenia: PeerJS (MIT). Ikony: własne, rysowane w SVG.

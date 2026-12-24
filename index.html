@@ -91,6 +91,8 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 #sSwiaty button{border:2px solid #E6F3C8;border-radius:14px;background:linear-gradient(#84bd48,#4E7D25);color:#fff;font:900 16px Tahoma,sans-serif;padding:8px 2px 10px;box-shadow:0 4px 0 rgba(0,0,0,.5);cursor:pointer;text-shadow:0 1px 2px rgba(0,0,0,.45)}
 #sSwiaty button b{display:block;font-size:30px;line-height:36px;text-shadow:none}
 #sSwiaty button:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.5)}#sSwiaty button.ost{border-color:#ffd54f;box-shadow:0 4px 0 rgba(0,0,0,.5),0 0 0 2px #ffd54f}
+#sSwiaty button{position:relative}#sSwiaty button.wyl{filter:saturate(.3) brightness(.82)}.kr{display:inline-block;width:12px;height:12px;border-radius:50%;background:#8a7a66;border:2px solid rgba(0,0,0,.45);flex:none}.kr.on{background:#7be04a;box-shadow:0 0 7px #7be04a}#sSwiaty .kr{position:absolute;right:6px;top:6px}
+#sSrv{margin-top:9px;border:1.5px solid rgba(255,235,190,.45);border-radius:12px;background:rgba(40,26,12,.6);padding:8px 10px;font-size:13px;color:#ffe9b8;text-align:left}#sSrv .pw{display:flex;align-items:center;gap:8px;margin:5px 0}#sSrv .op{flex:1}#sSrv .sb,#sMsg .sb{margin:0;padding:5px 12px;font-size:13px;flex:none;width:auto;min-width:0}#sMsg .sb{margin-top:5px}
 #sMsg{font-size:13px;color:#ffe9b8;text-align:center;margin-top:9px;line-height:1.35}#sMsg:empty{display:none}
 #sKodR{display:flex;gap:7px;margin-top:9px}#sKodR input{margin:0;text-transform:uppercase;border-color:#C9A15A;flex:1;min-width:0}
 #sMini{display:flex;gap:7px;margin-top:9px;flex-wrap:wrap}
@@ -191,9 +193,10 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
  <div id="sKarta">
   <div id="sKto"><input id="sName" maxlength="14" placeholder="Twoje imię" autocomplete="off"><div class="colors" id="sColors"></div></div>
   <div id="sSwiaty"><button data-k="FARMA"><b>🌻</b>Świat 1</button><button data-k="FARMA2"><b>🍎</b>Świat 2</button><button data-k="FARMA3"><b>🐄</b>Świat 3</button></div>
+  <div id="sSrv" class="hid"></div>
   <div id="sMsg"></div>
   <div id="sKodR" class="hid"><input id="sCode" maxlength="8" placeholder="Kod świata" autocomplete="off"><button id="sJoin" class="sb">▶ Wejdź</button></div>
-  <div id="sMini"><button id="sKodB" class="sb">🔑 Mam kod</button><button id="sHost" class="sb">🏡 Załóż świat</button><button id="sPwa" class="sb hid">📲 Zainstaluj</button><button id="sIos" class="sb hid">🍎 iPhone: jak aplikacja</button><a id="sApk" class="sb hid" href="FarmaRazem.apk">📱 APK</a></div>
+  <div id="sMini"><button id="sKodB" class="sb">🔑 Mam kod</button><button id="sHost" class="sb">🏡 Załóż świat</button><button id="sSrvB" class="sb">🖥️ Serwery</button><button id="sPwa" class="sb hid">📲 Zainstaluj</button><button id="sIos" class="sb hid">🍎 iPhone: jak aplikacja</button><a id="sApk" class="sb hid" href="FarmaRazem.apk">📱 APK</a></div>
  </div>
  <div id="sWer"></div>
 </div>
@@ -217,7 +220,7 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 </script>
 <script>
 // ===================== §DANE =====================
-const WERSJA = 'F7.7';
+const WERSJA = 'F7.8';
 const N = 56, CH = 8, NCH = N / CH;            // mapa 56×56, działki 8×8 (7×7 działek; od 21.12.2026 dodatkowy pierścień)
 const STARE_N = 40, PRZES = 8;                  // stare zapisy 40×40 przesuwamy o 8 pól
 const SEZ = ['Wiosna', 'Lato', 'Jesień', 'Zima'], SEZ_IC = ['🌱', '☀️', '🍂', '❄️'];
@@ -594,6 +597,279 @@ function kierPola(M, D, x, y, cx2, cy2) { const cx = Math.floor(x), cy = Math.fl
   for (const [a, b] of SAS8) { const X = cx + a, Y = cy + b; if (X < 0 || Y < 0 || X >= w || Y >= M.h) continue; const d = D[Y * w + X]; if (d < best && (!a || !b || (D[cy * w + X] !== 255 && D[Y * w + cx] !== 255))) { best = d; bx = a; by = b; } }
   if (!bx && !by) { const d = Math.hypot(cx2 - x, cy2 - y) || 1; return [(cx2 - x) / d, (cy2 - y) / d]; }
   const tx = cx + bx + 0.5 - x, ty = cy + by + 0.5 - y, d = Math.hypot(tx, ty) || 1; return [tx / d, ty / d]; }
+// ===================== §IKONY – własne ikony gry (rysowane ręcznie w SVG, siatka 24×24) =====================
+// Styl: gruby ciemnobrązowy kontur, ciepłe płaskie kolory jak w oknach gry. iko('moneta', 20) zwraca gotowy obrazek SVG.
+// Emoji wpisane w tekstach gry są podmieniane na te ikony automatycznie (IK_E niżej) – tekst zostaje ten sam, zmienia się tylko obrazek.
+const IK = {
+  moneta: '<circle cx="12" cy="12" r="9" fill="#f2c14e"/><circle cx="12" cy="12" r="6" fill="#f9dc7c" stroke-width="1"/><path d="M12 8v8M9.5 10.5q2.5 0 2.5 2.5M14.5 10.5q-2.5 0-2.5 2.5" fill="none" stroke="#b8791c" stroke-width="1.4"/>',
+  diament: '<path d="M6 4h12l4 5-10 11L2 9z" fill="#5fcbf2"/><path d="M7 9l2-5h6l2 5z" fill="#b9ecfb" stroke-width="1"/><path d="M2 9h20M7 9l5 11 5-11" fill="none" stroke-width="1"/>',
+  kokarda: '<path d="M10 13l-3 8 3-2 2 2zM14 13l3 8-3-2-2 2z" fill="#d8436f"/><path d="M12 11L4 6v10zM12 11l8-5v10z" fill="#ef5d8a"/><rect x="10" y="9" width="4" height="4.5" rx="1.2" fill="#f79ab6"/>',
+  serce: '<path d="M12 20.5C4 14.5 2.5 11 2.5 8.3A4.8 4.8 0 0 1 12 6.6 4.8 4.8 0 0 1 21.5 8.3C21.5 11 20 14.5 12 20.5z" fill="#e8483f"/><path d="M6.2 8.4a2.3 2.3 0 0 1 2.3-2.1" fill="none" stroke="#ffc2bc" stroke-width="1.4"/>',
+  gwiazda: '<path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4l-5.9 3.1 1.2-6.5L2.5 9.4l6.6-.9z" fill="#f7c93a"/>',
+  medal: '<path d="M7.5 2h3.5l2 7h-3.5zM16.5 2H13l-2 7h3.5z" fill="#4aa3e0"/><circle cx="12" cy="15" r="6.5" fill="#f2c14e"/><path d="M12 11.3l1.1 2.3 2.5.3-1.8 1.7.5 2.5-2.3-1.2-2.3 1.2.5-2.5-1.8-1.7 2.5-.3z" fill="#fff3c4" stroke-width="1"/>',
+  skrzynia: '<path d="M3 12a6 6 0 0 1 6-6h6a6 6 0 0 1 6 6z" fill="#b07a45"/><rect x="3" y="12" width="18" height="8.5" rx="1" fill="#8a5a2b"/><path d="M7.2 6.4V20.5M16.8 6.4V20.5" fill="none" stroke="#f2c14e" stroke-width="2.2"/><path d="M3 12h18" fill="none"/><rect x="10" y="10.4" width="4" height="4.6" rx="1" fill="#f2c14e"/>',
+  mapa: '<path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z" fill="#f1dfae"/><path d="M9 4v14M15 6v14" fill="none" stroke-width="1"/><path d="M5.5 14l2-2.5 2.5 2 2.5-3" fill="none" stroke="#d8483c" stroke-width="1.5" stroke-dasharray="1.6 1.7"/><path d="M16.5 10.5l2.2 2.2m0-2.2l-2.2 2.2" stroke="#d8483c" fill="none" stroke-width="1.6"/>',
+  kosz: '<path d="M7 10a5 5 0 0 1 10 0" fill="none" stroke-width="1.8"/><path d="M4 10h16l-1.8 9a2 2 0 0 1-2 1.6H7.8a2 2 0 0 1-2-1.6z" fill="#d9a35a"/><path d="M8.5 13v5M12 13v5M15.5 13v5" fill="none" stroke-width="1"/><path d="M3 10h18" fill="none" stroke-width="2.2"/>',
+  plecak: '<path d="M9 7a3 3 0 0 1 6 0" fill="none" stroke-width="1.8"/><rect x="5" y="7" width="14" height="14" rx="4" fill="#c7663b"/><rect x="8" y="13.5" width="8" height="5" rx="1.5" fill="#e9a377"/><path d="M5.2 11.5h13.6" fill="none" stroke-width="1"/>',
+  dom: '<path d="M5.5 11.5V20.5h13v-9L12 6z" fill="#e6bb7c"/><path d="M2.5 11.5L12 3.5l9.5 8-1.8 1.6L12 6.6 4.3 13.1z" fill="#c2452f"/><rect x="10" y="14.5" width="4" height="6" fill="#7a4e25"/>',
+  drewno: '<rect x="2.5" y="8" width="17" height="8" rx="4" fill="#a8713a"/><ellipse cx="18.5" cy="12" rx="3" ry="4" fill="#e7c68f"/><ellipse cx="18.5" cy="12" rx="1.1" ry="1.6" fill="none" stroke-width="1"/><path d="M6 10.5h6M7.5 13.5h4" fill="none" stroke="#6b4423" stroke-width="1.2"/>',
+  kamien: '<path d="M3.5 18l2-8 5-4.5 6 1 4 6-1.5 5.5z" fill="#a3a9b1"/><path d="M10.5 5.5l1.5 5 5-3.5M12 10.5L8.5 15l5.5 3" fill="none" stroke-width="1"/>',
+  lodz: '<path d="M12 3v13" fill="none" stroke-width="1.8"/><path d="M13 4.2L19.5 14.5H13z" fill="#fff"/><path d="M11 6.5L5.5 14.5H11z" fill="#f2c14e"/><path d="M2.5 16h19l-3.2 4.5H5.7z" fill="#a8713a"/>',
+  kilof: '<rect x="10.8" y="6" width="2.4" height="15.5" rx="1" fill="#b07a45"/><path d="M3 10c4.5-6.5 13.5-6.5 18 0-5-2.6-13-2.6-18 0z" fill="#aab0b9"/>',
+  siekiera: '<g transform="rotate(32 12 12)"><rect x="10.8" y="2.5" width="2.4" height="19" rx="1" fill="#b07a45"/><path d="M11.5 3.5c-4 .2-7 2.2-7.2 6 2.8-1.3 5-1.2 7.2.3z" fill="#c9ced6"/></g>',
+  reka: '<path d="M12 2.5l3.2 3.7h-2V10H17V8l3.5 4-3.5 4v-2h-3.8v3.8h2L12 21.5l-3.2-3.7h2V14H7v2l-3.5-4L7 8v2h3.8V6.2h-2z" fill="#f7e9c8"/>',
+  kropla: '<path d="M12 3c4 5.5 6 8.3 6 11.5a6 6 0 0 1-12 0C6 11.3 8 8.5 12 3z" fill="#4fb3ea"/><path d="M9 14.5a3 3 0 0 0 2.5 3" fill="none" stroke="#d2efff" stroke-width="1.4"/>',
+  klodka: '<path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke-width="2.2"/><rect x="5.5" y="11" width="13" height="9.5" rx="2" fill="#f2c14e"/><circle cx="12" cy="14.8" r="1.4" fill="#3a2410" stroke="none"/><path d="M12 15.5v2.4" fill="none"/>',
+  klos: '<path d="M12 21.5V9" fill="none" stroke-width="1.6"/><path d="M12 9c-1.8-1-1.8-4.2 0-6.2 1.8 2 1.8 5.2 0 6.2zM12 13.2c-2.5.3-4.5-1.5-4.6-4 2.6-.2 4.5 1.5 4.6 4zM12 13.2c2.5.3 4.5-1.5 4.6-4-2.6-.2-4.5 1.5-4.6 4zM12 17.7c-2.5.3-4.5-1.5-4.6-4 2.6-.2 4.5 1.5 4.6 4zM12 17.7c2.5.3 4.5-1.5 4.6-4-2.6-.2-4.5 1.5-4.6 4z" fill="#f2c14e" stroke-width="1.1"/>',
+  pila: '<path d="M2.5 8.5h13.5v6l-13.5 3z" fill="#c9ced6"/><path d="M3.5 17.3l1.3 1.6 1.2-2 1.4 1.5 1.1-2 1.5 1.4 1-1.9 1.5 1.3 1-1.8 1.6 1.2" fill="none" stroke-width="1.1"/><rect x="15" y="7" width="6.5" height="9" rx="2.2" fill="#b07a45"/><rect x="17" y="9.6" width="2.5" height="3.8" rx="1" fill="#3d2a16" stroke="none"/>',
+  miecze: '<g transform="rotate(40 12 12)"><path d="M12 1.5l1.5 2V14h-3V3.5z" fill="#d7dbe2"/><rect x="8.3" y="14" width="7.4" height="1.9" rx=".6" fill="#f2c14e"/><rect x="11" y="15.9" width="2" height="4.6" rx=".8" fill="#7a4e25"/></g><g transform="rotate(-40 12 12)"><path d="M12 1.5l1.5 2V14h-3V3.5z" fill="#eef0f4"/><rect x="8.3" y="14" width="7.4" height="1.9" rx=".6" fill="#f2c14e"/><rect x="11" y="15.9" width="2" height="4.6" rx=".8" fill="#7a4e25"/></g>',
+  drzwi: '<rect x="6" y="3" width="12" height="18" rx="1.5" fill="#a8713a"/><rect x="8" y="5.5" width="8" height="5.5" fill="#c79460" stroke-width="1"/><rect x="8" y="13" width="8" height="5.5" fill="#c79460" stroke-width="1"/><circle cx="15.2" cy="12" r="1" fill="#f2c14e" stroke-width=".8"/>',
+  sadzonka: '<path d="M12 21v-9" fill="none" stroke="#3f8f2a" stroke-width="2.2"/><path d="M12 13.5C12 8.5 8.5 6.5 4 6.5c0 4.5 3 7 8 7zM12 11c0-4 3-6 8-6 0 4.5-3 6.5-8 6z" fill="#7ccf4a"/><path d="M7 21h10" fill="none" stroke-width="2.2"/>',
+  korona: '<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10.5H5z" fill="#f2c14e"/><path d="M5.5 15.5h13" fill="none" stroke-width="1"/><circle cx="12" cy="12.3" r="1.4" fill="#e8483f" stroke-width=".8"/>',
+  kompas: '<circle cx="12" cy="12" r="9" fill="#f1dfae"/><path d="M12 5l2.3 7L12 19l-2.3-7z" fill="#fff" stroke-width="1"/><path d="M12 5l2.3 7H9.7z" fill="#e8483f" stroke-width="1"/><circle cx="12" cy="12" r="1" fill="#3a2410" stroke="none"/>',
+  wyspa: '<path d="M2 19.5c3-4 6-5.5 10-5.5s7 1.500 10 5.500z" fill="#f1dfae"/><path d="M11.800 14c0-3 .5-5 1.700-7" fill="none" stroke="#7a4e25" stroke-width="2"/><path d="M13.500 7c-2.500-2-5-1.500-6.500.500 2.500-.5 4.500 0 6.500-.5zM13.500 7c1-2.800 3.500-3.600 6-2.500-2.300.4-4 1.200-6 2.500zM13.500 7c2.800-.3 4.800 1 5.500 3.500-2-1.600-3.600-2.400-5.500-3.500zM13.500 7c-2 1-3 2.800-2.600 5 .5-2 1.400-3.500 2.600-5z" fill="#6fbf3f" stroke-width="1"/><path d="M1.500 21h21" fill="none" stroke="#4aa3e0" stroke-width="2"/>',
+  kotwica: '<circle cx="12" cy="5" r="2.1" fill="#f7e9c8" stroke-width="1.8"/><path d="M12 7.200V20M8 10.500h8M4 14c.5 4 3.500 6 8 6s7.500-2 8-6" fill="none" stroke-width="2.200"/><path d="M2.600 16.200L4 13.500l2.600 1.400M21.400 16.200L20 13.500l-2.600 1.400" fill="none" stroke-width="1.800"/>',
+  ogien: '<path d="M12 2.500c1 4 6 6 6 11.500a6 6 0 0 1-12 0c0-2.500 1.200-4 2.500-5.500.3 1.600 1 2.500 2 3C10 8 10.500 5 12 2.500z" fill="#f58a2e"/><path d="M12 12c1.300 1.500 2.500 2.600 2.500 4.300a2.500 2.500 0 0 1-5 0c0-1.200.7-2 1.300-2.800.2.700.6 1.100 1.200 1.300z" fill="#f9d95a" stroke-width="1"/>',
+  butelka: '<path d="M10 3.500h4V7l2.500 3.500V19a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2v-8.500L10 7z" fill="#bfe8d0"/><rect x="9.500" y="2" width="5" height="2.300" rx=".7" fill="#b07a45"/><rect x="9.300" y="12" width="5.400" height="5" fill="#f1dfae" stroke-width="1"/>',
+  lozko: '<path d="M3 7v12.500M21 12v7.500" fill="none" stroke-width="2.200"/><rect x="3" y="12" width="18" height="4.800" fill="#e8483f"/><rect x="4.600" y="9.300" width="5.600" height="3.600" rx="1.500" fill="#fff"/>',
+  mlot: '<g transform="rotate(-35 12 12)"><rect x="10.800" y="7" width="2.400" height="14.500" rx="1" fill="#b07a45"/><rect x="6.300" y="2.800" width="11.400" height="5.600" rx="1.200" fill="#a3a9b1"/></g>',
+  siec: '<path d="M3 5c6 3 12 3 18 0-1 9-4 14-9 15.500C7 19 4 14 3 5z" fill="#eadfb8"/><path d="M6.200 7.200l5.800 12.800M12 7.400v12.800M17.800 7.200L12 20M4.300 11h15.400M6.200 15h11.600" fill="none" stroke-width="1"/>',
+  flaga: '<path d="M6 3v18.500" fill="none" stroke-width="2.200"/><path d="M6 4h12.500l-3 4 3 4H6z" fill="#e8483f"/>',
+  wozek: '<path d="M2.500 4h3L8 14h10l2-7H7" fill="none" stroke-width="2.200"/><circle cx="9.500" cy="18.500" r="1.900" fill="#f2c14e"/><circle cx="17" cy="18.500" r="1.900" fill="#f2c14e"/>',
+  smietnik: '<path d="M6 8h12l-1 12.500H7z" fill="#a3a9b1"/><path d="M4.500 8h15M9.500 5h5v3h-5zM10 11v6.500M14 11v6.500" fill="none" stroke-width="1.600"/>',
+  ryba: '<path d="M3 12c3-5 9-6 13-2.500L21 6v12l-5-3.500C12 18 6 17 3 12z" fill="#5db7e8"/><circle cx="7.500" cy="11" r="1" fill="#3a2410" stroke="none"/><path d="M11 9.500c1.500 1.500 1.500 3.500 0 5" fill="none" stroke-width="1"/>',
+  osmiornica: '<path d="M6 13.500c0 3-2 3-2.500 5.500M9.500 13.500c0 3-1.500 4-1 6.500M14.500 13.500c0 3 1.500 4 1 6.500M18 13.500c0 3 2 3 2.500 5.500M12 13.500v6.500" fill="none" stroke-width="3.400"/><path d="M6 13.500c0 3-2 3-2.500 5.500M9.500 13.500c0 3-1.500 4-1 6.500M14.500 13.500c0 3 1.500 4 1 6.500M18 13.500c0 3 2 3 2.500 5.500M12 13.500v6.500" fill="none" stroke="#c05ad6" stroke-width="1.800"/><path d="M5 11a7 7 0 0 1 14 0v3.500H5z" fill="#c05ad6"/><circle cx="9.500" cy="10.500" r="1.400" fill="#fff" stroke-width=".8"/><circle cx="14.500" cy="10.500" r="1.400" fill="#fff" stroke-width=".8"/>',
+  rekin: '<path d="M5 17.500c2-7 6-11.500 11-13.500-1.500 4.500-1 9 2 13.500z" fill="#7d8b99"/><path d="M2 18.500c2-1.500 3.500-1.500 5 0s3.500 1.500 5 0 3.500-1.500 5 0 3.500 1.500 5 0" fill="none" stroke="#3a2410" stroke-width="3.400"/><path d="M2 18.500c2-1.500 3.500-1.500 5 0s3.500 1.500 5 0 3.500-1.500 5 0 3.500 1.500 5 0" fill="none" stroke="#5db7e8" stroke-width="1.800"/>',
+  piraci: '<path d="M5 3v18.500" fill="none" stroke-width="2.200"/><path d="M5 4h14.500v10H5z" fill="#2b2b33"/><circle cx="12.200" cy="8" r="2.300" fill="#fff" stroke="none"/><path d="M9 12.300l6.400-2.600M9 9.700l6.400 2.600" stroke="#fff" stroke-width="1.300" fill="none"/>',
+  nic: '<rect x="7.500" y="6.500" width="9" height="11" fill="#e8615a"/><path d="M7.500 9.500l9 2M7.500 12.500l9 2M7.500 15.300l9 1.600" fill="none" stroke-width="1"/><rect x="6" y="3.500" width="12" height="3" rx="1" fill="#b07a45"/><rect x="6" y="17.500" width="12" height="3" rx="1" fill="#b07a45"/>',
+  lina: '<ellipse cx="12" cy="12" rx="9" ry="7" fill="#d9b36a"/><ellipse cx="12" cy="12" rx="4" ry="2.700" fill="#4a3320"/><path d="M4.800 9.300l2.700 2M8.300 6.600l1.900 2.600M13 5.600l.5 3.300M17.300 7.200l-1.700 2.600M5.300 15.300l2.500-1.700M9.500 18.200l1.200-2.900M14.800 18.300l-.8-3M18.900 15.500l-2.600-1.700" fill="none" stroke-width="1"/>',
+  serwer: '<rect x="4" y="4" width="16" height="11.500" rx="1.500" fill="#566273"/><rect x="6" y="6" width="12" height="7.500" fill="#9bdcf7" stroke-width="1"/><path d="M1.800 19.500h20.400l-2.200-4H4z" fill="#b3b9c2"/><circle cx="16.500" cy="9" r="1.300" fill="#6fcf3f" stroke="none"/><path d="M8 9h5M8 11.200h3" fill="none" stroke-width="1"/>',
+  tarcza: '<path d="M12 2.500l8 3v6c0 5-3.500 8.500-8 10-4.500-1.500-8-5-8-10v-6z" fill="#4aa3e0"/><path d="M12 5.200v13.500M5.800 10.500h12.400" fill="none" stroke="#f7e9c8" stroke-width="1.700"/>',
+  drzewo: '<rect x="10.600" y="14" width="2.800" height="7.500" fill="#7a4e25"/><circle cx="12" cy="9.500" r="7" fill="#5fae38"/><path d="M8 8.500a3.500 3.500 0 0 1 3-3" fill="none" stroke="#a6e07c" stroke-width="1.400"/>',
+  wedka: '<path d="M4 20.500L17 4" fill="none" stroke-width="3.400"/><path d="M4 20.500L17 4" fill="none" stroke="#b07a45" stroke-width="1.800"/><path d="M17 4c2 2 3 5 3 9v2.300a1.800 1.800 0 0 1-3.300 1" fill="none" stroke-width="1.200"/><circle cx="7.800" cy="15.800" r="2" fill="#f2c14e" stroke-width="1"/>',
+  miod: '<path d="M6 9h12v9a3 3 0 0 1-3 3H9a3 3 0 0 1-3-3z" fill="#f5a623"/><rect x="5" y="5.500" width="14" height="3.500" rx="1" fill="#f1dfae"/><path d="M9.500 12.500c0 2.300 1 3.800 2.500 3.800" fill="none" stroke="#ffe2a6" stroke-width="1.400"/>',
+  slonecznik: '<path d="M12 15v7" fill="none" stroke="#3f8f2a" stroke-width="2.400"/><g fill="#f7c93a" stroke-width="1"><circle cx="12" cy="3.800" r="2.500"/><circle cx="16.500" cy="5.600" r="2.500"/><circle cx="18.300" cy="10" r="2.500"/><circle cx="16.500" cy="14.400" r="2.500"/><circle cx="12" cy="16.200" r="2.500"/><circle cx="7.500" cy="14.400" r="2.500"/><circle cx="5.700" cy="10" r="2.500"/><circle cx="7.500" cy="5.600" r="2.500"/></g><circle cx="12" cy="10" r="3.700" fill="#7a4e25"/>',
+  jablko: '<path d="M12 8c-2-1.800-6.500-1.500-7 3.500-.4 4.500 2.500 9.500 5 9.500 1 0 1.300-.6 2-.6s1 .6 2 .6c2.500 0 5.400-5 5-9.500-.5-5-5-5.300-7-3.500z" fill="#e8483f"/><path d="M12 8c0-2 .8-3.500 2.200-4.700" fill="none" stroke="#7a4e25" stroke-width="1.700"/><path d="M13.200 5.800c1.500-1.800 3.500-2 5-1.300-1 1.800-3 2.300-5 1.300z" fill="#6fbf3f" stroke-width="1"/><path d="M7 12.500a2.600 2.600 0 0 1 2-2.600" fill="none" stroke="#ffb3ac" stroke-width="1.300"/>',
+  krowa: '<path d="M6.500 6.500C4.500 5 2.800 5.300 2 7c1.500 1.300 3.200 1.300 4.500.6zM17.500 6.500C19.500 5 21.200 5.300 22 7c-1.500 1.300-3.200 1.300-4.500.6z" fill="#f1dfae" stroke-width="1.200"/><path d="M6 7a6 5 0 0 1 12 0v6.500a6 7 0 0 1-12 0z" fill="#fff"/><path d="M6.100 8c2 .2 3.300 1.600 3 4-1.700 0-2.900-.6-3.100-2zM17.200 5.800c-2-.2-3.200 1.300-2.800 3.200 1.500.5 3-.1 3.500-1.300z" fill="#3a2410" stroke="none"/><ellipse cx="12" cy="16.500" rx="4.700" ry="3.400" fill="#f5b7a8"/><circle cx="10.300" cy="16.500" r=".8" fill="#3a2410" stroke="none"/><circle cx="13.700" cy="16.500" r=".8" fill="#3a2410" stroke="none"/><circle cx="9.300" cy="11.300" r=".9" fill="#3a2410" stroke="none"/><circle cx="14.700" cy="11.300" r=".9" fill="#3a2410" stroke="none"/>',
+  wlacz: '<path d="M12 3v8.5M7.2 6.5a7 7 0 1 0 9.6 0" fill="none" stroke-width="4.4"/><path d="M12 3v8.5M7.2 6.5a7 7 0 1 0 9.6 0" fill="none" stroke="#9be86a" stroke-width="2.2"/>'
+};
+// ===================== §IKONY 2 – druga partia własnych ikon: znaki w oknach, pory roku, plony, zwierzęta, jedzenie, morze =====================
+const IK_KR = (d, kol, w) => '<path d="' + d + '" fill="none" stroke-width="' + (w + 2.2) + '"/><path d="' + d + '" fill="none" stroke="' + kol + '" stroke-width="' + w + '"/>';   // kreska z ciemną obwódką
+const IK_SYL = (ksztalty, kol) => '<g fill="' + kol + '" stroke-width="3">' + ksztalty + '</g><g fill="' + kol + '" stroke="none">' + ksztalty + '</g>';   // kilka kształtów zlanych w jedną sylwetkę
+const IK_OCZY = '<circle cx="8.8" cy="10" r="1.2" fill="#3a2410" stroke="none"/><circle cx="15.2" cy="10" r="1.2" fill="#3a2410" stroke="none"/>';
+const IK_BUZIA = (kol, oczy, usta, dod) => '<circle cx="12" cy="12" r="9" fill="' + kol + '"/>' + oczy + usta + (dod || '');
+const IK_KAF = (kol, dod) => '<rect x="3.5" y="3.5" width="17" height="17" rx="3.5" fill="' + kol + '"/>' + (dod || '');
+const IK_RUDA = (kol, jas) => '<path d="M4.5 14.5l2-6.5 5.5-3.5 5.5 2 2.5 5.5-2 5.5-6.5 2-5-2z" fill="' + kol + '"/><path d="M6.5 8l5 3.5 5.5-5M11.5 11.5l-.5 8M11.5 11.5l8.5.5" fill="none" stroke-width="1"/><path d="M8 13.5l1.5 2M14.5 8.5l2 .8" fill="none" stroke="' + jas + '" stroke-width="1.5"/>';
+const IK_SZTAB = (kol, jas) => '<path d="M6.5 9.5h11l3.5 9H3z" fill="' + kol + '"/><path d="M6.5 9.5l2.5-3.5h6l2.5 3.5z" fill="' + jas + '"/>';
+const IK_STRZ = kat => '<g transform="rotate(' + kat + ' 12 12)"><path d="M12 3l8.5 9h-5.2v9H8.7v-9H3.5z" fill="#4aa3e0"/></g>';
+const IK_CHMURA = '<path d="M7 15.5a4 4 0 0 1 .5-8 5.5 5.5 0 0 1 10.5 1.500 3.300 3.300 0 0 1-.5 6.500z" fill="#c9d6df"/>';
+const IK_KOSZULA = kol => '<path d="M8 3L2 7l2.500 4.200L7 9.700V21h10V9.700l2.500 1.500L22 7l-6-4c-1 2.200-7 2.200-8 0z" fill="' + kol + '"/>';
+Object.assign(IK, {
+  // --- znaki w oknach i komunikatach
+  ok: '<rect x="3" y="3" width="18" height="18" rx="5" fill="#5fb84a"/><path d="M7.5 12.500l3.200 3.200 6-7.200" fill="none" stroke="#fff" stroke-width="2.600"/>',
+  uwaga: '<path d="M12 3l9.500 17h-19z" fill="#f7c93a"/><path d="M12 9.500v5" fill="none" stroke-width="2.200"/><circle cx="12" cy="17.400" r="1.100" fill="#3a2410" stroke="none"/>',
+  klepsydra: '<path d="M7.500 4c0 5 4.500 5.500 4.500 8s-4.500 3-4.500 8h9c0-5-4.500-5.500-4.500-8s4.500-3 4.500-8z" fill="#dff1fb"/><path d="M9.600 6.800h4.800L12 9.600zM9 19c.7-2.200 3-2.600 3-4 0 1.400 2.300 1.800 3 4z" fill="#f2c14e" stroke-width=".9"/><path d="M6 4h12M6 20h12" fill="none" stroke-width="2.400"/>',
+  stoper: '<circle cx="12" cy="13.500" r="7.500" fill="#f4ecd8"/><path d="M12 13.500V9.200M12 13.500l2.800 1.800M10 3h4M12 3v3M18.300 7.200l1.400-1.400" fill="none" stroke-width="1.700"/>',
+  wybuch: '<path d="M12 2l2.200 5.300 5-2.800-1.700 5.600 5 1.900-5 2.200 2.500 5.300-5.600-1.500L12 22l-2.400-4-5.600 1.500 2.500-5.300-5-2.200 5-1.900L4.800 4.500l5 2.800z" fill="#f79a2e"/><path d="M12 8l1.100 2.400 2.600-.6-1.100 2.300 2 1.400-2.500.7.3 2.600L12 15.300l-2.400 1.500.3-2.600-2.500-.7 2-1.400-1.100-2.300 2.600.6z" fill="#fde58a" stroke-width=".9"/>',
+  megafon: '<path d="M3.500 9.500h4l8.500-5v15l-8.500-5h-4z" fill="#e8483f"/><path d="M7.500 9.500v5" fill="none" stroke-width="1.100"/><path d="M5 14.500L6.300 20H9l-1.200-5.500z" fill="#f4ecd8"/><path d="M18.300 9.200q1.900 2.800 0 5.600M20.300 7q3.400 5 0 10" fill="none" stroke-width="1.500"/>',
+  zapora: '<path d="M6 13v8M18 13v8M3.500 21h5M15.500 21h5" fill="none" stroke-width="2"/><rect x="2.500" y="6.500" width="19" height="7" rx="1.200" fill="#f7c93a"/><path d="M7 6.500l-3 7M12 6.500l-3 7M17 6.500l-3 7M21.500 7.700L19 13.500" fill="none" stroke-width="1.800"/>',
+  odswiez: IK_KR('M5 12A7 7 0 0 1 17.400 7.500M19 12A7 7 0 0 1 6.600 16.500', '#4aa3e0', 2.2) + '<path d="M19.800 10.300l.1-5L15 8.800zM4.200 13.700l-.1 5L9 15.200z" fill="#4aa3e0" stroke-width="1.100"/>',
+  obrot: IK_KR('M17.700 8A7 7 0 1 0 19 12', '#f2c14e', 2.2) + '<path d="M20.300 3.500v5.800h-5.800z" fill="#f2c14e" stroke-width="1.100"/>',
+  krzyzyk: IK_KR('M6 6l12 12M18 6L6 18', '#e8483f', 3),
+  lista: '<rect x="4.500" y="4" width="15" height="17.500" rx="2" fill="#b07a45"/><rect x="6.500" y="6.500" width="11" height="13" rx="1" fill="#fff8e6" stroke-width="1"/><rect x="9" y="2.500" width="6" height="3.600" rx="1.200" fill="#c9ced3"/><path d="M8.500 10h7M8.500 13h7M8.500 16h4.500" fill="none" stroke="#8a7a66" stroke-width="1.300"/>',
+  zakaz: '<circle cx="12" cy="12" r="9" fill="#e8483f"/><rect x="6.500" y="10.200" width="11" height="3.600" rx="1" fill="#fff" stroke="none"/>',
+  pytajnik: IK_KR('M8 8.500a4 4 0 1 1 6.300 3.300c-1.500 1-2.300 1.700-2.300 3.500', '#e8483f', 2.8) + '<circle cx="12" cy="19.600" r="1.900" fill="#e8483f"/>',
+  iskry: '<path d="M10 3l1.700 5.300L17 10l-5.300 1.700L10 17l-1.700-5.300L3 10l5.300-1.700z" fill="#f7c93a"/><path d="M18 13.500l.9 2.600 2.600.9-2.600.9-.9 2.600-.9-2.600-2.600-.9 2.600-.9z" fill="#fde58a" stroke-width="1.100"/>',
+  klucz: '<circle cx="8" cy="8.500" r="5.200" fill="#f2c14e"/><circle cx="6.800" cy="7.300" r="1.600" fill="#3a2410" stroke="none"/>' + IK_KR('M11.800 12.300l8.700 8.700M17 17.500l2.500-2.500M19.300 19.800l1.700-1.700', '#f2c14e', 1.9),
+  telefon: '<rect x="6.500" y="2.500" width="11" height="19" rx="2.400" fill="#4a4f57"/><rect x="8.300" y="5" width="7.400" height="12" rx=".8" fill="#8fd4f5" stroke-width="1"/><circle cx="12" cy="19.200" r=".9" fill="#f4ecd8" stroke="none"/>',
+  globus: '<circle cx="12" cy="12" r="9" fill="#5fcbf2"/><path d="M3 12h18M12 3c-4.500 4.500-4.500 13.500 0 18M12 3c4.500 4.500 4.500 13.500 0 18M4.500 7.500h15M4.500 16.500h15" fill="none" stroke-width="1.100"/>',
+  dyskietka: '<path d="M4 4h13l3 3v13H4z" fill="#4a7fc0"/><rect x="7.500" y="4" width="8" height="5.500" fill="#e4e9ee" stroke-width="1"/><rect x="12.500" y="5" width="1.800" height="3.300" fill="#3a2410" stroke="none"/><rect x="7" y="13" width="10" height="7" rx=".8" fill="#fff8e6" stroke-width="1"/>',
+  zebatka: '<circle cx="12" cy="12" r="8.300" fill="none" stroke-width="5.400" stroke-dasharray="3.600 2.920" stroke-linecap="butt"/><circle cx="12" cy="12" r="8.300" fill="none" stroke="#aab3bb" stroke-width="2.600" stroke-dasharray="2.200 4.320" stroke-dashoffset="-.7" stroke-linecap="butt"/><circle cx="12" cy="12" r="6.600" fill="#aab3bb"/><circle cx="12" cy="12" r="2.700" fill="#5a6068"/>',
+  glosnik: '<path d="M3.500 9.500H7l5-4.500v14l-5-4.500H3.500z" fill="#aab3bb"/><path d="M15 9q2 3 0 6M17.500 6.500q4 5.500 0 11" fill="none" stroke-width="1.700"/>',
+  glosnik_wyl: '<path d="M3.500 9.500H7l5-4.500v14l-5-4.500H3.500z" fill="#aab3bb"/>' + IK_KR('M15.500 9.500l5 5M20.500 9.500l-5 5', '#e8483f', 1.8),
+  slady: '<ellipse cx="8" cy="15.500" rx="2.600" ry="4" fill="#8a5a2b" transform="rotate(-12 8 15.500)"/><ellipse cx="15.500" cy="10" rx="2.600" ry="4" fill="#8a5a2b" transform="rotate(12 15.500 10)"/><circle cx="6" cy="9.700" r="1" fill="#8a5a2b" stroke-width=".9"/><circle cx="8.700" cy="9.200" r="1" fill="#8a5a2b" stroke-width=".9"/><circle cx="14.300" cy="4.100" r="1" fill="#8a5a2b" stroke-width=".9"/><circle cx="17" cy="3.900" r="1" fill="#8a5a2b" stroke-width=".9"/>',
+  ziele: '<path d="M12 21.500V5" fill="none" stroke-width="1.600"/><path d="M12 9c-4-.5-6-3-6.500-5.500C9 3.500 11.500 5 12 9zM12 14c4-.5 6.500-3 7-6-3.500 0-6.500 2-7 6zM12 18.500c-4-.5-6.500-2.500-7.500-5.500 4 0 7 1.500 7.500 5.500z" fill="#5fb84a"/>',
+  dzwig: '<rect x="5" y="4" width="3" height="17" fill="#f7c93a"/><rect x="3.500" y="3" width="17.500" height="3" rx=".6" fill="#f7c93a"/><path d="M17.500 6v5M2.500 21h8" fill="none" stroke-width="1.300"/><path d="M5 9l3 3M5 14l3 3M8 9l-3 3M8 14l-3 3" fill="none" stroke-width=".9"/><rect x="15" y="11" width="5" height="4" rx=".6" fill="#b07a45"/>',
+  czarodziej: '<path d="M12 2.500c2 4 4 9 5 13.500H7c1-4.500 3-9.500 5-13.500z" fill="#7b5bd6"/><path d="M2.500 17.500c0-2.400 19-2.400 19 0s-19 2.400-19 0z" fill="#6548b8"/><path d="M12 8.500l.8 1.700 1.800.2-1.300 1.300.3 1.800-1.600-.9-1.600.9.3-1.800-1.300-1.300 1.800-.2z" fill="#f7c93a" stroke-width=".8"/>',
+  krzeslo: IK_KR('M7.500 3v10.500H17M7.500 13.500V21M17 13.500V21', '#b07a45', 2.2),
+  gumka: '<path d="M14.500 3.500l6 6L11 19H7l-3.500-3.500z" fill="#f79ab6"/><path d="M3.500 15.500l5.300-5.300 6 6L11 19H7z" fill="#fff8e6"/><path d="M5 21.500h14" fill="none"/>',
+  pochodnia: '<path d="M10 12.500h4l-1 9h-2z" fill="#8a5a2b"/><path d="M12 2c2.500 3 4.500 4.500 4.500 7.300a4.500 4.500 0 0 1-9 0c0-1.500.8-2.500 1.700-3.500.3 1 .8 1.500 1.300 1.700C10 5.500 11 3.500 12 2z" fill="#f79a2e"/><path d="M12 7.500c1 1.200 1.700 2 1.700 3a1.700 1.700 0 0 1-3.400 0c0-1 .7-1.800 1.700-3z" fill="#fde58a" stroke-width=".9"/>',
+  strz_g: IK_STRZ(0), strz_p: IK_STRZ(90), strz_d: IK_STRZ(180), strz_l: IK_STRZ(270),
+  kalendarz: '<rect x="3.500" y="5" width="17" height="15.500" rx="2" fill="#fff8e6"/><path d="M3.500 9.500h17V7a2 2 0 0 0-2-2h-13a2 2 0 0 0-2 2z" fill="#e8483f"/><path d="M8 3v4M16 3v4" fill="none" stroke-width="1.800"/><path d="M7.500 13h2M11 13h2M14.500 13h2M7.500 16.500h2M11 16.500h2" fill="none" stroke="#8a7a66" stroke-width="1.600"/>',
+  play: '<path d="M7 4.500l12 7.500-12 7.500z" fill="#5fb84a"/>',
+  dymek: '<path d="M4 5h16a1.500 1.500 0 0 1 1.500 1.500v8A1.500 1.500 0 0 1 20 16h-8l-4.500 4.500V16H4a1.500 1.500 0 0 1-1.500-1.500v-8A1.500 1.500 0 0 1 4 5z" fill="#fff"/><path d="M7 9h10M7 12h6.500" fill="none" stroke="#8a7a66" stroke-width="1.400"/>',
+  pinezka: '<path d="M12 21.500c-4.500-5-7-8.500-7-12a7 7 0 0 1 14 0c0 3.500-2.500 7-7 12z" fill="#e8483f"/><circle cx="12" cy="9.500" r="2.600" fill="#fff" stroke-width="1"/>',
+  blyskawica: '<path d="M13.500 2.500L5 13.500h5.500l-1 8 9-11.500H13z" fill="#f7c93a"/>',
+  cegly: '<rect x="3" y="6" width="18" height="12.600" rx="1" fill="#c8503a"/><path d="M3 10.200h18M3 14.400h18M9 6v4.200M15 6v4.200M6 10.200v4.200M12 10.200v4.200M18 10.200v4.200M9 14.400v4.200M15 14.400v4.200" fill="none" stroke="#f4d9c8" stroke-width="1"/>',
+  oko: '<path d="M2.500 12c3-5 6-7 9.500-7s6.500 2 9.500 7c-3 5-6 7-9.500 7s-6.500-2-9.500-7z" fill="#fff"/><circle cx="12" cy="12" r="3.500" fill="#4aa3e0" stroke-width="1"/><circle cx="12" cy="12" r="1.400" fill="#3a2410" stroke="none"/>',
+  oko_nie: '<path d="M2.500 12c3-5 6-7 9.500-7s6.500 2 9.500 7c-3 5-6 7-9.500 7s-6.500-2-9.500-7z" fill="#fff"/><circle cx="12" cy="12" r="3.500" fill="#4aa3e0" stroke-width="1"/>' + IK_KR('M4.500 19.500l15-15', '#e8483f', 1.9),
+  klucz_p: '<path d="M14.500 3.500a5 5 0 0 0-1.500 5.500L4 18l2 2 9-9a5 5 0 0 0 5.500-1.500 5 5 0 0 0 .5-3.500l-3 3-2.500-.5-.5-2.500 3-3a5 5 0 0 0-3.500.5z" fill="#aab3bb"/>',
+  olowek: '<path d="M4 20l1.500-5L16.500 4 20 7.500 9 18.500z" fill="#f7c93a"/><path d="M4 20l1.500-5L9 18.500z" fill="#f3c99b"/><path d="M16.500 4l1.200-1.200a1.500 1.500 0 0 1 2.100 0l1.400 1.400a1.500 1.500 0 0 1 0 2.100L20 7.500z" fill="#ef5d8a"/><path d="M14.500 6l3.500 3.500" fill="none" stroke-width="1"/>',
+  meta: IK_KR('M5 3v18.500', '#b07a45', 1.4) + '<path d="M6 4h13v9H6z" fill="#fff"/><path d="M6 4h3.200v3H6zM12.500 4h3.200v3h-3.200zM9.200 7h3.300v3H9.200zM15.700 7H19v3h-3.300zM6 10h3.200v3H6zM12.500 10h3.200v3h-3.200z" fill="#3a2410" stroke="none"/>',
+  paczka: '<path d="M3.500 8L12 4l8.500 4v9L12 21l-8.500-4z" fill="#d9a05b"/><path d="M3.500 8l8.500 4 8.500-4M12 12v9" fill="none"/><path d="M7.800 6l8.500 4v3" fill="none" stroke="#f4ecd8" stroke-width="1.600"/>',
+  beczka: '<path d="M6 4h12c2 5 2 11 0 16H6C4 15 4 9 6 4z" fill="#b07a45"/><path d="M4.800 8.500h14.400M4.800 15.500h14.400" fill="none" stroke="#5a4630" stroke-width="1.800"/>',
+  dlon: IK_SYL('<rect x="6.300" y="5.500" width="2.900" height="9" rx="1.450"/><rect x="9.400" y="3" width="2.900" height="11" rx="1.450"/><rect x="12.500" y="3.500" width="2.900" height="11" rx="1.450"/><rect x="15.600" y="6" width="2.900" height="9" rx="1.450"/><path d="M6.300 11.500h12.200V16a5.500 5.500 0 0 1-5.500 5.500h-1.200A5.500 5.500 0 0 1 6.300 16z"/><path d="M7 16.500l-3.700-3.300a1.600 1.600 0 0 1 2.200-2.300l2.500 2z"/>', '#f3c99b'),
+  // --- pory roku i pogoda
+  slonce: IK_KR('M12 2.500v3M12 18.500v3M2.500 12h3M18.500 12h3M5.300 5.300l2.100 2.100M16.600 16.600l2.100 2.100M5.300 18.700l2.100-2.100M16.600 7.400l2.100-2.100', '#f7c93a', 1.4) + '<circle cx="12" cy="12" r="4.800" fill="#f7c93a"/>',
+  sniezynka: IK_KR('M12 2.500v19M3.800 7.200l16.400 9.600M3.800 16.800l16.400-9.600M10 3.500l2 2 2-2M10 20.500l2-2 2 2', '#bfe6fb', 1.5),
+  lisc: '<path d="M5 19C4 11 8 5 19 4.500c.5 9-4 15-12 14.500z" fill="#e0812c"/><path d="M4 20.500C8 15 12 11 16.500 7.500M9.500 15L9 11M12.500 12l4 .5" fill="none" stroke-width="1.200"/>',
+  deszcz: IK_CHMURA + '<path d="M8.500 18l-1 3M12.500 18l-1 3M16.500 18l-1 3" fill="none" stroke="#4aa3e0" stroke-width="1.800"/>',
+  snieg: IK_CHMURA + '<circle cx="8" cy="19.500" r="1.300" fill="#fff" stroke-width=".9"/><circle cx="12.500" cy="20" r="1.300" fill="#fff" stroke-width=".9"/><circle cx="16.500" cy="19" r="1.300" fill="#fff" stroke-width=".9"/>',
+  wiatr: IK_KR('M3 9h10a3 3 0 1 0-3-3M3 13.500h15a3 3 0 1 1-3 3M3 18h6', '#c9d6df', 1.6),
+  fala: '<path d="M2 16c2.500-7 8-10 13-7-3 0-4.500 2-4 4 .5 2 3 2.500 5 1 1.500-1 3.500-1 6 1v5H2z" fill="#4aa3e0"/><path d="M2.500 20.500c2-1.500 4-1.500 6 0s4 1.500 6 0 4-1.500 7 0" fill="none" stroke="#dff1fb" stroke-width="1.300"/>',
+  susza: '<rect x="3" y="6" width="18" height="13" rx="2.500" fill="#d9b27a"/><path d="M8 6l1.500 4L7 13l2 6M15 6l-1 3.500 3 2.500-1.500 7M9.500 10l5-.5M7 13l-4 1M17 12l4-1" fill="none" stroke="#8a5a2b" stroke-width="1.100"/>',
+  // --- plony i drzewka
+  marchew: '<path d="M3.500 20.500C6 13 10 8.500 13.500 7.500c2 .5 3 1.500 3.500 3.500-1 3.500-5.500 7.500-13.500 9.500z" fill="#f08a2c"/><path d="M15 9c0-3 1-5 3-6.500.5 2-.3 4-1.500 5.500 1.500-1.300 3.500-1.800 5.500-1.200-1.300 2-3.300 3-6 3z" fill="#5fb84a"/><path d="M9 13.500l1.800 1.300M11.500 10.800l1.500 1.200M6.500 16.500l1.300 1" fill="none" stroke="#b8621a" stroke-width="1.100"/>',
+  ziemniak: '<path d="M4 13c-1-4 3-8.500 8-8 5 .3 8.500 3 8.500 7.500 0 4-3.500 7-8 7s-7.500-2.500-8.500-6.500z" fill="#c99a5b"/><circle cx="9" cy="10" r=".9" fill="#8a5a2b" stroke="none"/><circle cx="14.500" cy="9" r=".9" fill="#8a5a2b" stroke="none"/><circle cx="12.500" cy="14.500" r=".9" fill="#8a5a2b" stroke="none"/><circle cx="16.500" cy="13.500" r=".8" fill="#8a5a2b" stroke="none"/><circle cx="7.500" cy="14.500" r=".8" fill="#8a5a2b" stroke="none"/>',
+  kapusta: '<circle cx="12" cy="13" r="8.500" fill="#8fd16a"/><path d="M12 4.500c-4 2.500-5 8-2.500 13M12 4.500c4 2.500 5 8 2.500 13M5.500 9.500c2.500 2 4 5.500 4 11M18.500 9.500c-2.500 2-4 5.500-4 11" fill="none" stroke="#4f9a3a" stroke-width="1.200"/>',
+  truskawka: '<path d="M12 21.500C6.500 19 3.500 14 5 9.500 6 7 9 6.500 12 8c3-1.500 6-1 7 1.500 1.500 4.500-1.500 9.500-7 12z" fill="#e8483f"/><path d="M7 6.500L12 8l5-1.500-2.500-1.500L12 2.500 9.500 5z" fill="#5fb84a"/><circle cx="9" cy="12" r=".7" fill="#fde58a" stroke="none"/><circle cx="12.500" cy="11.500" r=".7" fill="#fde58a" stroke="none"/><circle cx="15.500" cy="13" r=".7" fill="#fde58a" stroke="none"/><circle cx="10.500" cy="15.500" r=".7" fill="#fde58a" stroke="none"/><circle cx="13.500" cy="16.500" r=".7" fill="#fde58a" stroke="none"/>',
+  czosnek: '<path d="M12 3c0 3 1 4.500 3.500 6.500C18 11.500 19 13.500 19 15.500c0 3-3 5-7 5s-7-2-7-5c0-2 1-4 3.500-6C11 7.500 12 6 12 3z" fill="#f4ecd8"/><path d="M12 8c-2 3-2.500 7-1.500 12M12 8c2 3 2.500 7 1.500 12" fill="none" stroke="#b9a98e" stroke-width="1.100"/>',
+  kukurydza: '<path d="M12 2.500c3.500 2 5 6.500 5 10.500s-2 7.500-5 8.500c-3-1-5-4.500-5-8.500s1.500-8.500 5-10.500z" fill="#f7c93a"/><path d="M9.500 6.500h5M8 10h8M7.500 13.500h9M10 4.500v12M12 3v14M14 4.500v12" fill="none" stroke="#d99a1f" stroke-width=".9"/><path d="M12 21.500c-5 0-8-4-7.500-10 2.500 2 5.500 5 7.500 10zM12 21.500c5 0 8-4 7.500-10-2.500 2-5.500 5-7.500 10z" fill="#5fb84a"/>',
+  pomidor: '<circle cx="12" cy="13.500" r="8" fill="#e8483f"/><path d="M12 6.500V3.500" fill="none" stroke-width="1.800"/><path d="M12 7L8 5.500l2.500 3L8 10.500l4-1 4 1-2.500-2 2.500-3z" fill="#5fb84a" stroke-width="1.100"/>',
+  dynia: '<ellipse cx="12" cy="14" rx="9.500" ry="7" fill="#f08a2c"/><path d="M12 7c-3 2-3 12 0 14M12 7c3 2 3 12 0 14M7.500 8c-2.500 3-2.500 9 0 12M16.500 8c2.500 3 2.500 9 0 12" fill="none" stroke="#b8621a" stroke-width="1.100"/><path d="M11 7.200c0-2 .5-3.200 2-4.200l1.500 1c-1 .8-1.300 1.800-1.300 3.200z" fill="#5a9a3c"/>',
+  baklazan: '<path d="M16.500 7c2.500 2.500 2.500 7-1 10.500S7 22.500 4.500 20 3 13.500 8 10.500c2.500-1.500 4.500-3 5.500-5z" fill="#7b4bb0"/><path d="M13 5.500c1-2.500 4-3 5.500-1.500l-1 1.500 2 1.500c-1 1.500-3 2-4.500 1z" fill="#5fb84a"/>',
+  arbuz: '<path d="M2.500 8a9.500 9.500 0 0 0 19 0z" fill="#5fb84a"/><path d="M4.700 8a7.300 7.300 0 0 0 14.600 0z" fill="#ef5360" stroke-width="1"/><circle cx="9" cy="10.500" r=".8" fill="#3a2410" stroke="none"/><circle cx="12" cy="12.500" r=".8" fill="#3a2410" stroke="none"/><circle cx="15" cy="10.500" r=".8" fill="#3a2410" stroke="none"/>',
+  gruszka: '<path d="M12 5.500c2.500 0 3.300 2 3.500 4 .3 2.500 3 3.500 3 7 0 3-3 5-6.500 5s-6.500-2-6.500-5c0-3.500 2.700-4.500 3-7 .2-2 1-4 3.500-4z" fill="#c9d848"/><path d="M12 5.500c0-1.500.5-2.500 1.500-3.200" fill="none"/><path d="M13.500 3.500c1.500-.8 3-.5 4 .5-1.200 1-2.800 1-4-.5z" fill="#5fb84a" stroke-width="1"/>',
+  wisnia: IK_KR('M8 15C8 9 12 5 17.500 3.500M16.500 14c0-4 0-7 1-10.500', '#5a9a3c', 1.1) + '<circle cx="7.500" cy="17" r="4.200" fill="#d8323f"/><circle cx="16.500" cy="16.500" r="4.200" fill="#d8323f"/><path d="M17.500 3.500c-2.500-.8-4.500 0-5.500 1.800 2 .8 4 .2 5.500-1.800z" fill="#5fb84a" stroke-width="1"/>',
+  brzoskwinia: '<path d="M12 6.500c4.500-1.500 8.500 1.500 8.500 6.500s-4 8.500-8.500 8.500S3.500 18 3.500 13s4-8 8.500-6.500z" fill="#f7a66b"/><path d="M12 6.500c-2 3.500-2 9 0 14" fill="none" stroke="#d87a3a" stroke-width="1.200"/><path d="M12 6.500c0-2 1.500-3.500 4-4 .5 2.500-1.500 4-4 4z" fill="#5fb84a" stroke-width="1"/>',
+  len: IK_KR('M12 21V8.500M7.500 21c0-4.500.5-7.500 1.500-10M16.500 21c0-4.500-.5-7.500-1.500-10', '#5a9a3c', 1.3) + '<circle cx="12" cy="6" r="2.700" fill="#7fa8f5"/><circle cx="8.300" cy="9" r="2.300" fill="#7fa8f5"/><circle cx="15.700" cy="9" r="2.300" fill="#7fa8f5"/><circle cx="12" cy="6" r=".9" fill="#f7c93a" stroke="none"/><circle cx="8.300" cy="9" r=".8" fill="#f7c93a" stroke="none"/><circle cx="15.700" cy="9" r=".8" fill="#f7c93a" stroke="none"/>',
+  tulipan: IK_KR('M12 21.500V12', '#5a9a3c', 1.4) + '<path d="M12 18.500c-3 0-5-2-5.500-4.500 3 0 5 1.500 5.500 4.500zM12 18.500c3 0 5-2 5.500-4.500-3 0-5 1.500-5.500 4.500z" fill="#5fb84a"/><path d="M7.500 4.500c1.500 0 2.500.8 3 1.800L12 3l1.500 3.300c.5-1 1.500-1.800 3-1.800v5a4.500 4.500 0 0 1-9 0z" fill="#ef5d8a"/>',
+  grzyb: '<path d="M9.500 13c-.5 3-1 5-1.500 7.500h8c-.5-2.500-1-4.500-1.500-7.500z" fill="#fff8e6"/><path d="M3 12a9 8 0 0 1 18 0c0 1.800-18 1.800-18 0z" fill="#e8483f"/><circle cx="8" cy="8.500" r="1.500" fill="#fff" stroke-width=".8"/><circle cx="13.500" cy="6.500" r="1.800" fill="#fff" stroke-width=".8"/><circle cx="17" cy="10" r="1.200" fill="#fff" stroke-width=".8"/>',
+  palma: IK_KR('M12 21.500c0-5 .5-8.500 1.500-11.500', '#b07a45', 1.9) + '<path d="M13.500 10c-3-4-7-4.500-10-2.500 3.500 0 6 .5 10 2.500zM13.500 10c3-4 6.500-4 9-2-3 0-5.500.3-9 2zM13.500 10c-1-4-4-6.500-7.500-6.500 3 1.500 5.500 3.500 7.500 6.500zM13.500 10c1.500-3.500 4-5.500 7-5.500-2.500 1.500-5 3-7 5.500z" fill="#5fb84a" stroke-width="1.100"/>',
+  // --- zwierzęta i to, co dają
+  kura: '<path d="M8.500 6.500c-1-2.500 1.500-4 2.500-2 .3-2 3-2 3 0 1.200-1.800 3.500-.5 2.500 2z" fill="#e8483f"/><circle cx="12" cy="13.500" r="7.800" fill="#fff8e6"/><circle cx="9" cy="12" r="1.100" fill="#3a2410" stroke="none"/><circle cx="15" cy="12" r="1.100" fill="#3a2410" stroke="none"/><path d="M11 17.300c0 2.200 2 2.200 2 0z" fill="#e8483f" stroke-width=".9"/><path d="M12 13l2.200 2-2.200 2-2.200-2z" fill="#f79a2e" stroke-width="1"/>',
+  jajko: '<path d="M12 2.500c4 0 7 6 7 11a7 7 0 0 1-14 0c0-5 3-11 7-11z" fill="#f6e3c5"/><path d="M8.500 9c.5-1.500 1.300-2.500 2.200-3.200" fill="none" stroke="#fff" stroke-width="1.300"/>',
+  owca: '<path d="M8.700 10.500l-2.700 1.200M15.300 10.500l2.700 1.200" fill="none" stroke-width="2"/><path d="M6 17a3.500 3.500 0 0 1-1-6.500 4 4 0 0 1 6-4 4.500 4.500 0 0 1 7.500 1.500 3.800 3.800 0 0 1 .5 7.500A3.500 3.500 0 0 1 14 18.500a4 4 0 0 1-6 0A3 3 0 0 1 6 17z" fill="#fff8e6"/><ellipse cx="12" cy="13" rx="3.300" ry="4" fill="#4a3a2c"/><circle cx="10.800" cy="12" r=".7" fill="#fff" stroke="none"/><circle cx="13.200" cy="12" r=".7" fill="#fff" stroke="none"/>',
+  welna: '<circle cx="11.500" cy="12" r="8" fill="#ef8f5a"/><path d="M5 9c4-1 9 0 13.500 3.500M4 13c4-2 9-1 13 3M7.500 5.500c2 3 3 8 2 14M12.500 4.500c2.500 3 3.500 8 2.500 14" fill="none" stroke="#c8642e" stroke-width="1.100"/><path d="M17.500 17.500c2 1 3 2 3.500 4" fill="none" stroke-width="1.300"/>',
+  mleko: '<path d="M7 4h10l-1.200 16.500H8.200z" fill="#e9f4fb"/><path d="M7.400 9h9.200l-.8 11.500H8.200z" fill="#fff" stroke-width="1"/>',
+  swinia: '<path d="M6 8L4.500 3.500 9 6zM18 8l1.500-4.500L15 6z" fill="#e8809a"/><circle cx="12" cy="13" r="8" fill="#f5a9b8"/><ellipse cx="12" cy="15" rx="3.500" ry="2.500" fill="#e8809a" stroke-width="1.100"/><circle cx="10.800" cy="15" r=".7" fill="#3a2410" stroke="none"/><circle cx="13.200" cy="15" r=".7" fill="#3a2410" stroke="none"/><circle cx="9" cy="11" r=".9" fill="#3a2410" stroke="none"/><circle cx="15" cy="11" r=".9" fill="#3a2410" stroke="none"/>',
+  pszczola: '<ellipse cx="8.500" cy="7" rx="3.200" ry="2.400" fill="#dff1fb" transform="rotate(-25 8.500 7)" stroke-width="1"/><ellipse cx="15" cy="6.500" rx="3.200" ry="2.400" fill="#dff1fb" transform="rotate(25 15 6.500)" stroke-width="1"/><ellipse cx="12" cy="14" rx="6.500" ry="5" fill="#f7c93a"/><path d="M9.500 10.300v7.400M14 10v8" fill="none" stroke-width="2"/><circle cx="17" cy="13" r=".9" fill="#3a2410" stroke="none"/>',
+  strach: IK_KR('M12 12v9.500M4.500 14h15', '#b07a45', 1.8) + '<path d="M8.500 12.500h7l1 6h-9z" fill="#5fa8e8"/><circle cx="12" cy="8.500" r="3.600" fill="#f1dfae"/><path d="M6.500 6.500h11" fill="none" stroke-width="2"/><path d="M8.800 6.300c0-4.300 6.400-4.300 6.400 0z" fill="#e8c35a"/><circle cx="10.700" cy="8.800" r=".6" fill="#3a2410" stroke="none"/><circle cx="13.300" cy="8.800" r=".6" fill="#3a2410" stroke="none"/>',
+  okon: IK.ryba.replace('#5db7e8', '#f2a03a') + '<path d="M13.500 8.300v7.400M16 9.300v5.400" fill="none" stroke="#fff" stroke-width="1.300"/>',
+  karp: IK.ryba.replace('#5db7e8', '#b98a4e'),
+  perla: '<path d="M3 13c0-6 4-9 9-9s9 3 9 9z" fill="#c9b6d9"/><path d="M7 6.500l1.500 4M12 4.500V9M17 6.500l-1.500 4" fill="none" stroke-width="1"/><path d="M3 13c2 5 5 7 9 7s7-2 9-7z" fill="#a892be"/><circle cx="12" cy="13" r="3" fill="#fff" stroke-width="1"/>',
+  muszla: '<path d="M12 4c5 0 8.500 4 8.500 8.500 0 3-2.500 5-5 5.500l-1 2.500h-5l-1-2.500c-2.500-.5-5-2.500-5-5.500C3.500 8 7 4 12 4z" fill="#f5c9a8"/><path d="M12 4v14M7.500 5.500l3 12.500M16.500 5.500l-3 12.500M4.500 9.500l5 8M19.500 9.500l-5 8" fill="none" stroke="#d89a6c" stroke-width="1"/>',
+  but: '<path d="M8 3h6v10c2.500.5 6 1.500 6.500 5v2.500H8z" fill="#8a5a2b"/><path d="M8 18.500h12.500M8 6h6" fill="none" stroke-width="1"/>',
+  // --- budynki i ozdoby
+  stodola: '<path d="M3 11l9-7.500 9 7.500v9.500H3z" fill="#c8503a"/><path d="M2 11.500L12 3l10 8.500" fill="none" stroke-width="2"/><rect x="9" y="13" width="6" height="7.500" fill="#f4ecd8"/><path d="M9 13l6 7.500M15 13l-6 7.500" fill="none" stroke-width="1"/>',
+  wiatrak: '<path d="M9 21.500L10.500 11h3L15 21.500z" fill="#f4ecd8"/><path d="M12 9L5 3.500l-1.500 2zM12 9l7-5.500 1.500 2zM12 9l-7 5.500-1.500-2zM12 9l7 5.500 1.500-2z" fill="#b07a45"/><circle cx="12" cy="9" r="1.500" fill="#f2c14e" stroke-width="1"/>',
+  zraszacz: '<path d="M8 3c2 3 3.500 5 3.500 7a3.500 3.500 0 0 1-7 0c0-2 1.500-4 3.500-7z" fill="#5fcbf2"/><path d="M16.500 8c1.800 2.600 3 4.300 3 6a3 3 0 0 1-6 0c0-1.700 1.200-3.400 3-6z" fill="#5fcbf2"/><path d="M9.500 15c1.200 1.800 2 3 2 4a2 2 0 0 1-4 0c0-1 .8-2.200 2-4z" fill="#8fdcf7"/>',
+  wiadro: '<path d="M5 8c0-6.500 14-6.500 14 0" fill="none" stroke-width="1.300"/><path d="M5 8h14l-1.800 12.500H6.800z" fill="#8f9aa3"/><ellipse cx="12" cy="8" rx="7" ry="2" fill="#5fcbf2"/>',
+  poidlo: '<path d="M6 18v3M18 18v3" fill="none" stroke-width="2.200"/><path d="M2.500 9.500h19l-2 9h-15z" fill="#b07a45"/><path d="M4.200 11.500h15.600l-.5 2.200H4.700z" fill="#5fcbf2" stroke-width="1"/>',
+  balwan: '<circle cx="12" cy="16" r="5.800" fill="#fff"/><circle cx="12" cy="7.500" r="4" fill="#fff"/><circle cx="10.700" cy="7" r=".7" fill="#3a2410" stroke="none"/><circle cx="13.300" cy="7" r=".7" fill="#3a2410" stroke="none"/><path d="M12 8.200l2.700.8-2.700.5z" fill="#f08a2c" stroke-width=".8"/><circle cx="12" cy="14" r=".8" fill="#3a2410" stroke="none"/><circle cx="12" cy="17" r=".8" fill="#3a2410" stroke="none"/>',
+  fontanna: IK_KR('M12 15V4M12 6.500C9 3.500 6 5.500 6 9.500M12 6.500c3-3 6-1 6 3', '#5fcbf2', 1.5) + '<path d="M3 14.500h18l-2 6H5z" fill="#aab3bb"/><path d="M4.800 16.300h14.400" fill="none" stroke="#5fcbf2" stroke-width="1.600"/>',
+  latarnia: '<path d="M12 2v2.500M12 19.500V22" fill="none"/><rect x="8" y="7" width="8" height="10" rx="2" fill="#f79a2e"/><rect x="9" y="4.500" width="6" height="2.500" rx=".6" fill="#5a4630"/><rect x="9" y="17" width="6" height="2.500" rx=".6" fill="#5a4630"/><path d="M12 9.500c1 1.200 1.500 2 1.500 3a1.500 1.500 0 0 1-3 0c0-1 .5-1.800 1.500-3z" fill="#fde58a" stroke-width=".9"/>',
+  kaf_braz: IK_KAF('#9a6b3f', '<path d="M7 9h10M7 12.500h10M7 16h10" fill="none" stroke="#c99664" stroke-width="1.300"/>'),
+  kaf_piasek: IK_KAF('#ecd58a', '<circle cx="8.500" cy="9" r=".8" fill="#c9a94e" stroke="none"/><circle cx="14" cy="8" r=".8" fill="#c9a94e" stroke="none"/><circle cx="11" cy="13" r=".8" fill="#c9a94e" stroke="none"/><circle cx="15.500" cy="15" r=".8" fill="#c9a94e" stroke="none"/><circle cx="8" cy="16.500" r=".8" fill="#c9a94e" stroke="none"/>'),
+  kaf_trawa: IK_KAF('#6fbf4a', '<path d="M7.500 16l1-3 1 3M12 12l1-3 1 3M15 17l1-3 1 3" fill="none" stroke="#3f8a2a" stroke-width="1.200"/>'),
+  kaf_woda: IK_KAF('#4aa3e0', '<path d="M6.500 10q2-1.800 4 0t4 0 3 0M6.500 15q2-1.800 4 0t4 0 3 0" fill="none" stroke="#dff1fb" stroke-width="1.300"/>'),
+  gora: '<path d="M2 20L9 7l4 6 2.500-3.500L22 20z" fill="#8f9aa3"/><path d="M9 7l-2.300 4.300 2.300-1 1.500 1.500 1.200-1.300z" fill="#fff" stroke-width="1"/>',
+  jaskinia: '<path d="M2.500 20c0-9 4-15 9.500-15s9.500 6 9.500 15z" fill="#8f9aa3"/><path d="M7.500 20c0-5 2-8.500 4.500-8.500s4.500 3.500 4.500 8.500z" fill="#2b2118"/>',
+  drabina: IK_KR('M8 2.500v19M16 2.500v19M8 7h8M8 12h8M8 17h8', '#c9965a', 1.7),
+  // --- kopalnia: rudy i sztabki
+  ruda_m: IK_RUDA('#e08a3c', '#f7c08a'), ruda_z: IK_RUDA('#8f9aa3', '#c9d2d9'), ruda_s: IK_RUDA('#e9eef2', '#ffffff'),
+  sztab_m: IK_SZTAB('#d9813a', '#f2a865'), sztab_z: IK_SZTAB('#7d8791', '#aab3bb'),
+  // --- jedzenie i kuchnia
+  chleb: '<path d="M3 11c0-4 4-6.500 9-6.500s9 2.500 9 6.500c0 1.500-1 2.300-2 2.800V19a1.500 1.500 0 0 1-1.500 1.500h-11A1.500 1.500 0 0 1 5 19v-5.200c-1-.5-2-1.300-2-2.800z" fill="#d9a05b"/><path d="M8.500 8l1.500 2.500M12 7.200l1.500 2.500M15.500 8l1.500 2.500" fill="none" stroke="#a8702f" stroke-width="1.400"/>',
+  patelnia: IK_KR('M15.500 15.500l6 4.500', '#5a4630', 2) + '<circle cx="10" cy="12" r="7.500" fill="#4a4f57"/><path d="M6 12c0-3 3-4.500 5-3.500 2-1 4 1 3.500 3 .8 2-1 4-3 3.500-2 1.500-5.500 0-5.500-3z" fill="#fff8e6" stroke-width="1"/><circle cx="10.200" cy="12" r="2" fill="#f7c93a" stroke-width=".8"/>',
+  ryba_p: IK_KR('M3 21L21 3', '#b07a45', 1.5) + '<path d="M7.500 16c-1.500-3.500 1-8 5.500-9 3.500 1 4.500 4 2 7s-5.500 4-7.500 2z" fill="#d9813a"/><path d="M10 11.500l3 3M12 9.500l3 3" fill="none" stroke="#8a4a1c" stroke-width="1.100"/>',
+  salatka: '<path d="M5 11.500c0-3 2-5 4.500-4 .5-2.500 4-3 5.500-.5 2.500-1 4.500 1.500 4 4.500z" fill="#6fbf4a"/><circle cx="10" cy="9.500" r="1.300" fill="#e8483f" stroke-width=".8"/><circle cx="15" cy="9" r="1.100" fill="#f7c93a" stroke-width=".8"/><path d="M3 11.500h18a9 9 0 0 1-18 0z" fill="#f4ecd8"/>',
+  zupa: '<path d="M9 6.500c-1-1.500 1-2 0-3.500M13.500 6.500c-1-1.500 1-2 0-3.500" fill="none" stroke="#9fb0bd" stroke-width="1.300"/><path d="M2 12.500h2M20 12.500h2" fill="none" stroke-width="2.200"/><path d="M4 10h16v6a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z" fill="#8f9aa3"/><ellipse cx="12" cy="10" rx="8" ry="2.200" fill="#e0812c"/>',
+  ciasto: '<path d="M2.500 12h19L19 19.500H5z" fill="#d9a05b"/><path d="M3 12c0-4 4-6.500 9-6.500s9 2.500 9 6.500z" fill="#f2c98a"/><path d="M9 8.500l1 2M12 8v2.200M15 8.500l-1 2" fill="none" stroke="#a8702f" stroke-width="1.200"/>',
+  gulasz: '<path d="M19 12.500h3.500" fill="none" stroke-width="2.400"/><path d="M3 11h16v3a6 6 0 0 1-6 6H9a6 6 0 0 1-6-6z" fill="#4a4f57"/><ellipse cx="11" cy="11" rx="8" ry="2.400" fill="#c8503a"/><circle cx="8.500" cy="10.800" r="1" fill="#f7c93a" stroke="none"/><circle cx="12.500" cy="11.400" r="1" fill="#6fbf4a" stroke="none"/><circle cx="15" cy="10.500" r=".8" fill="#f4ecd8" stroke="none"/>',
+  uczta: '<rect x="2.500" y="5" width="19" height="14" rx="2.500" fill="#8a5a2b"/><rect x="4.500" y="7" width="7" height="10" rx="1" fill="#fff8e6" stroke-width="1"/><rect x="12.500" y="7" width="7" height="4.500" rx="1" fill="#e8483f" stroke-width="1"/><rect x="12.500" y="12.500" width="7" height="4.500" rx="1" fill="#6fbf4a" stroke-width="1"/>',
+  mieso: IK_KR('M14 14l5 5', '#f4ecd8', 2) + '<circle cx="19.800" cy="18" r="1.700" fill="#f4ecd8" stroke-width="1"/><circle cx="18" cy="19.800" r="1.700" fill="#f4ecd8" stroke-width="1"/><path d="M4 9c0-4 5-6.500 9-4.500s5.500 6.500 3 9.500-8 3.500-10.500 1S4 11.500 4 9z" fill="#c8503a"/><path d="M7 8.500c1-1.500 2.500-2 4-2" fill="none" stroke="#f0a090" stroke-width="1.300"/>',
+  sztucce: IK_KR('M7.500 3v18M5 3v5a2.500 2.500 0 0 0 5 0V3', '#dfe6ec', 1.3) + '<path d="M15 21V3c3 1.500 4 5 4 9h-4" fill="#dfe6ec"/>',
+  // --- ubrania i broń
+  koszula: IK_KOSZULA('#5fa8e8'),
+  stroj: IK_KOSZULA('#6fae5a') + '<path d="M7 15.500h10" fill="none" stroke="#8a5a2b" stroke-width="2"/>',
+  miecz: '<path d="M20.500 3.500L19 9l-8 8-3.500-3.500 8-8z" fill="#dfe6ec"/>' + IK_KR('M6 12l6 6', '#f2c14e', 2.2) + IK_KR('M8 16l-3.500 3.500', '#8a5a2b', 2.2),
+  wioslo: IK_KR('M4.500 19.500L15 9', '#c9965a', 1.7) + '<ellipse cx="17.300" cy="6.700" rx="2.500" ry="4.400" transform="rotate(45 17.300 6.700)" fill="#c9965a"/>',
+  // --- morze i mapa
+  lodka: IK_KR('M7 4.500l5 9.500M17 4.500l-5 9.500', '#e8c98a', 1.3) + '<path d="M1.500 12.500h21c-1.300 3.800-3.800 6-7.500 6H9c-3.700 0-6.200-2.200-7.500-6z" fill="#b07a45"/><path d="M3.800 15h16.400" fill="none" stroke="#7a4f26" stroke-width="1.100"/>',
+  galeon: '<path d="M8 15.500V3M15.500 15.500V5" fill="none" stroke-width="1.600"/><path d="M8 4c3 1 4.500 3 4.500 5.500S11 13 8 13.500zM15.500 6c2.500 1 3.500 2.500 3.500 4s-1 2.800-3.500 3.500z" fill="#fff8e6"/><path d="M2 15h20l-2.500 5.500h-15z" fill="#8a5a2b"/>',
+  ster: IK_KR('M12 2v20M2 12h20M5 5l14 14M19 5L5 19', '#b07a45', 1.3) + '<circle cx="12" cy="12" r="6" fill="none" stroke-width="4.200"/><circle cx="12" cy="12" r="6" fill="none" stroke="#c9965a" stroke-width="2"/><circle cx="12" cy="12" r="2" fill="#f2c14e" stroke-width="1"/>',
+  luneta: '<path d="M10 16l-2.500 5.500M11 15.500l3 6" fill="none" stroke-width="1.500"/><path d="M3 13.500L14 7l2.500 4.300-11 6.500z" fill="#b07a45"/><path d="M14 7l4.500-2.700L21 8.700l-4.500 2.600z" fill="#f2c14e"/>',
+  czaszka: '<path d="M12 3c5 0 8 3.500 8 7.500 0 2.500-1.200 4.300-3 5.500v3.500H7V16c-1.800-1.200-3-3-3-5.500C4 6.500 7 3 12 3z" fill="#f4ecd8"/><circle cx="9" cy="11" r="2" fill="#3a2410" stroke="none"/><circle cx="15" cy="11" r="2" fill="#3a2410" stroke="none"/><path d="M12 13.500l-1 2h2z" fill="#3a2410" stroke-width=".6"/><path d="M10 17v2.500M12 17v2.500M14 17v2.500" fill="none" stroke-width="1"/>',
+  cel: '<circle cx="12" cy="12" r="9" fill="#fff"/><circle cx="12" cy="12" r="6" fill="#e8483f" stroke-width="1"/><circle cx="12" cy="12" r="3" fill="#fff" stroke-width="1"/><circle cx="12" cy="12" r="1.100" fill="#e8483f" stroke="none"/>',
+  ciezarowka: '<rect x="2" y="7" width="12" height="9.500" rx="1" fill="#f4ecd8"/><path d="M14 10h4l3.500 3.500v3H14z" fill="#4aa3e0"/><circle cx="7" cy="17.500" r="2.300" fill="#4a4f57"/><circle cx="17.500" cy="17.500" r="2.300" fill="#4a4f57"/>',
+  // --- buźki (nastrój klientów, zwierząt, gracza)
+  buzia_ok: IK_BUZIA('#f7c93a', IK_OCZY, '<path d="M8.300 14.300q3.700 3.200 7.400 0" fill="none" stroke-width="1.600"/>'),
+  buzia_super: IK_BUZIA('#f7c93a', IK_OCZY, '<path d="M7.500 13.500h9a4.500 4.500 0 0 1-9 0z" fill="#8a3b2a" stroke-width="1"/>'),
+  buzia_smutna: IK_BUZIA('#f2c14e', IK_OCZY, '<path d="M8.500 16.800q3.500-3 7 0" fill="none" stroke-width="1.600"/>'),
+  buzia_zla: IK_BUZIA('#f08a4a', IK_OCZY, '<path d="M8.500 17q3.500-3 7 0M6.800 7l3.500 1.500M17.200 7l-3.500 1.500" fill="none" stroke-width="1.600"/>'),
+  buzia_padl: IK_BUZIA('#f2c14e', '<path d="M7.300 8.300l3 3M10.300 8.300l-3 3M13.700 8.300l3 3M16.700 8.300l-3 3" fill="none" stroke-width="1.500"/>', '<circle cx="12" cy="16" r="1.700" fill="#8a3b2a" stroke-width="1"/>'),
+  buzia_sen: IK_BUZIA('#f7c93a', '<path d="M7.300 10.500q1.500 1.500 3 0M13.700 10.500q1.500 1.500 3 0" fill="none" stroke-width="1.500"/>', '<circle cx="12" cy="15.800" r="1.400" fill="#8a3b2a" stroke-width="1"/>', '<path d="M17 2h4l-4 4h4" fill="none" stroke="#4aa3e0" stroke-width="1.400"/>')
+});
+const IK_SVG = id => '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><g stroke="#3a2410" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">' + IK[id] + '</g></svg>';
+// obrazek SVG do wstawienia wprost w HTML (px = bok w pikselach)
+function iko(id, px) { if (!IK[id]) return ''; const s = px || 20; return '<svg class="iko" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="' + s + '" height="' + s + '" style="vertical-align:-0.22em;flex:none"><g stroke="#3a2410" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">' + IK[id] + '</g></svg>'; }
+// które emoji z tekstów gry zastępujemy własną ikoną (klucze bez znaku odmiany U+FE0F)
+const IK_E = { '💰': 'moneta', '💎': 'diament', '🎀': 'kokarda', '❤': 'serce', '⭐': 'gwiazda', '🏅': 'medal', '🧰': 'skrzynia', '🗺': 'mapa', '🧺': 'kosz', '🎒': 'plecak', '🏡': 'dom', '🏠': 'dom', '🪵': 'drewno', '🪨': 'kamien', '⛵': 'lodz', '⛏': 'kilof', '🪓': 'siekiera', '✋': 'reka', '💧': 'kropla', '🔒': 'klodka', '🌾': 'klos', '🪚': 'pila', '⚔': 'miecze', '🚪': 'drzwi', '🌱': 'sadzonka', '👑': 'korona', '🧭': 'kompas', '🏝': 'wyspa', '⚓': 'kotwica', '🔥': 'ogien', '🍾': 'butelka', '🛏': 'lozko', '🔨': 'mlot', '⚒': 'mlot', '🕸': 'siec', '🚩': 'flaga', '🛒': 'wozek', '🗑': 'smietnik', '🐟': 'ryba', '🐙': 'osmiornica', '🦈': 'rekin', '🏴‍☠': 'piraci', '🧵': 'nic', '🪢': 'lina', '🖥': 'serwer', '🛡': 'tarcza', '🌳': 'drzewo', '🎣': 'wedka', '🍯': 'miod', '🌻': 'slonecznik', '🍎': 'jablko', '🐄': 'krowa', '✅': 'ok', '⚠': 'uwaga', '⏳': 'klepsydra', '⏱': 'stoper', '💥': 'wybuch', '📢': 'megafon', '🚧': 'zapora', '🔄': 'odswiez', '↻': 'obrot', '❌': 'krzyzyk', '📋': 'lista', '⛔': 'zakaz', '❓': 'pytajnik', '✨': 'iskry', '🔑': 'klucz', '📲': 'telefon', '📱': 'telefon', '🌐': 'globus', '💾': 'dyskietka', '⚙': 'zebatka', '🔊': 'glosnik', '🔇': 'glosnik_wyl', '👣': 'slady', '🌿': 'ziele', '🏗': 'dzwig', '🧙': 'czarodziej', '🪑': 'krzeslo', '🧽': 'gumka', '🔦': 'pochodnia', '⬆': 'strz_g', '➡': 'strz_p', '⬇': 'strz_d', '⬅': 'strz_l', '🗓': 'kalendarz', '▶': 'play', '💬': 'dymek', '📍': 'pinezka', '⚡': 'blyskawica', '🧱': 'cegly', '👁': 'oko', '🙈': 'oko_nie', '🔧': 'klucz_p', '✏': 'olowek', '🏁': 'meta', '📦': 'paczka', '🛢': 'beczka', '👋': 'dlon', '👆': 'dlon',
+  '☀': 'slonce', '❄': 'sniezynka', '🍂': 'lisc', '🌧': 'deszcz', '🌨': 'snieg', '💨': 'wiatr', '🌊': 'fala', '🏜': 'susza',
+  '🥕': 'marchew', '🥔': 'ziemniak', '🥬': 'kapusta', '🍓': 'truskawka', '🧄': 'czosnek', '🌽': 'kukurydza', '🍅': 'pomidor', '🎃': 'dynia', '🍆': 'baklazan', '🍉': 'arbuz', '🍐': 'gruszka', '🍒': 'wisnia', '🍑': 'brzoskwinia', '🎋': 'len', '🌷': 'tulipan', '🍄': 'grzyb', '🌴': 'palma',
+  '🐔': 'kura', '🥚': 'jajko', '🐑': 'owca', '🧶': 'welna', '🥛': 'mleko', '🐖': 'swinia', '🐝': 'pszczola', '🧑‍🌾': 'strach', '🐠': 'okon', '🐡': 'karp', '🦪': 'perla', '🐚': 'muszla', '👢': 'but',
+  '🛖': 'stodola', '🌬': 'wiatrak', '💦': 'zraszacz', '🪣': 'wiadro', '🚰': 'poidlo', '⛄': 'balwan', '⛲': 'fontanna', '🏮': 'latarnia', '🟫': 'kaf_braz', '🟨': 'kaf_piasek', '🟩': 'kaf_trawa', '🟦': 'kaf_woda', '⛰': 'gora', '🕳': 'jaskinia', '🪜': 'drabina',
+  '🟠': 'ruda_m', '🔘': 'ruda_z', '⚪': 'ruda_s', '🟧': 'sztab_m', '⬛': 'sztab_z',
+  '🍞': 'chleb', '🍳': 'patelnia', '🍢': 'ryba_p', '🥗': 'salatka', '🍲': 'zupa', '🥧': 'ciasto', '🥘': 'gulasz', '🍱': 'uczta', '🍖': 'mieso', '🍴': 'sztucce',
+  '👕': 'koszula', '🥋': 'stroj', '🗡': 'miecz', '🏏': 'wioslo', '🛶': 'lodka', '🚢': 'galeon', '🎡': 'ster', '🔭': 'luneta', '☠': 'czaszka', '🎯': 'cel', '🚚': 'ciezarowka',
+  '🙂': 'buzia_ok', '😊': 'buzia_super', '😃': 'buzia_super', '🙁': 'buzia_smutna', '😞': 'buzia_smutna', '😠': 'buzia_zla', '😵': 'buzia_padl', '😴': 'buzia_sen' };
+const IK_RE = new RegExp(Object.keys(IK_E).sort((a, b) => b.length - a.length).map(k => k + '\\uFE0F?').join('|'));
+(function () {
+  if (typeof document === 'undefined' || !document.body) return;
+  const st = document.createElement('style');
+  st.textContent = '.ik{display:inline-block;width:1.22em;height:1.22em;vertical-align:-0.26em;background:center/contain no-repeat;overflow:hidden;text-indent:-99em;white-space:nowrap;line-height:1.22em;text-shadow:none;pointer-events:none}.iko{pointer-events:none}' +
+    Object.keys(IK).map(id => '.ik-' + id + '{background-image:url("data:image/svg+xml,' + encodeURIComponent(IK_SVG(id)) + '")}').join('');
+  document.head.appendChild(st);
+  const POMIN = /^(OPTION|SELECT|TEXTAREA|SCRIPT|STYLE|TITLE|INPUT)$/;
+  const wezel = t => {   // jeden kawałek tekstu: emoji z listy owijamy w <span class="ik …"> – napis (textContent) zostaje identyczny, widać naszą ikonę
+    const s = t.nodeValue, p = t.parentNode; if (!s || !p || !IK_RE.test(s) || POMIN.test(p.nodeName) || (p.classList && p.classList.contains('ik'))) return;
+    const fr = document.createDocumentFragment(); let reszta = s, m;
+    while ((m = IK_RE.exec(reszta))) { if (m.index) fr.appendChild(document.createTextNode(reszta.slice(0, m.index))); const sp = document.createElement('span'); sp.className = 'ik ik-' + IK_E[m[0].replace(/\uFE0F/g, '')]; sp.textContent = m[0]; fr.appendChild(sp); reszta = reszta.slice(m.index + m[0].length); }
+    if (reszta) fr.appendChild(document.createTextNode(reszta)); p.replaceChild(fr, t);
+  };
+  const drzewo = n => { if (n.nodeType === 3) { wezel(n); return; } if (n.nodeType !== 1 || POMIN.test(n.nodeName) || n.classList.contains('ik')) return; const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT), L = []; while (w.nextNode()) L.push(w.currentNode); for (const t of L) wezel(t); };
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === 'characterData') wezel(m.target); else for (const n of m.addedNodes) drzewo(n); } }).observe(document.body, { childList: true, subtree: true, characterData: true });
+  drzewo(document.body);
+})();
+
+// ---------- te same ikony na płótnie: napisy w świecie 3D, dymki nad polami, pergamin z mapą ----------
+// wszystkie ikony w jednym arkuszu SVG (jeden obrazek do wczytania zamiast prawie dwustu) – gra startuje, gdy arkusz jest gotowy
+const IK_BMP = {}, IK_IDS = Object.keys(IK), IK_KOL = 16, IK_POZ = {}, IK_ARK = { im: null, ok: false }; IK_IDS.forEach((id, i) => { IK_POZ[id] = [(i % IK_KOL) * 26 + 1, ((i / IK_KOL) | 0) * 26 + 1]; });
+const IK_START = typeof Image === 'undefined' ? Promise.resolve() : Promise.race([new Promise(ok => {
+  const w = IK_KOL * 26, h = Math.ceil(IK_IDS.length / IK_KOL) * 26;
+  const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + w * 4 + '" height="' + h * 4 + '" viewBox="0 0 ' + w + ' ' + h + '"><g stroke="#3a2410" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round">' +
+    IK_IDS.map(id => '<svg x="' + IK_POZ[id][0] + '" y="' + IK_POZ[id][1] + '" width="24" height="24" viewBox="0 0 24 24">' + IK[id] + '</svg>').join('') + '</g></svg>';
+  const im = new Image(); im.onload = () => { IK_ARK.ok = true; ok(); }; im.onerror = ok; im.src = 'data:image/svg+xml,' + encodeURIComponent(svg); IK_ARK.im = im; }), new Promise(ok => setTimeout(ok, 2500))]);
+function ikBitmapa(id, px) {   // gotowy obrazek ikony w danej wielkości (pamięć podręczna)
+  const k = id + '|' + px; let c = IK_BMP[k]; if (c) return c; const p = IK_POZ[id]; if (!IK_ARK.ok || !p) return null;
+  c = document.createElement('canvas'); c.width = c.height = px; c.getContext('2d').drawImage(IK_ARK.im, p[0] * 4, p[1] * 4, 96, 96, 0, 0, px, px); return IK_BMP[k] = c;
+}
+(function () {
+  if (typeof CanvasRenderingContext2D === 'undefined') return;
+  const P = CanvasRenderingContext2D.prototype, fill0 = P.fillText, stroke0 = P.strokeText, meas0 = P.measureText, RE = new RegExp(IK_RE.source, 'g');
+  const tnij = (g, t) => {   // napis → kawałki: zwykły tekst albo ikona
+    const fs = parseFloat((/(\d+(?:\.\d+)?)px/.exec(g.font) || [0, 16])[1]), S = fs * 1.18, L = []; let ost = 0, m, w = 0; RE.lastIndex = 0;
+    while ((m = RE.exec(t))) { if (m.index > ost) { const s = t.slice(ost, m.index), sw = meas0.call(g, s).width; L.push([s, sw]); w += sw; } L.push([null, S, IK_E[m[0].replace(/\uFE0F/g, '')], m[0]]); w += S; ost = m.index + m[0].length; }
+    if (ost < t.length) { const s = t.slice(ost), sw = meas0.call(g, s).width; L.push([s, sw]); w += sw; }
+    return { L, w, S };
+  };
+  const rys = (g, t, x, y, org, ikony) => {
+    const { L, w, S } = tnij(g, t), al = g.textAlign, bl = g.textBaseline; let cx = al === 'center' ? x - w / 2 : (al === 'right' || al === 'end') ? x - w : x;
+    const gy = bl === 'middle' ? y - S / 2 : (bl === 'top' || bl === 'hanging') ? y : (bl === 'bottom' || bl === 'ideographic') ? y - S : y - S * 0.84;
+    g.textAlign = 'left';
+    for (const [s, sw, id, znak] of L) {
+      if (s !== null) org.call(g, s, cx, y);
+      else { const tr = g.getTransform(), sk = Math.max(0.5, Math.hypot(tr.a, tr.b)), b = ikBitmapa(id, Math.max(8, Math.min(256, Math.ceil(S * sk))));
+        if (!b) org.call(g, znak, cx, y); else if (ikony) g.drawImage(b, cx, gy, S, S); }
+      cx += sw; }
+    g.textAlign = al;
+  };
+  const maIk = t => typeof t === 'string' && t.length > 0 && IK_RE.test(t);
+  P.fillText = function (t, x, y, mw) { if (!maIk(t)) return mw === undefined ? fill0.call(this, t, x, y) : fill0.call(this, t, x, y, mw); rys(this, t, x, y, fill0, true); };
+  P.strokeText = function (t, x, y, mw) { if (!maIk(t)) return mw === undefined ? stroke0.call(this, t, x, y) : stroke0.call(this, t, x, y, mw); rys(this, t, x, y, stroke0, false); };
+  P.measureText = function (t) { return maIk(t) ? { width: tnij(this, t).w } : meas0.call(this, t); };
+})();
     class MiniMqtt {
         constructor(url, clientId) {
             this.url = url; this.id = clientId; this.ws = null; this.connected = false; this.want = false;
@@ -3999,7 +4275,7 @@ setInterval(() => { if (!K.conn || K.lokal) return; wyslij({ t: 'ping' }); if (K
 function dolacz(kod) {
   K.kodJoin = kod; K.stop = false; $('sMsg').textContent = '⏳ Łączę: ' + (NAZWA_SWIATA[kod] || 'świat ' + kod) + '…';
   Net.join(kod, rid(12), c => klient(c), s => { if (!K.gotowe) $('sMsg').textContent = '⚠️ ' + s; });
-  setTimeout(() => { if (!K.gotowe && !K.stop) $('sMsg').innerHTML = '⚠️ <b>' + esc(NAZWA_SWIATA[kod] || kod) + '</b> nie odpowiada – czy serwer na laptopie jest włączony?'; $('sMsg').title = 'P2P: ' + Net.st.p2p + ', przekaźnik: ' + Relay.summary(); }, 22000);
+  setTimeout(() => { if (K.gotowe || K.stop || K.kodJoin !== kod) return; const w = pilotSwiat(kod); if (w && !w.dziala) { pilotWlaczIWejdz(kod, w.slot); return; } $('sMsg').innerHTML = '⚠️ <b>' + esc(NAZWA_SWIATA[kod] || kod) + '</b> nie odpowiada – laptop jest wyłączony albo nie działa na nim „Farma SERWER”. Stan serwerów pokaże przycisk <b>Serwery</b>.'; $('sMsg').title = 'P2P: ' + Net.st.p2p + ', przekaźnik: ' + Relay.summary(); }, 22000);
 }
 function zalozSwiat(kod, slot) {
   const srv = new Serwer(kod, slot); window.SRV = srv;
@@ -4007,7 +4283,7 @@ function zalozSwiat(kod, slot) {
   const [a, b] = paraLokalna(); srv.dodajPol(b); klient(a, true);
   return srv;
 }
-const NAZWA_SWIATA = { FARMA: 'Świat 1', FARMA2: 'Świat 2', FARMA3: 'Świat 3' };
+const NAZWA_SWIATA = { FARMA: 'Świat 1', FARMA2: 'Świat 2', FARMA3: 'Świat 3' }, SWIATY = [['FARMA', 1], ['FARMA2', 2], ['FARMA3', 3]], PILOT_KOD = 'FARMAPILOT';
 function startEkran() {
   $('sWer').textContent = WERSJA; if (renderer) pokazStart(); 
   $('sName').value = LS.get('farma_name', ''); $('sCode').value = LS.get('farma_kod', 'FARMA');
@@ -4015,25 +4291,56 @@ function startEkran() {
   const rys = () => { $('sColors').innerHTML = KOLORY.map((k, i) => '<span class="col' + (i === kol ? ' on' : '') + '" data-i="' + i + '" style="background:' + k + '"></span>').join(''); $('sColors').querySelectorAll('.col').forEach(e => e.onclick = () => { kol = +e.dataset.i; rys(); LS.set('farma_kolor', String(kol)); dzwiek('klik'); }); };
   rys();
   const zap = () => { LS.set('farma_name', cleanName($('sName').value)); LS.set('farma_kolor', String(kol)); };
-  const ost = LS.get('farma_kod', ''); $('sSwiaty').querySelectorAll('button').forEach(b => { b.classList.toggle('ost', b.dataset.k === ost); b.onclick = () => { zap(); $('sCode').value = b.dataset.k; LS.set('farma_kod', b.dataset.k); dolacz(b.dataset.k); }; });
+  const ost = LS.get('farma_kod', ''); $('sSwiaty').querySelectorAll('button').forEach(b => { b.classList.toggle('ost', b.dataset.k === ost); b.onclick = () => { zap(); const kod = b.dataset.k, w = pilotSwiat(kod); $('sCode').value = kod; LS.set('farma_kod', kod); if (w && !w.dziala) pilotWlaczIWejdz(kod, w.slot); else dolacz(kod); }; });
   $('sKodB').onclick = () => { $('sKodR').classList.toggle('hid'); if (!$('sKodR').classList.contains('hid')) { $('sCode').value = NAZWA_SWIATA[$('sCode').value] ? '' : $('sCode').value; $('sCode').focus(); } };
   $('sCode').onkeydown = e => { if (e.key === 'Enter') $('sJoin').onclick(); e.stopPropagation(); }; $('sName').onkeydown = e => e.stopPropagation();
   $('sJoin').onclick = () => { zap(); const kod = kodOk($('sCode').value); if (!kod) { $('sMsg').textContent = 'Wpisz kod świata'; return; } LS.set('farma_kod', kod); dolacz(kod); };
   $('sHost').onclick = () => { zap(); let kod = kodOk($('sCode').value); if (!kod || NAZWA_SWIATA[kod]) kod = LS.get('farma_kod_host', '') || 'F' + rid(4).toUpperCase(); LS.set('farma_kod_host', kod);
     zalozSwiat(kod, 9); setTimeout(() => toast('🏡 Kod Twojego świata: ' + kod, 1), 800); };
 }
+// ---------- menu gry: stan serwerów na laptopie i zdalne włączanie (rozmawia z pilotem przez przekaźnik, osobnym łączem niż gra) ----------
+const PIL = { c: null, stan: null, at: 0, czekam: 0, t0: Date.now(), tm: 0, otw: false, pyt: '' }, RelayP = Object.assign(Object.create(Relay), { clients: [], conns: {}, st: [] });
+function pilotMenu() {
+  const naPol = c => { PIL.c = c; c.on('data', m => { for (const q of (Array.isArray(m) ? m : [m])) { if (!q || q.t !== 'pilot') continue; if (q.s) { PIL.stan = q; PIL.at = Date.now(); }
+    if (q.odm) { const w = SWIATY[q.odm - 1]; if (w && confirm(NAZWA_SWIATA[w[0]] + ': są w nim gracze (' + q.gracze + '). Wyłączyć mimo to?')) c.send({ t: 'pilot', a: 'stop', slot: q.odm, sila: 1 }); } } pilotRysuj(); }); c.send({ t: 'pilot', a: 'stan' }); };
+  if (Net.testBC) BC.guest(PILOT_KOD, rid(12), naPol); else RelayP.guest(PILOT_KOD, rid(12), naPol);
+  PIL.tm = setInterval(() => { if (K.gotowe) { pilotKoniec(); return; } if (PIL.c && PIL.c.open) PIL.c.send({ t: 'pilot', a: 'stan' }); pilotRysuj(); }, 2500);
+  $('sSrvB').onclick = () => { PIL.otw = !PIL.otw; pilotRysuj(); }; pilotRysuj();
+}
+function pilotKoniec() { clearInterval(PIL.tm); PIL.tm = 0; try { PIL.c && PIL.c.close(); } catch (e) {} PIL.c = null; if (!Net.testBC) RelayP.stop(); }
+function pilotSwiat(kod) { return PIL.stan && Date.now() - PIL.at < 9000 ? PIL.stan.s.find(w => w.kod === kod) || null : null; }
+function pilotRysuj() {
+  const zywy = PIL.stan && Date.now() - PIL.at < 9000;
+  $('sSwiaty').querySelectorAll('button').forEach(b => { const w = pilotSwiat(b.dataset.k); let k = b.querySelector('.kr'); if (!k) { k = document.createElement('span'); k.className = 'kr'; b.appendChild(k); } k.classList.toggle('hid', !w); k.classList.toggle('on', !!(w && w.dziala)); b.classList.toggle('wyl', !!(w && !w.dziala)); });
+  if (K.kodJoin && !K.gotowe && PIL.pyt !== K.kodJoin) { const w = pilotSwiat(K.kodJoin); if (w && !w.dziala && !w.rusza) pilotWlaczIWejdz(K.kodJoin, w.slot); }   // wchodzisz do wyłączonego świata – od razu propozycja włączenia
+  const el = $('sSrv'); el.classList.toggle('hid', !PIL.otw); if (!PIL.otw) return; let h;
+  if (!zywy) h = Date.now() - PIL.t0 < 9000 && !PIL.stan ? 'Łączę z laptopem…' : '<b>Laptop nie odpowiada.</b> Jest wyłączony albo nie działa na nim okno „Farma SERWER”. Gdy działa, światy włączysz stąd.';
+  else h = PIL.stan.s.map(w => '<div class="pw"><span class="kr' + (w.dziala ? ' on' : '') + '"></span><div class="op"><b>' + NAZWA_SWIATA[w.kod] + '</b> – ' + (w.dziala ? 'działa, graczy: ' + w.gracze : w.rusza || PIL.czekam === w.slot ? 'uruchamia się…' : 'wyłączony') + '</div>' + (w.dziala ? '<button class="sb" data-pstop="' + w.slot + '">Wyłącz</button>' : '<button class="sb" data-pstart="' + w.slot + '">' + iko('wlacz', 15) + ' Włącz</button>') + '</div>').join('') + '<div style="font-size:11.5px;opacity:.8;margin-top:3px">Serwery pracują na laptopie – te przyciski sterują nimi zdalnie.</div>';
+  if (el.dataset.h !== h) { el.dataset.h = h; el.innerHTML = h; el.querySelectorAll('[data-pstart]').forEach(b => b.onclick = () => pilotPolecenie('start', +b.dataset.pstart)); el.querySelectorAll('[data-pstop]').forEach(b => b.onclick = () => pilotPolecenie('stop', +b.dataset.pstop)); }
+}
+function pilotPolecenie(a, slot) { if (!PIL.c || !PIL.c.open) return false; if (a === 'start') { PIL.czekam = slot; setTimeout(() => { if (PIL.czekam === slot) PIL.czekam = 0; }, 30000); } PIL.c.send({ t: 'pilot', a, slot }); setTimeout(pilotRysuj, 100); return true; }
+function pilotWlaczIWejdz(kod, slot) {   // świat jest wyłączony: jedno stuknięcie włącza go na laptopie i wchodzi, gdy tylko wstanie
+  PIL.pyt = kod; K.stop = true; const naz = NAZWA_SWIATA[kod] || kod;
+  $('sMsg').innerHTML = '<b>' + naz + '</b> jest teraz wyłączony. <button class="sb" id="sWl">' + iko('wlacz', 15) + ' Włącz na laptopie i wejdź</button>';
+  $('sWl').onclick = () => { if (!pilotPolecenie('start', slot)) { $('sMsg').textContent = 'Brak łączności z laptopem – spróbuj za chwilę.'; return; } $('sMsg').textContent = '⏳ Uruchamiam ' + naz + ' na laptopie…'; const t0 = Date.now();
+    const tm = setInterval(() => { const w = pilotSwiat(kod); if (w && w.dziala) { clearInterval(tm); $('sMsg').textContent = '⏳ ' + naz + ' wstał – wchodzę…'; setTimeout(() => dolacz(kod), 2500); } else if (Date.now() - t0 > 45000) { clearInterval(tm); $('sMsg').textContent = '⚠️ ' + naz + ' się nie uruchomił. Sprawdź laptopa (okno „Farma SERWER”).'; } }, 700); };
+}
 // ---------- serwer na laptopie (?serwer&kod=FARMA) ----------
 function trybSerwera() {
-  const kod = kodOk(Q.get('kod')) || 'FARMA', slot = clamp(parseInt(Q.get('slot') || '1', 10) || 1, 1, 5);
+  const kod = kodOk(Q.get('kod')) || 'FARMA', slot = clamp(parseInt(Q.get('slot') || '1', 10) || 1, 1, 5), wRamce = window.top !== window;
+  // od F7.8 serwery światów siedzą w jednym oknie „pilota” (każdy w swojej ramce) – stare, osobne okno samo przechodzi na pilota
+  if (!wRamce && !Q.has('solo') && (location.protocol === 'https:' || Q.has('przenies')) && SWIATY.some(([k, sl]) => k === kod && sl === slot)) { location.replace(location.pathname + '?pilot' + (Net.testBC ? '&siec=bc' : '&v=' + WERSJA)); return; }
   document.title = 'Farma SERWER ' + kod;
   // ten sam świat nie może działać w dwóch oknach naraz (nadpisywałyby sobie zapis)
   const zamek = 'farma_zamek_' + slot, odczyt = () => +LS.get(zamek, '0') || 0, ts0 = odczyt();
   if (Date.now() - ts0 < 7000 && !trybSerwera.spr) {   // świeża blokada: inne okno albo ślad po własnym przeładowaniu – patrzymy, czy ktoś ją dalej odświeża
     trybSerwera.spr = 1; $('start').classList.add('hid'); const el = $('srv'); el.classList.remove('hid'); el.innerHTML = '<h3>⏳ Sprawdzam, czy świat ' + slot + ' (' + kod + ') nie działa już w innym oknie…</h3>';
-    setTimeout(() => { if (odczyt() > ts0) { el.innerHTML = '<h3>⚠️ Świat ' + slot + ' (' + kod + ') już działa w innym oknie</h3><div class="small">Serwer tego świata już pracuje – to okno zamknie się samo.</div>'; setTimeout(() => { try { window.close(); } catch (e) {} }, 4000); } else trybSerwera(); }, 5200); return; }
-  let wychodze = false; LS.set(zamek, String(Date.now())); setInterval(() => { if (!wychodze) LS.set(zamek, String(Date.now())); }, 2000); addEventListener('beforeunload', () => { wychodze = true; LS.set(zamek, '0'); });
+    setTimeout(() => { if (odczyt() > ts0) { el.innerHTML = '<h3>⚠️ Świat ' + slot + ' (' + kod + ') już działa w innym oknie</h3><div class="small">Serwer tego świata już pracuje – to okno zamknie się samo.</div>'; setTimeout(() => { try { if (!wRamce) window.close(); } catch (e) {} }, 4000); } else trybSerwera(); }, 5200); return; }
+  let wychodze = false; const t0 = Date.now(); LS.set(zamek, String(t0)); addEventListener('beforeunload', () => { wychodze = true; LS.set(zamek, '0'); });
   K.spect = true; $('start').classList.add('hid');
   const srv = zalozSwiat(kod, slot);
+  setInterval(() => { if (wychodze) return; LS.set(zamek, String(Date.now())); LS.set('farma_stan_' + slot, JSON.stringify({ t: Date.now(), g: srv.gr.size, v: WERSJA }));   // znak życia + stan dla pilota
+    if ((+LS.get('farma_stop_' + slot, '0') || 0) > t0) { wychodze = true; srv.zapisz(true); srv.doWsz({ t: 'info', s: '🖥️ Serwer tego świata został wyłączony', big: 1 }); LS.set(zamek, '0'); setTimeout(() => { try { if (!wRamce) window.close(); } catch (e) {} $('srv').innerHTML = '<h3>Świat ' + slot + ' wyłączony</h3><div class="small">Włączysz go w oknie pilota albo z menu gry.</div>'; }, 600); } }, 2000);
   const el = $('srv'); el.classList.remove('hid');
   const rys = () => {
     const W = srv.W, se = srv.sezon(), gr = [...srv.gr.values()];
@@ -4064,7 +4371,43 @@ function trybSerwera() {
       setTimeout(() => { location.href = location.pathname + '?serwer&kod=' + kod + '&slot=' + slot + '&v=' + encodeURIComponent(j.v); }, 2500);
     }).catch(() => {});
   };
-  if (/^https?:/.test(location.protocol)) { setTimeout(spr, 4000); setInterval(spr, 60000); }
+  if (/^https?:/.test(location.protocol) && !wRamce) { setTimeout(spr, 4000); setInterval(spr, 60000); }
+}
+// ---------- pilot (?pilot): jedno okno na laptopie, które trzyma serwery światów – każdy w swojej ramce – i włącza je na zdalną prośbę z menu gry ----------
+function swiatStan(slot) { let s = null; try { s = JSON.parse(LS.get('farma_stan_' + slot, 'null')); } catch (e) {} const zam = +LS.get('farma_zamek_' + slot, '0') || 0, zyje = Date.now() - zam < 7000; return { slot, dziala: zyje ? 1 : 0, gracze: zyje && s && Date.now() - s.t < 7000 ? s.g : 0, wer: zyje && s ? s.v : '' }; }
+function swiatChce(slot) { const v = LS.get('farma_chce_' + slot, ''); return v === '' ? slot === 1 : v === '1'; }   // domyślnie pracuje tylko Świat 1
+function trybPilota() {
+  document.title = 'Farma PILOT'; K.spect = true; $('start').classList.add('hid');
+  const el = document.createElement('div'); el.id = 'pil'; document.body.appendChild(el);
+  const st = document.createElement('style'); st.textContent = '#pil{position:fixed;inset:0;z-index:60;overflow:auto;padding:12px 14px;color:#f7e9c8;background:linear-gradient(180deg,#3d2a16,#22170c);font:14px Tahoma,sans-serif}#pil h2{margin:0 0 4px;color:#ffd98a;font-size:20px;display:flex;align-items:center;gap:8px}#pil .pw{display:flex;align-items:center;gap:10px;border:1.5px solid #8f7140;border-radius:12px;background:rgba(255,240,205,.07);padding:8px 10px;margin:6px 0;max-width:560px}#pil .pw b{font-size:16px}#pil .pw .op{flex:1}#pil .kr{width:14px;height:14px;border-radius:50%;background:#7a6a55;box-shadow:inset 0 0 0 2px rgba(0,0,0,.35)}#pil .kr.on{background:#6fcf3f;box-shadow:0 0 8px #6fcf3f,inset 0 0 0 2px rgba(0,0,0,.25)}#pilR{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}#pilR iframe{width:404px;height:500px;border:2px solid #8f7140;border-radius:12px;background:#1b130a}#pil .btn{margin:0}';
+  document.head.appendChild(st);
+  const zamek = 'farma_zamek_pilot', odczyt = () => +LS.get(zamek, '0') || 0, ts0 = odczyt();
+  if (Date.now() - ts0 < 7000 && !trybPilota.spr) { trybPilota.spr = 1; el.innerHTML = '<h2>Sprawdzam, czy pilot nie działa już w innym oknie…</h2>';
+    setTimeout(() => { if (odczyt() > ts0) { el.innerHTML = '<h2>Pilot serwerów działa już w innym oknie</h2><div class="small">To okno jest niepotrzebne – zamknie się samo, a jeśli zostanie, po prostu je zamknij.</div>'; setTimeout(() => { try { window.close(); } catch (e) {} }, 3000); } else { el.remove(); st.remove(); trybPilota(); } }, 5200); return; }
+  let wych = false; LS.set(zamek, String(Date.now())); setInterval(() => { if (!wych) LS.set(zamek, String(Date.now())); }, 2000); addEventListener('beforeunload', () => { wych = true; LS.set(zamek, '0'); });
+  el.innerHTML = '<h2>' + iko('serwer', 26) + ' Farma – pilot serwerów <span class="small" style="font-weight:400">' + WERSJA + '</span></h2><div class="small" style="max-width:560px">To jedno okno trzyma serwery światów. Zostaw je otwarte (może być zminimalizowane). Świat włączysz tutaj albo zdalnie – z menu gry w telefonie, przyciskiem „Serwery”.</div><div id="pilL"></div><div class="small" id="pilS"></div><div id="pilR"></div>';
+  const ramki = {}, wer = { v: '' };
+  const start = slot => { LS.set('farma_chce_' + slot, '1'); LS.set('farma_stop_' + slot, '0'); if (ramki[slot] || swiatStan(slot).dziala) return; const f = document.createElement('iframe'); f.src = location.pathname + '?serwer&kod=' + SWIATY[slot - 1][0] + '&slot=' + slot + (Net.testBC ? '&siec=bc' : '') + '&t=' + Date.now(); f.title = 'Świat ' + slot; $('pilR').appendChild(f); ramki[slot] = { f, t: Date.now() }; rys(); };
+  const stop = slot => { LS.set('farma_chce_' + slot, '0'); const r = ramki[slot]; if (r) { try { const S2 = r.f.contentWindow.SRV; if (S2) { S2.doWsz({ t: 'info', s: '🖥️ Serwer tego świata został wyłączony', big: 1 }); S2.zapisz(true); } } catch (e) {} delete ramki[slot]; setTimeout(() => { r.f.remove(); LS.set('farma_zamek_' + slot, '0'); rys(); }, 400); } else LS.set('farma_stop_' + slot, String(Date.now())); rys(); };
+  const stan = () => ({ t: 'pilot', wer: WERSJA, s: SWIATY.map(([kod, slot]) => Object.assign(swiatStan(slot), { kod, chce: swiatChce(slot) ? 1 : 0, rusza: ramki[slot] && !swiatStan(slot).dziala ? 1 : 0 })) });
+  const rys = () => { const S = stan().s; $('pilL').innerHTML = S.map(w => '<div class="pw"><span class="kr' + (w.dziala ? ' on' : '') + '"></span><div class="op"><b>' + NAZWA_SWIATA[w.kod] + '</b> <span class="small">kod ' + w.kod + '</span><br><span class="small">' + (w.dziala ? 'działa · graczy: ' + w.gracze + (ramki[w.slot] ? '' : ' · w osobnym oknie') : w.rusza ? 'uruchamia się…' : 'wyłączony') + '</span></div>' + (w.dziala || w.rusza ? '<button class="btn r" data-stop="' + w.slot + '">Wyłącz</button>' : '<button class="btn g" data-start="' + w.slot + '">Włącz</button>') + '</div>').join('');
+    $('pilL').querySelectorAll('[data-start]').forEach(b => b.onclick = () => start(+b.dataset.start)); $('pilL').querySelectorAll('[data-stop]').forEach(b => b.onclick = () => { const w = swiatStan(+b.dataset.stop); if (!w.gracze || confirm('W tym świecie są gracze (' + w.gracze + '). Wyłączyć mimo to?')) stop(+b.dataset.stop); });
+    $('pilS').textContent = 'Zdalne sterowanie z menu gry: ' + (Net.testBC ? 'test (ta sama przeglądarka)' : 'przekaźnik ' + Relay.summary()) + (wer.v && wer.v !== WERSJA ? ' · nowa wersja ' + wer.v + ' – zaraz się przełączę' : ''); };
+  // straż: świat, który ma działać, a nie działa (padł, zamknięto stare okno) – stawiamy na nowo
+  setInterval(() => { for (const [, slot] of SWIATY) { const r = ramki[slot], dz = swiatStan(slot).dziala; if (swiatChce(slot) && !dz && (!r || Date.now() - r.t > 16000)) { if (r) { r.f.remove(); delete ramki[slot]; } start(slot); } } rys(); }, 3000);
+  SWIATY.forEach(([, slot], i) => { if (swiatChce(slot)) setTimeout(() => start(slot), 300 + i * 1500); }); rys();
+  // zdalne polecenia z menu gry
+  const pol = new Set(), obsl = (c, m) => { if (!m || m.t !== 'pilot') return; c.last = Date.now(); const slot = clamp(m.slot | 0, 1, 3);
+    if (m.a === 'start' && m.slot) start(slot); else if (m.a === 'stop' && m.slot) { if (swiatStan(slot).gracze && !m.sila) { c.send({ t: 'pilot', odm: slot, gracze: swiatStan(slot).gracze }); return; } stop(slot); }
+    c.send(stan()); };
+  const naPol = c => { pol.add(c); c.last = Date.now(); c.on('data', m => { if (Array.isArray(m)) m.forEach(x => obsl(c, x)); else obsl(c, m); }); c.on('close', () => pol.delete(c)); };
+  if (Net.testBC) BC.host(PILOT_KOD, naPol); else { Relay.host(PILOT_KOD, naPol); setInterval(() => Relay.wake(), 20000); }
+  setInterval(() => { for (const c of pol) if (Date.now() - c.last > 90000) { pol.delete(c); try { c.close(); } catch (e) {} } }, 30000);
+  // nowa wersja gry: zapis wszystkich światów i przeładowanie pilota (światy wstają z nim)
+  const spr = () => fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => { if (!j || !j.v) return; wer.v = j.v; if (j.v === WERSJA) return;
+    for (const r of Object.values(ramki)) { try { const S2 = r.f.contentWindow.SRV; if (S2) { S2.zapisz(true); S2.doWsz({ t: 'info', s: '🔄 Serwer przechodzi na nową wersję gry – za chwilę odśwież', big: 1 }); } } catch (e) {} }
+    setTimeout(() => { location.href = location.pathname + '?pilot&v=' + encodeURIComponent(j.v); }, 2500); }).catch(() => {});
+  if (/^https?:/.test(location.protocol) && !Net.testBC) { setTimeout(spr, 5000); setInterval(spr, 60000); }
 }
 if (/Android/i.test(navigator.userAgent) && !/FarmaRazemApp/.test(navigator.userAgent) && /^https?:/.test(location.protocol)) $('sApk').classList.remove('hid');
 // instalacja jako aplikacja przez Chrome (omija blokadę nieznanych aplikacji na Samsungu)
@@ -4076,15 +4419,15 @@ if ((/iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'Ma
   $('sIos').onclick = () => { $('sMsg').innerHTML = '🍎 <b>iPhone / iPad:</b> otwórz tę stronę w <b>Safari</b> → stuknij <b>Udostępnij</b> (kwadrat ze strzałką) → <b>Do ekranu początkowego</b>. Farma dostanie własną ikonę i otworzy się na pełnym ekranie, jak aplikacja.'; }; }
 $('sPwa').onclick = () => { if (!PWA) return; PWA.prompt(); PWA.userChoice.finally(() => { PWA = null; $('sPwa').classList.add('hid'); }); };
 function odswiezGre() { const q = K.kod ? '?dolacz=' + encodeURIComponent(K.kod) + '&t=' + Date.now() : '?t=' + Date.now(); location.href = location.pathname + q; }
-if (!Q.has('serwer') && /^https?:/.test(location.protocol)) { const sprK = () => fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
+if (!Q.has('serwer') && !Q.has('pilot') && /^https?:/.test(location.protocol)) { const sprK = () => fetch('version.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(j => {
     if (j && j.v && j.v !== WERSJA) { const e = $('pNowa'); e.textContent = '🔄 Nowa wersja ' + j.v + ' – stuknij'; e.classList.remove('hid'); e.onclick = odswiezGre; } }).catch(() => {});
   setTimeout(sprK, 15000); setInterval(sprK, 90000); }
-if (Q.has('serwer')) trybSerwera(); else {
-  startEkran();
+IK_START.then(() => { if (Q.has('pilot')) trybPilota(); else if (Q.has('serwer')) trybSerwera(); else {
+  startEkran(); pilotMenu();
   const jc = (location.search.match(/[?&]dolacz=([A-Za-z0-9]{3,8})/) || [])[1];   // link jak w Drwalu: ?dolacz=FARMA
   if (jc) { const kod = jc.toUpperCase(); $('sCode').value = kod; LS.set('farma_kod', kod); try { history.replaceState(null, '', location.pathname); } catch (e) {}
     if (LS.get('farma_name', '')) dolacz(kod); else { $('sMsg').innerHTML = '👋 Wpisz imię i stuknij <b>' + esc(NAZWA_SWIATA[kod] || '▶ Wejdź') + '</b>'; if (!NAZWA_SWIATA[kod]) $('sKodR').classList.remove('hid'); $('sSwiaty').querySelectorAll('button').forEach(b => b.classList.toggle('ost', b.dataset.k === kod)); } }
-}
+} });
 </script>
 </body>
 </html>
