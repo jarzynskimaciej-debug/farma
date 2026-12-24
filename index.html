@@ -123,9 +123,10 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 #zJedz{left:50%;top:calc(env(safe-area-inset-top) + 118px);transform:translateX(-50%);display:flex;gap:7px;font:bold 12px Tahoma,sans-serif;color:#fff;text-shadow:0 1px 2px #000,0 0 3px #000;white-space:nowrap;pointer-events:none!important}
 #zAtak{right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 96px);width:88px;height:88px;border-radius:50%;border:3px solid #ffe9a8;background:radial-gradient(circle at 35% 30%,#f47a5a,#a8321f);font-size:38px;box-shadow:0 5px 0 rgba(0,0,0,.5);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}
 #zAtak:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
+#zLuk{position:fixed;z-index:20;right:max(104px,calc(env(safe-area-inset-right) + 90px));bottom:calc(env(safe-area-inset-bottom) + 26px);width:68px;height:68px;border-radius:50%;border:3px solid #ffe9a8;background:radial-gradient(circle at 35% 30%,#7fb26a,#35652c);font-size:30px;box-shadow:0 5px 0 rgba(0,0,0,.5);cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none}#zLuk:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.5)}#zLuk.pusty{filter:grayscale(.8)}#zLuk b{position:absolute;right:-4px;top:-6px;min-width:22px;height:22px;border-radius:11px;background:#2b1c0c;border:2px solid #ffe9a8;color:#fff;font:bold 12px/18px Tahoma,sans-serif;text-align:center;padding:0 3px}
 #zJedzB{right:max(29px,calc(env(safe-area-inset-right) + 15px));bottom:calc(env(safe-area-inset-bottom) + 198px);width:58px;height:58px;border-radius:50%;border:2px solid #C9A15A;background:linear-gradient(#5c3f23,#38240f);font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.5);cursor:pointer}
 #zAkcja{left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);white-space:nowrap;margin:0}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.slots.dim .sl{opacity:.6}.slots.e{grid-template-columns:repeat(4,54px) 1fr}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.slots.dim .sl{opacity:.6}.slots.e{grid-template-columns:repeat(5,1fr)}.slots.e .slinfo{grid-column:1/-1}
 .sl{aspect-ratio:1;border:2px solid #8f7140;border-radius:10px;background:rgba(0,0,0,.3);position:relative;display:flex;align-items:center;justify-content:center;font-size:27px;cursor:pointer;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}.sl b{position:absolute;right:4px;bottom:1px;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}.sl small{position:absolute;left:0;right:0;top:1px;text-align:center;font-size:9px;color:#d8c08a}.sl.on{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a}.sl.pus{cursor:default;opacity:.55}.slinfo{font-size:12px;line-height:1.45;padding-left:6px;align-self:center}
 .pbtn{position:fixed;left:-999px;top:0;transform:translate(-50%,-100%);z-index:4;font-size:14px;padding:6px 11px;margin:0;white-space:nowrap}
 .btn.pbtn:active,.btn.pbtn:hover{transform:translate(-50%,-100%)}.btn.pbtn:active{filter:brightness(.88)}
@@ -139,7 +140,9 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 #mStan{left:50%;top:calc(env(safe-area-inset-top) + 122px);transform:translateX(-50%);display:flex;gap:5px}
 .mst{min-width:60px;height:50px;border-radius:12px;border:2px solid #C9A15A;background:linear-gradient(#5c3f23,#38240f);color:#fdf0d0;font-size:20px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;padding:0 5px;box-shadow:0 3px 0 rgba(0,0,0,.5)}
 .mst small{font:bold 9.5px Tahoma,sans-serif;white-space:nowrap;max-width:88px;overflow:hidden;text-overflow:ellipsis}.mst.on{background:linear-gradient(#ffe08a,#e2a52c);color:#3b2613}.mst.zaj{opacity:.65}
-#mZagle{left:50%;bottom:calc(env(safe-area-inset-bottom) + 250px);transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#fff;font:bold 14px Tahoma,sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap}#mZagle .btn{margin:0;font-size:20px;padding:8px 16px}
+#mKolo{left:50%;bottom:calc(env(safe-area-inset-bottom) + 72px);transform:translateX(-50%);width:190px;height:190px;touch-action:none;cursor:grab;filter:drop-shadow(0 5px 4px rgba(0,0,0,.5))}#mWiatr{left:50%;bottom:calc(env(safe-area-inset-bottom) + 72px);transform:translateX(-50%);width:170px;height:170px;touch-action:none;cursor:grab}
+.mpod{left:50%;bottom:calc(env(safe-area-inset-bottom) + 266px);transform:translateX(-50%);color:#fff;font:bold 13px Tahoma,sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap;pointer-events:none!important}body.bezjoya #joystick-wrapper{display:none!important}
+#mWiatrT{bottom:calc(env(safe-area-inset-bottom) + 246px)}#mZagle{left:50%;bottom:calc(env(safe-area-inset-bottom) + 274px);transform:translateX(-50%);display:flex;gap:8px;align-items:center;color:#fff;font:bold 14px Tahoma,sans-serif;text-shadow:0 1px 2px #000,0 0 4px #000;white-space:nowrap}#mZagle .btn{margin:0;font-size:20px;padding:8px 16px}
 #mOgnia{right:max(14px,env(safe-area-inset-right));bottom:calc(env(safe-area-inset-bottom) + 96px);width:88px;height:88px;border-radius:50%;border:3px solid #ffe9a8;background:radial-gradient(circle at 35% 30%,#f47a5a,#a8321f);font-size:38px;box-shadow:0 5px 0 rgba(0,0,0,.5);cursor:pointer;touch-action:none}
 #mPrzyc{left:50%;bottom:calc(env(safe-area-inset-bottom) + 16px);transform:translateX(-50%);display:flex;gap:6px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:98vw}#mPrzyc .btn{margin:0;white-space:nowrap;font-size:13px;padding:8px 10px}
 .panel.perg{width:min(980px,98vw);height:96vh;max-height:96vh;display:flex;flex-direction:column;padding:8px 8px 6px;overflow:hidden}
@@ -220,7 +223,7 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 </script>
 <script>
 // ===================== §DANE =====================
-const WERSJA = 'F7.9';
+const WERSJA = 'F8.0';
 const N = 56, CH = 8, NCH = N / CH;            // mapa 56×56, działki 8×8 (7×7 działek; od 21.12.2026 dodatkowy pierścień)
 const STARE_N = 40, PRZES = 8;                  // stare zapisy 40×40 przesuwamy o 8 pól
 const SEZ = ['Wiosna', 'Lato', 'Jesień', 'Zima'], SEZ_IC = ['🌱', '☀️', '🍂', '❄️'];
@@ -360,6 +363,7 @@ const MAT = {
   lina:    { n: 'Lina',             e: '🪢' },
   perla:   { n: 'Perła',            e: '🦪' },
   siekiera: { n: 'Siekiera',        e: '🪓', narz: 1 },
+  strzala:  { n: 'Strzały',         e: '➵' },
   kilof_k: { n: 'Kamienny kilof',   e: '⛏️', narz: 1 },
   kilof_m: { n: 'Miedziany kilof',  e: '⛏️', narz: 1 },
   kilof_z: { n: 'Żelazny kilof',    e: '⛏️', narz: 1 }
@@ -374,6 +378,8 @@ const RZ = {
   chleb:     { st: 'kominek',  typ: 'jedz', n: 'Chleb',            e: '🍞', hp: 20, t: 900,  z: { pszenica: 3 } },
   ryba_p:    { st: 'kominek',  typ: 'jedz', n: 'Pieczona ryba',    e: '🍢', hp: 30, t: 900,  z: { ryba: 2 } },
   miecz_d:   { st: 'koziol',   typ: 'bron', n: 'Drewniany miecz',  e: '🗡️', dmg: 6, poz: 1, z: { drewno: 8 } },
+  luk:       { st: 'koziol',   typ: 'luk',  n: 'Łuk',              e: '🏹', dmg: 8,  zas: 8,  poz: 1, z: { drewno: 10, lina: 2 } },
+  strzala:   { st: 'koziol',   typ: 'mat',  il: 12, opis: '12 strzał do łuku – noś je w plecaku', z: { drewno: 2, kamien: 1 } },
   jajecz:    { st: 'kuchnia',  typ: 'jedz', n: 'Jajecznica',       e: '🍳', hp: 28, t: 1200, z: { kura: 2 } },
   salatka:   { st: 'kuchnia',  typ: 'jedz', n: 'Sałatka',          e: '🥗', hp: 35, t: 1200, z: { kapusta: 1, marchew: 2 } },
   zupa:      { st: 'kuchnia',  typ: 'jedz', n: 'Zupa grzybowa',    e: '🍲', hp: 45, t: 1200, z: { grzyb: 3, ziemniak: 1 } },
@@ -385,6 +391,7 @@ const RZ = {
   miecz_m:   { st: 'kuznia',   typ: 'bron', n: 'Miedziany miecz',  e: '🗡️', dmg: 11, poz: 2, z: { sztab_m: 4, drewno: 3 } },
   miecz_z:   { st: 'kuznia',   typ: 'bron', n: 'Żelazny miecz',    e: '⚔️', dmg: 17, poz: 3, z: { sztab_z: 5, drewno: 3 } },
   miecz_s:   { st: 'kuznia',   typ: 'bron', n: 'Srebrny miecz',    e: '⚔️', dmg: 25, poz: 4, z: { srebro: 6, sztab_z: 3 } },
+  luk_d:     { st: 'kuznia',   typ: 'luk',  n: 'Długi łuk',        e: '🏹', dmg: 15, zas: 10, poz: 2, z: { drewno: 14, lina: 3, sztab_z: 2 } },
   kilof_m:   { st: 'kuznia',   typ: 'mat',  raz: 1, opis: 'bierze też żelazo; kopie 2× szybciej, +1 ruda', z: { sztab_m: 3, drewno: 3 } },
   kilof_z:   { st: 'kuznia',   typ: 'mat',  raz: 1, opis: 'bierze srebro i diamenty; kopie 3× szybciej, +1 ruda', z: { sztab_z: 4, drewno: 3 } },
   ubr_zel:   { st: 'kuznia',   typ: 'ubr',  n: 'Żelazny pancerz',  e: '🛡️', pan: 0.45, poz: 3, z: { sztab_z: 8, pnacze: 6 } },
@@ -463,9 +470,19 @@ const POTW = {
   grzybek:   { n: 'Grzybek',        hp: 26, dmg: 5, v: 1.9, cd: 1.4, r: 0.34, xp: 2, drop: [['grzyb', 0.7, 1, 1]] },
   muchomor:  { n: 'Muchomor',       strz: 1, hp: 46, dmg: 8, v: 2.0, cd: 1.3, r: 0.38, xp: 3, drop: [['grzyb', 0.9, 1, 2]] },
   nietoperz: { n: 'Nietoperz',      hp: 16, dmg: 5, v: 3.6, cd: 1.0, r: 0.30, xp: 2, drop: [] },
+  // skok = rzuca się z daleka (widać, jak się czai), dzieli = po śmierci rozpada się na mniejsze, wyb = podlatuje i wybucha, duch = przenika przez ściany, leczy = trzyma się z tyłu i leczy inne
+  pajak:     { n: 'Pająk jaskiniowy', skok: 1, hp: 30, dmg: 7, v: 2.6, cd: 1.7, r: 0.36, xp: 4, drop: [['lina', 0.35, 1, 1]] },
+  sluz:      { n: 'Śluz',           dzieli: 'sluzik', hp: 48, dmg: 6, v: 1.3, cd: 1.6, r: 0.42, xp: 3, drop: [] },
+  sluzik:    { n: 'Śluzik',         hp: 13, dmg: 3, v: 2.5, cd: 1.1, r: 0.24, xp: 1, drop: [] },
+  ognik:     { n: 'Błędny ognik',   wyb: 1, hp: 11, dmg: 13, v: 3.0, cd: 1.0, r: 0.26, xp: 3, drop: [] },
+  upior:     { n: 'Upiór górnika',  duch: 1, hp: 40, dmg: 9, v: 1.5, cd: 1.7, r: 0.36, xp: 5, drop: [['srebro', 0.25, 1, 1]] },
+  szaman:    { n: 'Grzybi szaman',  leczy: 1, hp: 36, dmg: 4, v: 1.8, cd: 1.5, r: 0.36, xp: 5, drop: [['grzyb', 1, 1, 2]] },
   golem:     { n: 'Kamienny golem', hp: 150, dmg: 15, v: 1.4, cd: 1.8, r: 0.50, xp: 6, drop: [['kamien', 1, 2, 4], ['ruda_z', 0.5, 1, 2]] },
   krab:      { n: 'Krab',           hp: 18, dmg: 4, v: 2.2, cd: 1.2, r: 0.36, xp: 3, drop: [['perla', 0.15, 1, 1]] },
   szkielet:  { n: 'Kościej',        hp: 34, dmg: 7, v: 2.0, cd: 1.3, r: 0.36, xp: 5, drop: [['srebro', 0.2, 1, 1], ['lina', 0.3, 1, 1]] },
+  pirat:     { n: 'Pirat',          hp: 30, dmg: 6, v: 2.3, cd: 1.3, r: 0.36, xp: 4, drop: [] },
+  pirat_s:   { n: 'Pirat z muszkietem', strz: 1, kula: 1, hp: 24, dmg: 7, v: 1.9, cd: 1.5, r: 0.36, xp: 5, drop: [] },
+  b_pirat:   { n: 'Kapitan piratów', boss: 1, hp: 170, dmg: 9, v: 2.0, cd: 1.3, r: 0.75, xp: 30, przyw: 'pirat', drop: [] },
   b_grzyb:   { n: 'Grzybi Król',     strz: 1, boss: 1, hp: 300, dmg: 9,  v: 1.6, cd: 1.5, r: 0.85, xp: 40, przyw: 'grzybek',  drop: [['grzyb', 1, 4, 6]] },
   b_krab:    { n: 'Krab Olbrzym',    boss: 1, hp: 150, dmg: 7,  v: 1.7, cd: 1.4, r: 0.85, xp: 50, przyw: 'krab',     drop: [['perla', 1, 2, 3]] },
   b_kap:     { n: 'Kapitan Kościej', boss: 1, hp: 260, dmg: 11, v: 1.8, cd: 1.3, r: 0.75, xp: 70, przyw: 'szkielet', drop: [['srebro', 1, 3, 5]] }
@@ -473,11 +490,11 @@ const POTW = {
 const potwHp = (typ, L) => Math.round(POTW[typ].hp * (1 + (POTW[typ].boss ? 0.6 : 0.5) * (L - 1)));
 // kopalnia: 5 poziomów, na końcu każdego boss grzybostworów (pierwsze zwycięstwo = mapa wyspy)
 const KOP = [null,
-  { boss: 'Grzybi Król',          potw: { grzybek: 9 },                            wez: { z_m: 10, kam: 5, pn: 4, stemp: 4, skrz: 1 } },
-  { boss: 'Matka Zarodników',     potw: { grzybek: 6, muchomor: 4, nietoperz: 4 }, wez: { z_m: 8, z_z: 5, kam: 4, pn: 6, stemp: 4, skrz: 1 } },
-  { boss: 'Pleśniowy Olbrzym',    potw: { muchomor: 7, nietoperz: 5, golem: 2 },   wez: { z_m: 4, z_z: 9, z_s: 2, pn: 7, stemp: 3, skrz: 2 } },
-  { boss: 'Władca Grzybni',       potw: { muchomor: 8, nietoperz: 5, golem: 4 },   wez: { z_z: 9, z_s: 5, z_d: 1, pn: 8, stemp: 3, skrz: 2 } },
-  { boss: 'Pradawny Grzybostwór', potw: { muchomor: 9, nietoperz: 6, golem: 6 },   wez: { z_z: 7, z_s: 8, z_d: 2, pn: 9, stemp: 3, skrz: 2 } }
+  { boss: 'Grzybi Król',          potw: { grzybek: 6, sluz: 2, nietoperz: 2 },      wez: { z_m: 10, kam: 5, pn: 4, stemp: 4, skrz: 1 } },
+  { boss: 'Matka Zarodników',     potw: { grzybek: 4, muchomor: 3, nietoperz: 3, pajak: 3, sluz: 2 }, wez: { z_m: 8, z_z: 5, kam: 4, pn: 6, stemp: 4, skrz: 1 } },
+  { boss: 'Pleśniowy Olbrzym',    potw: { muchomor: 4, nietoperz: 3, golem: 2, pajak: 3, ognik: 3, szaman: 1 }, wez: { z_m: 4, z_z: 9, z_s: 2, pn: 7, stemp: 3, skrz: 2 } },
+  { boss: 'Władca Grzybni',       potw: { muchomor: 3, nietoperz: 2, golem: 3, pajak: 3, ognik: 2, upior: 3, szaman: 2 }, wez: { z_z: 9, z_s: 5, z_d: 1, pn: 8, stemp: 3, skrz: 2 } },
+  { boss: 'Pradawny Grzybostwór', potw: { muchomor: 3, nietoperz: 2, golem: 4, pajak: 3, ognik: 3, upior: 4, szaman: 2 }, wez: { z_z: 7, z_s: 8, z_d: 2, pn: 9, stemp: 3, skrz: 2 } }
 ];
 const KOP_MAX = KOP.length - 1;
 // złoża i znaleziska: hp = ile uderzeń, d = [co, od, do]
@@ -531,6 +548,10 @@ const MORZE = {
   pirat:  { n: 'Piraci',        e: '🏴‍☠️', hp: 90,  v: 4.4, dmg: 6,  cd: 4.5, zas: 24, xp: 15, odp: 9 },
   kraken: { n: 'Kraken',        e: '🐙', hp: 360, v: 0,   dmg: 12, cd: 3.2, zas: 17, xp: 80 }
 };
+// wiatr w żaglach większych statków: wk = dokąd wieje, kat = kurs, br = w którą stronę patrzy żagiel względem dziobu (brasowanie rei).
+// Najlepiej, gdy żagiel patrzy w połowie między dziobem a wiatrem. Zwraca [mnożnik prędkości 0.45–1.2, najlepsze br, kąt wiatru względem dziobu]
+function wiatrSila(wk, kat, br) { let rel = wk - kat; rel = Math.atan2(Math.sin(rel), Math.cos(rel)); const id = clamp(rel / 2, -1.1, 1.1), q = Math.max(0, Math.cos(clamp((br - id) * 1.6, -1.57, 1.57))), poz = 0.45 + 0.55 * Math.pow(0.5 + 0.5 * Math.cos(rel), 0.7); return [0.45 + 0.75 * q * poz, id, rel]; }
+const STER_OBR = { sredni: 0.62, duzy: 0.46 };   // jak szybko skręca statek przy pełnym wychyleniu steru (rad/s)
 const seedWyspy = (seedSwiata, i) => (((seedSwiata | 0) * 173 + (i + 1) * 389 + 11) >>> 0);
 const seedKopalni = (seedSwiata, L) => (((seedSwiata | 0) * 131 + L * 977 + 7) >>> 0);   // stały układ poziomu – narysowana mapa zostaje ważna
 // kurs na morzu jak na kompasie: 0° = północ (góra ekranu), 90° = wschód
@@ -543,7 +564,21 @@ const RYS = { w: 2000, h: 1400, maxK: 500, maxP: 60, maxL: 16000, kol: ['', '#4a
 const ZW = 46, ZH = 30, SAS4 = [[1, 0], [-1, 0], [0, 1], [0, -1]], SAS8 = [[1, 0], [-1, 0], [0, 1], [0, -1], [1, 1], [-1, 1], [1, -1], [-1, -1]];
 const strefaWolne = (M, x, y) => { const X = Math.floor(x), Y = Math.floor(y); if (X < 0 || Y < 0 || X >= M.w || Y >= M.h) return false; const v = M.t[Y * M.w + X]; return v !== 1 && v !== 2; };
 const strefaWolneR = (M, x, y, r) => strefaWolne(M, x - r, y - r) && strefaWolne(M, x + r, y - r) && strefaWolne(M, x - r, y + r) && strefaWolne(M, x + r, y + r);
+// czy między dwoma punktami nie ma ściany (lot = strzała: woda nie przeszkadza)
+function liniaWolna(M, x0, y0, x1, y1, lot) { const d = Math.hypot(x1 - x0, y1 - y0), n = Math.ceil(d / 0.3); for (let k = 1; k < n; k++) { const x = x0 + (x1 - x0) * k / n, y = y0 + (y1 - y0) * k / n; if (lot ? M.t[Math.floor(y) * M.w + Math.floor(x)] === 1 : !strefaWolne(M, x, y)) return false; } return true; }
+// abordaż: dwa pokłady burta w burtę (7 = nasz, 8 = piracki), między nimi dwie kładki (9), dookoła morze. W trzech najmłodszych bitach ziarna siedzi liczba obrońców.
+const AB_W = 30, AB_H = 16;
+function genAbordaz(L, seed) {
+  const w = AB_W, h = AB_H, t = new Uint8Array(w * h).fill(2), M = { typ: 'abordaz', L, w, h, t, wez: [], potw: [], we: [5.5, 7.5], wy: null, alt: [24.5, 8], maszty: [[8.5, 8], [21.5, 8]] }, zi = (x, y) => y * w + x, R = rng((seed >>> 0) + 4242);
+  for (let y = 4; y < 12; y++) { for (let x = 2; x < 13; x++) t[zi(x, y)] = 7; for (let x = 17; x < 28; x++) t[zi(x, y)] = 8; }
+  for (const [x, y] of [[2, 4], [2, 11], [27, 4], [27, 11]]) t[zi(x, y)] = 2;
+  for (const y of [6, 9]) for (let x = 13; x < 17; x++) t[zi(x, y)] = 9;
+  const ilu = clamp(seed & 7, 1, 6), n = 1 + L + ilu, zaj = new Set();
+  for (let k = 0; k < n; k++) { let x, y, pr = 0; do { x = 18 + ((R() * 9) | 0); y = 5 + ((R() * 6) | 0); } while ((zaj.has(zi(x, y)) || Math.hypot(x + 0.5 - 24.5, y + 0.5 - 8) < 1.6) && ++pr < 30); zaj.add(zi(x, y)); M.potw.push({ id: M.potw.length, typ: k % 3 === 2 ? 'pirat_s' : 'pirat', x: x + 0.5, y: y + 0.5 }); }
+  M.potw.push({ id: M.potw.length, typ: 'b_pirat', x: 24.5, y: 8 }); return M;
+}
 function genStrefa(typ, L, seed) {
+  if (typ === 'abordaz') return genAbordaz(L, seed);
   const kop = typ === 'kop', R = rng(((seed >>> 0) ^ 0x9e3779b9) + L * 7919), w = kop ? 64 + 8 * L : ZW, h = kop ? 46 + 6 * L : ZH, t = new Uint8Array(w * h), M = { typ, L, w, h, t, wez: [], potw: [], we: null, wy: null, alt: null };
   const zi = (x, y) => y * w + x, los = n => (R() * n) | 0, mn = kop ? 2.1 + 0.15 * L : 1;
   if (kop) {   // kopalnia: sale połączone w drzewo krętymi korytarzami, do tego pętle i ślepe odnogi – labirynt do rysowania
@@ -788,6 +823,8 @@ Object.assign(IK, {
   koszula: IK_KOSZULA('#5fa8e8'),
   stroj: IK_KOSZULA('#6fae5a') + '<path d="M7 15.500h10" fill="none" stroke="#8a5a2b" stroke-width="2"/>',
   miecz: '<path d="M20.500 3.500L19 9l-8 8-3.500-3.500 8-8z" fill="#dfe6ec"/>' + IK_KR('M6 12l6 6', '#f2c14e', 2.2) + IK_KR('M8 16l-3.500 3.500', '#8a5a2b', 2.2),
+  luk: IK_KR('M8 3c8 3 8 15 0 18', '#b07a45', 2) + '<path d="M8 3v18" fill="none" stroke="#f4ecd8" stroke-width="1"/>' + IK_KR('M4 12h14', '#c9965a', 1.1) + '<path d="M22.500 12l-5-2.800v5.600z" fill="#c9ced3"/>',
+  strzala: IK_KR('M5 19L17.500 6.500', '#c9965a', 1.3) + '<path d="M21 3l-1.200 6-4.800-4.800z" fill="#c9ced3"/><path d="M3 21l1.200-4.500 3.300 3.300z" fill="#e8483f" stroke-width="1"/>',
   wioslo: IK_KR('M4.500 19.500L15 9', '#c9965a', 1.7) + '<ellipse cx="17.300" cy="6.700" rx="2.500" ry="4.400" transform="rotate(45 17.300 6.700)" fill="#c9965a"/>',
   // --- morze i mapa
   lodka: IK_KR('M7 4.500l5 9.500M17 4.500l-5 9.500', '#e8c98a', 1.3) + '<path d="M1.500 12.500h21c-1.300 3.800-3.800 6-7.500 6H9c-3.700 0-6.200-2.200-7.500-6z" fill="#b07a45"/><path d="M3.800 15h16.400" fill="none" stroke="#7a4f26" stroke-width="1.100"/>',
@@ -816,7 +853,7 @@ const IK_E = { '💰': 'moneta', '💎': 'diament', '🎀': 'kokarda', '❤': 's
   '🛖': 'stodola', '🌬': 'wiatrak', '💦': 'zraszacz', '🪣': 'wiadro', '🚰': 'poidlo', '⛄': 'balwan', '⛲': 'fontanna', '🏮': 'latarnia', '🟫': 'kaf_braz', '🟨': 'kaf_piasek', '🟩': 'kaf_trawa', '🟦': 'kaf_woda', '⛰': 'gora', '🕳': 'jaskinia', '🪜': 'drabina',
   '🟠': 'ruda_m', '🔘': 'ruda_z', '⚪': 'ruda_s', '🟧': 'sztab_m', '⬛': 'sztab_z',
   '🍞': 'chleb', '🍳': 'patelnia', '🍢': 'ryba_p', '🥗': 'salatka', '🍲': 'zupa', '🥧': 'ciasto', '🥘': 'gulasz', '🍱': 'uczta', '🍖': 'mieso', '🍴': 'sztucce',
-  '👕': 'koszula', '🥋': 'stroj', '🗡': 'miecz', '🏏': 'wioslo', '🛶': 'lodka', '🚢': 'galeon', '🎡': 'ster', '🔭': 'luneta', '☠': 'czaszka', '🎯': 'cel', '🚚': 'ciezarowka',
+  '🏹': 'luk', '➵': 'strzala', '👕': 'koszula', '🥋': 'stroj', '🗡': 'miecz', '🏏': 'wioslo', '🛶': 'lodka', '🚢': 'galeon', '🎡': 'ster', '🔭': 'luneta', '☠': 'czaszka', '🎯': 'cel', '🚚': 'ciezarowka',
   '🙂': 'buzia_ok', '😊': 'buzia_super', '😃': 'buzia_super', '🙁': 'buzia_smutna', '😞': 'buzia_smutna', '😠': 'buzia_zla', '😵': 'buzia_padl', '😴': 'buzia_sen' };
 const IK_RE = new RegExp(Object.keys(IK_E).sort((a, b) => b.length - a.length).map(k => k + '\\uFE0F?').join('|'));
 (function () {
@@ -1607,7 +1644,7 @@ Object.assign(Serwer.prototype, {
   stac(z, n) { for (const [k, q] of Object.entries(z)) if (this.ile(k) < q * (n || 1)) return false; return true; },
   hpM(p) { const t = this.W.t; let h = HP_BAZA; for (const j of p.jedz) if (j.do > t && RZ[j.id]) h += RZ[j.id].hp; if (p.sen > t) h += SEN_HP; return h; },
   zapGracza(p) { const st = this.W.gracze[p.pid] || {}, naFarmie = !p.in && !p.z; this.W.gracze[p.pid] = { n: p.n, c: p.c, x: naFarmie ? +p.x.toFixed(2) : st.x, y: naFarmie ? +p.y.toFixed(2) : st.y, ekw: p.ekw, jedz: p.jedz, sen: p.sen, pl: p.plecak || {} }; },
-  wczytajGracza(p, old) { const t = this.W.t; p.ekw = { bron: (old.ekw && RZ[old.ekw.bron]) ? old.ekw.bron : '', ubr: (old.ekw && RZ[old.ekw.ubr]) ? old.ekw.ubr : '' }; p.jedz = (old.jedz || []).filter(j => j && RZ[j.id] && j.do > t).slice(0, 3); p.sen = old.sen || 0; p.z = ''; p.rs = ''; p.plecak = {}; for (const [k, v] of Object.entries(old.pl || {})) if ((MAT[k] || RZ[k]) && v > 0) p.plecak[k] = v | 0; p.at = 0; if (!inMap(Math.floor(p.x), Math.floor(p.y)) || !this.przejdz(Math.floor(p.x), Math.floor(p.y))) { p.x = 27.5; p.y = 28.5; } p.hp = this.hpM(p); p.jaD = 1; p.bolAt = 0; },
+  wczytajGracza(p, old) { const t = this.W.t; p.ekw = { bron: (old.ekw && RZ[old.ekw.bron]) ? old.ekw.bron : '', ubr: (old.ekw && RZ[old.ekw.ubr]) ? old.ekw.ubr : '', luk: (old.ekw && RZ[old.ekw.luk]) ? old.ekw.luk : '' }; p.jedz = (old.jedz || []).filter(j => j && RZ[j.id] && j.do > t).slice(0, 3); p.sen = old.sen || 0; p.z = ''; p.rs = ''; p.plecak = {}; for (const [k, v] of Object.entries(old.pl || {})) if ((MAT[k] || RZ[k]) && v > 0) p.plecak[k] = v | 0; p.at = 0; if (!inMap(Math.floor(p.x), Math.floor(p.y)) || !this.przejdz(Math.floor(p.x), Math.floor(p.y))) { p.x = 27.5; p.y = 28.5; } p.hp = this.hpM(p); p.jaD = 1; p.bolAt = 0; },
   jaMsg(p) { const t = this.W.t; return { t: 'ja', hp: Math.ceil(p.hp), hpM: this.hpM(p), jedz: p.jedz.filter(j => j.do > t).map(j => [j.id, Math.round(j.do - t)]), ekw: p.ekw, sen: p.sen > t ? Math.round(p.sen - t) : 0, pl: p.plecak }; },
   // ---------- wiadomości od graczy ----------
   przygWiad(p, m) {
@@ -1619,16 +1656,16 @@ Object.assign(Serwer.prototype, {
         else { if (!p.in) { this.info(p, 'To robi się w domu: ' + S.e + ' ' + S.n); break; } if (!W.dom.urz.some(u => u[0] === R.st)) { this.info(p, 'W domu nie ma jeszcze: ' + S.e + ' ' + S.n + ' (okno Dom → Urządzenia)'); break; } }
         const d = R.d || id; let n = clamp(m.n | 0, 1, 50); if (R.raz) { if (W.mag[d]) { this.info(p, 'To już jest'); break; } n = 1; }
         if (!this.stac(R.z, n)) { this.info(p, 'Brakuje składników'); break; }
-        for (const [k, q] of Object.entries(R.z)) this.zabierz(k, q * n); this.mag(d, n); this.dodajXp(n);
-        const N2 = rzNazwa(id); try { p.conn.send({ t: 'info', s: N2.e + ' Gotowe: ' + n + '× ' + N2.n, dz: 'gotowe' }); } catch (e) {} return true; }
+        for (const [k, q] of Object.entries(R.z)) this.zabierz(k, q * n); this.mag(d, n * (R.il || 1)); this.dodajXp(n);
+        const N2 = rzNazwa(id); try { p.conn.send({ t: 'info', s: N2.e + ' Gotowe: ' + n * (R.il || 1) + '× ' + N2.n, dz: 'gotowe' }); } catch (e) {} return true; }
       case 'jedz': { const id = String(m.id), R = RZ[id]; if (!R || R.typ !== 'jedz') break; const zPl = p.plecak[id] > 0; if (!zPl && !(p.in && W.mag[id] > 0)) { if (W.mag[id] > 0) this.info(p, 'To leży w skrzyni – weź do plecaka albo zjedz w domu'); break; } const t = W.t; p.jedz = p.jedz.filter(j => j.do > t);
         const juz = p.jedz.find(j => j.id === id); if (juz) { if (juz.do - t > R.t * 0.5) { this.info(p, 'Jeszcze jesteś najedzony tym daniem'); break; } juz.do = t + R.t; }
         else { if (p.jedz.length >= 3) { this.info(p, 'Naraz działają 3 potrawy – poczekaj, aż któraś się skończy'); break; } p.jedz.push({ id, do: t + R.t }); }
         if (zPl) { if (--p.plecak[id] <= 0) delete p.plecak[id]; } else this.mag(id, -1); p.hp = Math.min(this.hpM(p), p.hp + R.hp); p.jaD = 1; this.save_dirty = true; return true; }
-      case 'zaloz': { const id = String(m.id || ''), s = m.s === 'ubr' ? 'ubr' : 'bron';
+      case 'zaloz': { const id = String(m.id || ''), s = m.s === 'ubr' ? 'ubr' : m.s === 'luk' ? 'luk' : 'bron';
         const doPl = k => { p.plecak[k] = (p.plecak[k] || 0) + 1; };
         if (!id) { if (p.ekw[s]) { doPl(p.ekw[s]); p.ekw[s] = ''; p.jaD = 1; this.wyslijListe(); } return true; }
-        const R = RZ[id]; if (!R || (R.typ !== 'bron' && R.typ !== 'ubr')) break; const sl = R.typ, zPl = p.plecak[id] > 0; if (!zPl && !(p.in && W.mag[id] > 0)) { if (W.mag[id] > 0) this.info(p, 'To leży w skrzyni – załóż w domu albo weź do plecaka'); break; }
+        const R = RZ[id]; if (!R || (R.typ !== 'bron' && R.typ !== 'ubr' && R.typ !== 'luk')) break; const sl = R.typ, zPl = p.plecak[id] > 0; if (!zPl && !(p.in && W.mag[id] > 0)) { if (W.mag[id] > 0) this.info(p, 'To leży w skrzyni – załóż w domu albo weź do plecaka'); break; }
         if (p.ekw[sl]) doPl(p.ekw[sl]); if (zPl) { if (--p.plecak[id] <= 0) delete p.plecak[id]; } else this.mag(id, -1); p.ekw[sl] = id; p.jaD = 1; this.wyslijListe(); this.save_dirty = true; return true; }
       case 'skrz': {   // skrzynia w domu: wspólna dla wszystkich – tak wymieniacie się rzeczami
         if (!p.in) { this.info(p, '🧰 Skrzynia stoi w domu'); break; } const k = String(m.k || ''), wsz = m.n === 'w';
@@ -1646,6 +1683,16 @@ Object.assign(Serwer.prototype, {
       case 'zp': { if (!p.z || p.z === 'm') break; const Z = this.strefy.get(p.z); if (!Z) break; const x = +m.x, y = +m.y; if (!isFinite(x) || !isFinite(y)) break;
         const now = Date.now(), dtp = Math.min(2, (now - (p.pozAt || now - 250)) / 1000); p.pozAt = now; const d = Math.hypot(x - p.x, y - p.y);
         if (d <= SEK_RUCH * 1.3 * dtp + 0.8 && strefaWolne(Z.M, x, y)) { if (d > 0.001) p.dir = Math.atan2(y - p.y, x - p.x); p.x = x; p.y = y; } else { try { p.conn.send({ t: 'kor', x: p.x, y: p.y }); } catch (e) {} } return true; }
+      case 'strzal': { if (!p.z || p.z === 'm') break; const now = Date.now(), B = p.ekw.luk && RZ[p.ekw.luk], Z = this.strefy.get(p.z); if (!B || !Z || now - (p.luAt || 0) < 620) break;
+        if (!(p.plecak.strzala > 0)) { if (now - (p.brakS || 0) > 3000) { p.brakS = now; this.info(p, '➵ Nie masz strzał w plecaku – zrobisz je na koźle stolarskim, weź ze skrzyni w domu'); } break; }
+        p.luAt = now; p.atAt = now; p.at = ((p.at | 0) + 1) % 100; if (--p.plecak.strzala <= 0) delete p.plecak.strzala; p.jaD = 1;
+        let kx = +m.kx || 0, ky = +m.ky || 0; const kl = Math.hypot(kx, ky), zas = B.zas || 8; if (kl < 0.01) { kx = Math.cos(p.dir); ky = Math.sin(p.dir); } else { kx /= kl; ky /= kl; }
+        // strzała leci prosto; trafia pierwszego potwora, który stoi na jej drodze (z małym zapasem na celowanie)
+        let cel = null, cd = zas; for (const q of Z.potw.values()) { const dx = q.x - p.x, dy = q.y - p.y, wzdl = dx * kx + dy * ky; if (wzdl < 0.2 || wzdl > cd) continue; if (Math.abs(dx * ky - dy * kx) > POTW[q.typ].r + 0.3 + wzdl * 0.05) continue; if (!liniaWolna(Z.M, p.x, p.y, q.x, q.y, 1)) continue; cd = wzdl; cel = q; }
+        let ex, ey; if (cel) { ex = cel.x; ey = cel.y; } else { let d = 0.4; while (d < zas && Z.M.t[Math.floor(p.y + ky * (d + 0.3)) * Z.M.w + Math.floor(p.x + kx * (d + 0.3))] !== 1) d += 0.3; ex = p.x + kx * d; ey = p.y + ky * d; }
+        const lot = Math.round(Math.hypot(ex - p.x, ey - p.y) / 20 * 1000); p.dir = Math.atan2(ey - p.y, ex - p.x); Z.ev.push(['strz', p.id, Math.round(ex * 20), Math.round(ey * 20), lot]);
+        if (cel) { const kr = Math.random() < 0.15; Z.poc.push({ luk: 1, id: cel.id, pid: p.id, t: now + lot, kr, dmg: Math.max(1, Math.round(B.dmg * (0.85 + Math.random() * 0.3) * (kr ? 1.8 : 1))) }); }
+        return true; }
       case 'atak': { if (!p.z || p.z === 'm') break; const now = Date.now(); if (now - (p.atAt || 0) < 360) break; p.atAt = now; p.at = ((p.at | 0) + 1) % 100;
         const Z = this.strefy.get(p.z); if (!Z) break; let kx = +m.kx || 0, ky = +m.ky || 0; const kl = Math.hypot(kx, ky); if (kl < 0.01) { kx = Math.cos(p.dir); ky = Math.sin(p.dir); } else { kx /= kl; ky /= kl; p.dir = Math.atan2(ky, kx); }
         const B = p.ekw.bron && RZ[p.ekw.bron], dmg = B ? B.dmg : 2; let traf = 0;
@@ -1676,8 +1723,8 @@ Object.assign(Serwer.prototype, {
   // ---------- strefy wypraw ----------
   strefa(key) {
     let Z = this.strefy.get(key); if (Z) { Z.pusta = 0; return Z; }
-    const W = this.W, typ = key[0] === 'k' ? 'kop' : 'wyspa', L = +key.slice(1);
-    const seed = typ === 'kop' ? ((Math.random() * 4294967296) >>> 0) : seedWyspy(W.seed, L - 1), M = genStrefa(typ, L, seed), zdobyta = typ === 'wyspa' && W.wyspy[L - 1];
+    const W = this.W, ab = key[0] === 'a', typ = key[0] === 'k' ? 'kop' : ab ? 'abordaz' : 'wyspa', L = ab ? this.abL : +key.slice(1);
+    const seed = ab ? this.abSeed : typ === 'kop' ? ((Math.random() * 4294967296) >>> 0) : seedWyspy(W.seed, L - 1), M = genStrefa(typ, L, seed), zdobyta = typ === 'wyspa' && W.wyspy[L - 1];
     Z = { key, typ, L, seed, M, potw: new Map(), wez: new Map(), ev: [], pusta: 0, nid: 1000, pole: null, poleAt: 0, wysl: 0, poc: [], zasAt: Date.now() + 45000 };
     if (typ === 'kop') { W.znaki[key] = []; W.rys[key] = []; this.doWsz({ t: 'rys', k: key, a: 'all', s: [] }); }   // nowe zejście = nowy labirynt, stare znaki i mapa już nie pasują
     if (!zdobyta) M.potw.forEach(q => Z.potw.set(q.id, this.nowyPotwor(Z, q.id, q.typ, q.x, q.y)));
@@ -1704,6 +1751,8 @@ Object.assign(Serwer.prototype, {
     const now = Date.now();
     for (const Z of [...this.strefy.values()]) {
       const gr = []; for (const p of this.gr.values()) if (p.z === Z.key) gr.push(p);
+      if (Z.typ === 'abordaz') { if (!Z.kon && !gr.length) this.abordazKoniec(Z, false);
+        if (Z.kon && now > Z.konAt) { const R = this.rejsy.get(Z.rs); for (const p of gr) { if (R) { p.z = 'm'; p.x = R.x; p.y = R.y; this.naStanowisko(R, p); try { p.conn.send({ t: 'MZ', s: R.typ }); } catch (e) {} } else this.zeStrefy(p); } this.strefy.delete(Z.key); this.metaDirty = true; continue; } }
       if (!gr.length) { if (!Z.pusta) Z.pusta = now; if (now - Z.pusta > 120000) this.strefy.delete(Z.key); continue; }
       Z.pusta = 0; this.potworyTick(Z, gr, dt, now);
       if (now - Z.wysl >= 140) { Z.wysl = now; const m = []; for (const q of Z.potw.values()) if (q.zm) { q.zm = 0; m.push(this.potwStan(q)); }
@@ -1727,7 +1776,9 @@ Object.assign(Serwer.prototype, {
     const M = Z.M;
     if (now - Z.poleAt > 350) { Z.poleAt = now; Z.pole = poleOdl(M, gr.map(p => [p.x, p.y]), 16); }
     // pociski zarodników: lecą w miejsce, gdzie stał gracz – da się odskoczyć
-    for (let k = Z.poc.length - 1; k >= 0; k--) { const b = Z.poc[k]; if (now < b.t) continue; Z.poc.splice(k, 1); for (const p of gr) if (Math.hypot(p.x - b.x, p.y - b.y) < 1.15) this.bol(p, b.dmg, Z); }
+    for (let k = Z.poc.length - 1; k >= 0; k--) { const b = Z.poc[k]; if (now < b.t) continue; Z.poc.splice(k, 1);
+      if (b.luk) { const q = Z.potw.get(b.id); if (!q) continue; q.hp -= b.dmg; q.zly = now + 15000; q.zm = 1; Z.ev.push(['traf', q.id, b.dmg, b.kr ? 1 : 0]); for (const s of Z.potw.values()) if (Math.hypot(s.x - q.x, s.y - q.y) < 5) s.zly = Math.max(s.zly, now + 12000); if (q.hp <= 0) this.potwPadl(Z, q, this.gr.get(b.pid) || gr[0]); continue; }
+      for (const p of gr) if (Math.hypot(p.x - b.x, p.y - b.y) < 1.15) this.bol(p, b.dmg, Z); }
     // zasadzki: im dłużej w kopalni, tym częściej coś wyłazi z ciemności
     if (Z.typ === 'kop' && now > Z.zasAt) { Z.zasAt = now + (38 + Math.random() * 30) * 1000; let dod = 0; for (const q of Z.potw.values()) if (q.id >= 1000 && !POTW[q.typ].boss) dod++;
       if (dod < 6 + Z.L) { const p = gr[(Math.random() * gr.length) | 0], kand = []; for (let i = 0; i < Z.pole.length; i++) if (Z.pole[i] >= 7 && Z.pole[i] <= 10 && M.t[i] === 0 && Math.hypot(i % M.w + 0.5 - p.x, ((i / M.w) | 0) + 0.5 - p.y) < 13) kand.push(i);
@@ -1737,13 +1788,20 @@ Object.assign(Serwer.prototype, {
     for (const m of L) {
       const P = POTW[m.typ]; m.cd = Math.max(0, m.cd - dt);
       let cel = null, cd = 1e9; for (const p of gr) { const d = Math.hypot(p.x - m.x, p.y - m.y); if (d < cd) { cd = d; cel = p; } }
-      const dp = Z.pole[Math.floor(m.y) * M.w + Math.floor(m.x)], widzi = cel && dp !== 255 && (m.zly > now || dp <= (P.boss ? 8 : 6));
-      if (!widzi) { if (m.st) { m.st = 0; m.zm = 1; } const dx = m.x0 - m.x, dy = m.y0 - m.y, d = Math.hypot(dx, dy); if (d > 0.4) { this.potwRuch(M, m, dx / d, dy / d, P.v * 0.6 * dt); m.zm = 1; } continue; }
+      const dp = Z.pole[Math.floor(m.y) * M.w + Math.floor(m.x)], widzi = cel && (P.duch ? cd < (m.zly > now ? 14 : 8) : dp !== 255 && (m.zly > now || dp <= (P.boss ? 8 : 6)));
+      if (!widzi) { if (m.st) { m.st = 0; m.zm = 1; } const dx = m.x0 - m.x, dy = m.y0 - m.y, d = Math.hypot(dx, dy); if (d > 0.4) { if (P.duch) { m.x += dx / d * P.v * 0.6 * dt; m.y += dy / d * P.v * 0.6 * dt; } else this.potwRuch(M, m, dx / d, dy / d, P.v * 0.6 * dt); m.zm = 1; } continue; }
+      if (m.st === 3) { m.tz -= dt; if (m.tz <= 0) { m.st = 4; m.tz = 0.42; m.ugr = 0; m.zm = 1; } continue; }   // pająk: przyczajony → skok
+      if (m.st === 4) { m.tz -= dt; this.potwRuch(M, m, m.sx, m.sy, 11 * dt); m.zm = 1; if (!m.ugr && cd <= 0.8 + P.r) { m.ugr = 1; Z.ev.push(['cios', m.id]); this.bol(cel, Math.round(m.dmg * 1.3), Z); } if (m.tz <= 0) { m.st = 1; m.cd = P.cd; } continue; }
+      if (m.st === 5) { m.tz -= dt; if (m.tz <= 0) { Z.ev.push(['wyb', Math.round(m.x * 20), Math.round(m.y * 20)]); Z.potw.delete(m.id); Z.ev.push(['um', m.id, '']); for (const p of gr) if (Math.hypot(p.x - m.x, p.y - m.y) < 1.7) this.bol(p, m.dmg, Z); } continue; }   // ognik: lont się pali
+      if (P.wyb && cd <= 1.05) { m.st = 5; m.tz = 0.75; m.zm = 1; continue; }
+      if (P.skok && m.cd <= 0 && cd > 2.2 && cd < 4.8 && liniaWolna(M, m.x, m.y, cel.x, cel.y)) { m.st = 3; m.tz = 0.55; m.sx = (cel.x - m.x) / cd; m.sy = (cel.y - m.y) / cd; m.zm = 1; continue; }
+      if (P.leczy) { if (now > (m.lAt || 0)) { m.lAt = now + 3200; const kogo = []; for (const q of L) if (q !== m && !POTW[q.typ].leczy && q.hp > 0 && q.hp < q.hpM && Math.hypot(q.x - m.x, q.y - m.y) < 5.5) { q.hp = Math.min(q.hpM, q.hp + Math.ceil(q.hpM * 0.12)); q.zm = 1; kogo.push(q.id); } if (kogo.length) Z.ev.push(['lecz', m.id, kogo]); }
+        if (cd > 1.4 && cd < 3.4) { this.potwRuch(M, m, (m.x - cel.x) / cd, (m.y - cel.y) / cd, P.v * dt); if (m.st !== 1) m.st = 1; m.zm = 1; continue; } if (cd >= 3.4 && cd < 5.4) { if (m.st !== 1) { m.st = 1; m.zm = 1; } continue; } }
       if (m.st === 2) { m.tz -= dt; if (m.tz <= 0) { m.st = 1; m.cd = P.cd; m.zm = 1; Z.ev.push(['cios', m.id]); if (cd <= 1.15 + P.r) this.bol(cel, m.dmg, Z); } continue; }
       if (P.strz && cd > 2.4 && cd < 7 && m.cd <= 0) { m.cd = P.cd * (P.boss ? 1.6 : 2); Z.poc.push({ x: cel.x, y: cel.y, t: now + 800, dmg: Math.round(m.dmg * 0.8) }); Z.ev.push(['poc', m.id, Math.round(cel.x * 20), Math.round(cel.y * 20), 800]); }
       if (cd <= 0.8 + P.r && m.cd <= 0) { m.st = 2; m.tz = P.boss ? 0.7 : 0.45; m.zm = 1; continue; }
-      if (cd > 0.65 + P.r) { let kx, ky; if (cd < 1.7) { kx = (cel.x - m.x) / cd; ky = (cel.y - m.y) / cd; } else [kx, ky] = kierPola(M, Z.pole, m.x, m.y, cel.x, cel.y);
-        this.potwRuch(M, m, kx, ky, P.v * dt); if (m.st !== 1) m.st = 1; m.zm = 1; }
+      if (cd > 0.65 + P.r) { let kx, ky; if (cd < 1.7 || P.duch) { kx = (cel.x - m.x) / cd; ky = (cel.y - m.y) / cd; } else [kx, ky] = kierPola(M, Z.pole, m.x, m.y, cel.x, cel.y);
+        if (P.duch) { m.x = clamp(m.x + kx * P.v * dt, 1, M.w - 1); m.y = clamp(m.y + ky * P.v * dt, 1, M.h - 1); } else this.potwRuch(M, m, kx, ky, P.v * dt); if (m.st !== 1) m.st = 1; m.zm = 1; }
       if (P.boss && P.przyw && m.hp < m.hpM * 0.8 && now > (m.przyAt || 0)) { m.przyAt = now + 10000; let n = 0; for (const q of Z.potw.values()) if (q.id >= 1000) n++;
         if (n < 4) for (let k = 0; k < 2; k++) { const id = Z.nid++, q = this.nowyPotwor(Z, id, P.przyw, m.x + (k ? 1.3 : -1.3), m.y + 0.9); if (!strefaWolneR(M, q.x, q.y, 0.3)) { q.x = m.x; q.y = m.y; } q.x0 = q.x; q.y0 = q.y; q.zly = now + 30000; q.zm = 1; Z.potw.set(id, q); Z.ev.push(['nowy', id, q.typ, Math.round(q.x * 20), Math.round(q.y * 20), q.hp]); } }
     }
@@ -1751,12 +1809,17 @@ Object.assign(Serwer.prototype, {
     for (let a = 0; a < L.length; a++) { const A = L[a]; if (!A.st) continue; for (let b = a + 1; b < L.length; b++) { const B = L[b]; if (!B.st) continue; const dx = B.x - A.x, dy = B.y - A.y, d = Math.hypot(dx, dy), min = POTW[A.typ].r + POTW[B.typ].r; if (d < min && d > 0.001) { const s = (min - d) / 2; this.potwRuch(M, A, -dx / d, -dy / d, s); this.potwRuch(M, B, dx / d, dy / d, s); } } }
   },
   bol(p, dmg, Z) { if (!p || p.z !== Z.key) return; const U = p.ekw.ubr && RZ[p.ekw.ubr], d = Math.max(1, Math.round(dmg * (1 - (U ? U.pan : 0)))); p.hp -= d; p.bolAt = Date.now(); p.jaD = 1; Z.ev.push(['bol', p.id, d]); if (p.hp <= 0) this.zemdlal(p, Z); },
-  zemdlal(p, Z) { p.rs = ''; this.zeStrefy(p, true); p.hp = Math.max(5, Math.round(this.hpM(p) / 2)); p.jaD = 1; this.doWsz({ t: 'info', s: '😵 ' + p.n + ' traci przytomność ' + (Z.typ === 'kop' ? 'w kopalni' : 'na wyprawie') + ' i budzi się przy domu' }); },
+  zemdlal(p, Z) {
+    if (Z.typ === 'abordaz') { const R = this.rejsy.get(Z.rs); p.hp = Math.max(5, Math.round(this.hpM(p) / 2)); p.jaD = 1;   // kto padnie w abordażu, wraca na własny pokład; gdy padną wszyscy – piraci plądrują
+      if (R) { p.z = 'm'; p.x = R.x; p.y = R.y; try { p.conn.send({ t: 'MZ', s: R.typ }); } catch (e) {} this.info(p, '😵 Padasz w walce – wyciągają Cię na Wasz pokład'); } else this.zeStrefy(p, true);
+      if (![...this.gr.values()].some(q => q.z === Z.key)) this.abordazKoniec(Z, false); return; }
+    p.rs = ''; this.zeStrefy(p, true); p.hp = Math.max(5, Math.round(this.hpM(p) / 2)); p.jaD = 1; this.doWsz({ t: 'info', s: '😵 ' + p.n + ' traci przytomność ' + (Z.typ === 'kop' ? 'w kopalni' : 'na wyprawie') + ' i budzi się przy domu' }); },
   potwPadl(Z, q, p) { const P = POTW[q.typ], lup = []; Z.potw.delete(q.id);
     for (const [k, sz, a, b] of P.drop || []) if (Math.random() < sz) { const n = a + ((Math.random() * (b - a + 1)) | 0); this.lup(p, k, n); lup.push('+' + n + ' ' + MAT[k].e); }
     this.dodajXp(P.xp * Z.L); if (P.boss) this.bossPadl(Z, q, p);
+    if (P.dzieli) for (const s of [-0.35, 0.35]) { const id = Z.nid++, n = this.nowyPotwor(Z, id, P.dzieli, q.x + s, q.y); if (!strefaWolneR(Z.M, n.x, n.y, 0.25)) n.x = q.x; n.x0 = n.x; n.y0 = n.y; n.zly = Date.now() + 30000; n.zm = 1; Z.potw.set(id, n); Z.ev.push(['nowy', id, n.typ, Math.round(n.x * 20), Math.round(n.y * 20), n.hp]); }
     Z.ev.push(['um', q.id, lup.join(' ')]); },
-  bossPadl(Z, q, p) { const W = this.W, L = Z.L;
+  bossPadl(Z, q, p) { const W = this.W, L = Z.L; if (Z.typ === 'abordaz') { this.abordazKoniec(Z, true); return; }
     if (Z.typ === 'kop') { const B = KOP[L].boss;
       if (!W.kop.boss[L]) { W.kop.boss[L] = 1; if (L < KOP_MAX) W.kop.max = Math.max(W.kop.max | 0, L + 1); this.mag('kok', 3); this.mag('dia', 1); W.mapy[L] = 1;
         this.doWsz({ t: 'info', s: '👑 ' + p.n + ' i drużyna pokonali bossa: ' + B + '! +3 🎀 +1 💎 · 🗺️ mapa wyspy' + (L < KOP_MAX ? ' · otwarty poziom ' + (L + 1) : ''), big: 1 }); }
@@ -1858,11 +1921,12 @@ Object.assign(Serwer.prototype, {
     const R = this.rejsy.get(p.rs); if (!R || p.z !== 'm') return;
     const S = STATKI[R.typ], moj = Object.keys(R.zal).find(k => R.zal[k] === p.id) || 'pas', now = Date.now();
     if (a === 'stan') { const st = String(m.st); if (st === 'pas') { if (moj !== 'pas') delete R.zal[moj]; } else if (S.st.includes(st) && (!R.zal[st] || !this.gr.has(R.zal[st]))) { if (moj !== 'pas') delete R.zal[moj]; R.zal[st] = p.id; } if (moj === 'ster') { R.sx = 0; R.sy = 0; } }
-    else if (a === 'ster') { if (moj === 'ster') { R.sx = clamp(+m.kx || 0, -1, 1); R.sy = clamp(+m.ky || 0, -1, 1); } }
-    else if (a === 'zagle') { if (moj === 'zagle') R.zag = clamp(m.v | 0, 0, 2); }
+    else if (a === 'ster') { if (moj === 'ster') { if (m.r !== undefined) R.rud = clamp(+m.r || 0, -1, 1); else { R.sx = clamp(+m.kx || 0, -1, 1); R.sy = clamp(+m.ky || 0, -1, 1); } } }
+    else if (a === 'zagle') { if (moj === 'zagle') { if (m.v !== undefined) R.zag = clamp(m.v | 0, 0, 2); if (m.br !== undefined) R.br = clamp(+m.br || 0, -1.1, 1.1); } }
     else if (a === 'ognia') { if (moj !== 'dzialo' && moj !== 'dzialo2') return; if (now < (R.cd[moj] || 0)) return; const dx = +m.x - R.x, dy = +m.y - R.y, d = Math.hypot(dx, dy); if (!isFinite(d) || d < 3) return;
       const k = Math.min(1, 36 / d), tx = R.x + dx * k, ty = R.y + dy * k, lot = Math.min(d, 36) / 42; R.cd[moj] = now + 1700; R.kule.push({ x: tx, y: ty, t: now + lot * 1000 }); R.ev.push(['kula', Math.round(R.x), Math.round(R.y), Math.round(tx), Math.round(ty), Math.round(lot * 1000)]); }
     else if (a === 'wioslo') { if (R.typ !== 'lodka' || now < (p.wiosAt || 0)) return; p.wiosAt = now + 800; R.ev.push(['wioslo']); for (const e of [...R.wr]) if (Math.hypot(e.x - R.x, e.y - R.y) < 7) this.wrogCios(R, e, 9); }
+    else if (a === 'abordaz') { if (R.typ === 'lodka' || R.ab) return; let b = null, bd = 13 + S.dl / 2; for (const e of R.wr) { if (e.typ !== 'pirat' || e.pod) continue; const d = Math.hypot(e.x - R.x, e.y - R.y); if (d < bd) { bd = d; b = e; } } if (!b) { this.info(p, 'Podpłyńcie bliżej statku piratów – burta w burtę'); return; } this.abordazStart(R, b, p); }
     else if (a === 'siec') this.siecAkcja(R, p);
     else if (a === 'lad') { const i = this.wyspaObok(R); if (i < 0) { this.info(p, 'Podpłyńcie bliżej wyspy'); return; } if (R.wr.some(e => e.typ === 'kraken')) { this.info(p, '🐙 Kraken broni dostępu do wyspy!'); return; } R.kotw = i; R.v = 0; if (moj !== 'pas') delete R.zal[moj]; this.doStrefy(p, 'w' + (i + 1)); }
     else if (a === 'cumuj') { if (Math.hypot(R.x, R.y) > PORT_R) { this.info(p, 'Do portu jeszcze kawałek'); return; } this.koniecRejsu(R, 'port'); }
@@ -1882,6 +1946,22 @@ Object.assign(Serwer.prototype, {
     const i = zn[(Math.random() * zn.length) | 0], M = genStrefa('wyspa', i + 1, seedWyspy(W.seed, i)), kand = []; for (let j = 0; j < M.D.length; j++) if (M.D[j] > 8 && M.t[j] !== 1 && Math.hypot(j % M.w + 0.5 - M.alt[0], ((j / M.w) | 0) + 0.5 - M.alt[1]) > 4) kand.push(j);
     if (!kand.length) return null; const j = kand[(Math.random() * kand.length) | 0], w = { i, x: j % M.w + 0.5, y: ((j / M.w) | 0) + 0.5 }; W.wsk.push(w); this.metaDirty = true; this.save_dirty = true; return w;
   },
+  // ---------- abordaż: załoga przechodzi na pokłady spięte kładkami i walczy wręcz ----------
+  abordazStart(R, e, kto) {
+    if (R.ab || R.typ === 'lodka') return; const zal = this.zalogaR(R).filter(p => p.z === 'm'); if (!zal.length) return; const key = 'a' + R.typ; this.strefy.delete(key);
+    this.abL = clamp(1 + Math.floor(Math.hypot(R.x, R.y) / 600), 1, 4); this.abSeed = ((((Math.random() * 1e6) | 0) << 3) | Math.min(6, zal.length)) >>> 0;
+    R.ab = e.id; R.kotw = 98; R.v = 0; R.zal = {}; e.ab = 1; e.pod = 0; for (const p of zal) this.doStrefy(p, key); { const Z = this.strefy.get(key); Z.rs = R.typ; for (const q of Z.potw.values()) q.zly = Date.now() + 9e5; }   // piraci od razu ruszają przez kładki
+    this.doWsz({ t: 'info', s: '🏴‍☠️ Abordaż! ' + (kto ? kto.n + ' i załoga wdzierają się na statek piratów' : 'Piraci wdzierają się na pokład – brońcie statku') + '. Pokonajcie kapitana!', big: 1 });
+  },
+  abordazKoniec(Z, wygrana) {
+    if (Z.kon) return; Z.kon = 1; Z.konAt = Date.now() + (wygrana ? 3800 : 0); const R = this.rejsy.get(Z.rs); for (const q of [...Z.potw.values()]) { Z.potw.delete(q.id); Z.ev.push(['um', q.id, '']); }
+    if (R) { const e = R.wr.find(q => q.id === R.ab); if (e) R.wr.splice(R.wr.indexOf(e), 1); R.ab = 0;
+      if (wygrana) { const L = Z.L, z = { kasa: 260 * L + ((Math.random() * 200 * L) | 0), lina: 3, plotno: 2, srebro: L }; if (Math.random() < 0.25 + 0.1 * L) z.dia = 1;
+        const naP = this.ladSkrzynia(R, 'Skarbiec piratów', z); if (!naP) this.kasa(z.kasa); this.dodajXp(40 * L); const mapa = Math.random() < 0.5 && this.nowaWskazowka();
+        this.doWsz({ t: 'info', s: '🏴‍☠️ Abordaż wygrany – kapitan piratów pokonany! ' + (naP ? '🧰 Skarbiec piratów (' + ladOpis(z) + ') jest w ładowni – dowieźcie go do portu.' : 'Ładownia pełna, bierzecie same monety: +' + z.kasa + ' 💰.') + (mapa ? ' +🍾 mapa skarbu' : ''), big: 1 }); }
+      else { const strata = this.ladStrata(R); R.hp = Math.max(1, Math.round(R.hp * 0.7)); this.doWsz({ t: 'info', s: '🏴‍☠️ Piraci wzięli górę i splądrowali statek.' + (strata ? ' Stracone: ' + strata + '.' : '') + ' Kadłub uszkodzony.', big: 1 }); } }
+    Z.ev.push(['boss', 1]); this.metaDirty = true; this.save_dirty = true;
+  },
   koniecRejsu(R, powod) {
     const W = this.W, St = W.statki[R.typ]; if (St) St.hp = Math.max(0, Math.round(R.hp)); this.rejsy.delete(R.typ);
     if (powod === 'port') { this.ladRozladuj(R); let n = W.mag.perla || 0; if (n) this.mag('perla', -n); for (const q of this.zalogaR(R)) if (q.plecak && q.plecak.perla) { n += q.plecak.perla; delete q.plecak.perla; q.jaD = 1; } if (n) { this.kasa(n * 150); this.doWsz({ t: 'info', s: '🦪 Kupcy w porcie biorą perły: ' + n + ' szt. → +' + n * 150 + ' 💰' }); } }
@@ -1889,11 +1969,15 @@ Object.assign(Serwer.prototype, {
     if (powod === 'wrak') { const strata = this.ladStrata(R); this.doWsz({ t: 'info', s: '🌊 Wrak: ' + STATKI[R.typ].n + '! Załogę wyłowili rybacy, naprawa w stoczni.' + (strata ? ' Łup poszedł na dno: ' + strata : ''), big: 1 }); }
     this.metaDirty = true; this.save_dirty = true;
   },
-  statekStan(r) { const S = STATKI[r.typ]; return [r.typ, Math.round(r.x * 10), Math.round(r.y * 10), Math.round(r.kat * 100), Math.round(r.v * 10), Math.round(r.hp), r.zag, S.st.map(k => r.zal[k] || 0), r.siec ? Math.max(0, Math.round((r.siec.do - Date.now()) / 1000)) : -1, r.kotw, this.zalogaR(r).filter(p => p.z === 'm').map(p => p.id), (L => [L.sk.length, Object.keys(L.sch).length])(this.lad(r.typ) || { sk: [], sch: {} })]; },
+  statekStan(r) { const S = STATKI[r.typ]; return [r.typ, Math.round(r.x * 10), Math.round(r.y * 10), Math.round(r.kat * 100), Math.round(r.v * 10), Math.round(r.hp), r.zag, S.st.map(k => r.zal[k] || 0), r.siec ? Math.max(0, Math.round((r.siec.do - Date.now()) / 1000)) : -1, r.kotw, this.zalogaR(r).filter(p => p.z === 'm').map(p => p.id), (L => [L.sk.length, Object.keys(L.sch).length])(this.lad(r.typ) || { sk: [], sch: {} }), Math.round((r.rud || 0) * 100), Math.round((r.br || 0) * 100), Math.round((r.wf || 1) * 100)]; },
   morzeTick(dt, now) {
+    const Wi = this.wiatr || (this.wiatr = { k: Math.random() * 6.283, cel: null, at: 0 }); if (Wi.cel === null) Wi.cel = Wi.k;   // wiatr kręci powoli; co 1–2 minuty obiera nowy kierunek
+    if (now > Wi.at) { Wi.at = now + (70 + Math.random() * 70) * 1000; Wi.cel = Wi.k + (Math.random() - 0.5) * 2.4; } Wi.k += clamp(Wi.cel - Wi.k, -0.02 * dt, 0.02 * dt);
     for (const R of [...this.rejsy.values()]) {
       const S = STATKI[R.typ], poklad = this.zalogaR(R).filter(p => p.z === 'm'), lodka = R.typ === 'lodka'; let vCel = 0;
-      if (R.zal.ster && R.kotw < 0) { const kl = Math.hypot(R.sx, R.sy); vCel = lodka ? S.v * Math.min(1, kl) : (R.zal.zagle ? S.v * R.zag / 2 : 0);
+      if (!lodka) R.wf = wiatrSila(Wi.k, R.kat, R.br || 0)[0];
+      if (R.zal.ster && R.kotw < 0 && !lodka) { vCel = R.zal.zagle ? S.v * R.zag / 2 * R.wf : 0; R.kat += (R.rud || 0) * STER_OBR[R.typ] * dt * (0.25 + 0.75 * Math.min(1, R.v / 3)); }   // koło sterowe: wychylony ster skręca, dopóki go nie wyprostujesz
+      else if (R.zal.ster && R.kotw < 0) { const kl = Math.hypot(R.sx, R.sy); vCel = S.v * Math.min(1, kl);
         if (kl > 0.2) { let d = Math.atan2(R.sy, R.sx) - R.kat; d = Math.atan2(Math.sin(d), Math.cos(d)); const mo = (lodka ? 2.6 : R.typ === 'sredni' ? 1.15 : 0.8) * dt * (lodka ? 1 : 0.3 + 0.7 * Math.min(1, R.v / 3)); R.kat += clamp(d, -mo, mo); } }
       if (R.siec) vCel *= 0.55;
       R.v += clamp(vCel - R.v, -3.5 * dt, 2.2 * dt); if (R.v < 0.03 && vCel === 0) R.v = 0;
@@ -1905,7 +1989,7 @@ Object.assign(Serwer.prototype, {
       for (const p of poklad) { p.x = R.x; p.y = R.y; }
       this.wrogowieTick(R, S, dt, now, poklad.length); this.beczkiTick(R, S, now, poklad.length);
       for (let k = R.kule.length - 1; k >= 0; k--) { const b = R.kule[k]; if (now < b.t) continue; R.kule.splice(k, 1); for (const e of [...R.wr]) if (Math.hypot(e.x - b.x, e.y - b.y) < 5.5) this.wrogCios(R, e, 26); }
-      if ((this.taktN & 1) === 0) { R.wysl = now; const msg = { t: 'S', k: this.taktN, s: [...this.rejsy.values()].map(r => this.statekStan(r)), w: R.wr.map(e => [e.id, e.typ, Math.round(e.x * 10), Math.round(e.y * 10), Math.round(e.hp), Math.round(e.kat * 100)]), b: (R.bk || []).map(q => [q.id, Math.round(q.x * 10), Math.round(q.y * 10)]), e: R.ev }; R.ev = []; for (const p of poklad) { try { p.conn.send(msg); } catch (e) {} } }
+      if ((this.taktN & 1) === 0) { R.wysl = now; const msg = { t: 'S', k: this.taktN, wi: Math.round(Wi.k * 100), s: [...this.rejsy.values()].map(r => this.statekStan(r)), w: R.wr.map(e => [e.id, e.typ, Math.round(e.x * 10), Math.round(e.y * 10), Math.round(e.hp), Math.round(e.kat * 100)]), b: (R.bk || []).map(q => [q.id, Math.round(q.x * 10), Math.round(q.y * 10)]), e: R.ev }; R.ev = []; for (const p of poklad) { try { p.conn.send(msg); } catch (e) {} } }
       if (R.hp <= 0) this.koniecRejsu(R, 'wrak');
     }
   },
@@ -1914,15 +1998,16 @@ Object.assign(Serwer.prototype, {
     // spotkania na morzu: rzadkie i losowe; łódki nie zaczepiają piraci
     if (R.kotw < 0 && ludzi && now > R.spawn && dPort > 150) { const lodka = R.typ === 'lodka', max = lodka ? 1 : dPort > 700 ? 3 : 2;
       if (R.wr.filter(e => e.typ !== 'kraken').length < max && Math.random() < 0.6) { const typ = !lodka && dPort > 430 && Math.random() < 0.5 ? 'pirat' : 'rekin', a = R.kat + (Math.random() - 0.5) * 2.2, d = 62 + Math.random() * 14;
-        R.wr.push({ id: this.wid++, typ, x: R.x + Math.cos(a) * d, y: R.y + Math.sin(a) * d, hp: MORZE[typ].hp, kat: 0, cd: 2, uc: 0, bl: now + 14000, zl: now + 55000 }); }
+        R.wr.push({ id: this.wid++, typ, x: R.x + Math.cos(a) * d, y: R.y + Math.sin(a) * d, hp: MORZE[typ].hp, kat: 0, cd: 2, uc: 0, bl: now + 14000, zl: now + 55000, abo: typ === 'pirat' && R.typ !== 'lodka' && Math.random() < 0.35 ? 1 : 0 }); }
       R.spawn = now + (55 + Math.random() * 75) * 1000 * (dPort > 1000 ? 0.8 : 1); }
     const K6 = WYSPY[5]; if (W.mapy[5] && !W.wyspy[5] && this.krakenHp > 0 && !R.wr.some(e => e.typ === 'kraken') && Math.hypot(R.x - K6.x, R.y - K6.y) < 130) { const dx = R.x - K6.x, dy = R.y - K6.y, d = Math.hypot(dx, dy) || 1; R.wr.push({ id: this.wid++, typ: 'kraken', x: K6.x + dx / d * 36, y: K6.y + dy / d * 36, hp: this.krakenHp, kat: 0, cd: 3, uc: 0 }); }
-    for (const e of [...R.wr]) { const T = MORZE[e.typ], dx = R.x - e.x, dy = R.y - e.y, d = Math.hypot(dx, dy) || 0.01; e.cd -= dt;
+    for (const e of [...R.wr]) { if (e.ab) continue; const T = MORZE[e.typ], dx = R.x - e.x, dy = R.y - e.y, d = Math.hypot(dx, dy) || 0.01; e.cd -= dt;
       if (e.typ !== 'kraken') { if (d < T.zas + S.dl / 2 + 1) e.bl = now; if (!e.pod && (now - (e.bl || now) > T.odp * 1000 || now > (e.zl || now + 1))) { e.pod = 1; R.ev.push(['odp', e.id]); }
         if (e.pod) { e.x -= dx / d * T.v * 1.3 * dt; e.y -= dy / d * T.v * 1.3 * dt; e.kat = Math.atan2(-dy, -dx); if (d > 58) R.wr.splice(R.wr.indexOf(e), 1); continue; } }
       if (d > 170 && e.typ !== 'kraken') { R.wr.splice(R.wr.indexOf(e), 1); continue; }
       if (e.typ === 'rekin') { const uc = now < e.uc, kx = (uc ? -dx : dx) / d, ky = (uc ? -dy : dy) / d; if (uc || d > 2.5 + S.dl / 2) { e.x += kx * T.v * dt; e.y += ky * T.v * dt; e.kat = Math.atan2(ky, kx); }
         if (!uc && d < T.zas + S.dl / 2 && e.cd <= 0 && R.kotw < 0) { e.cd = T.cd; this.statekBol(R, T.dmg, 'rekin'); } }
+      else if (e.typ === 'pirat' && e.abo && R.kotw < 0) { e.x += dx / d * T.v * 1.25 * dt; e.y += dy / d * T.v * 1.25 * dt; e.kat = Math.atan2(dy, dx); if (!e.ostrz && d < 45) { e.ostrz = 1; R.ev.push(['abw', e.id]); } if (d < S.dl / 2 + 4.5) this.abordazStart(R, e, null); }   // ci nie strzelają – idą burta w burtę
       else if (e.typ === 'pirat') { let kx = dx / d, ky = dy / d; if (d < 15) { kx = -kx; ky = -ky; } else if (d < 19) { const o = kx; kx = -ky; ky = o; } e.x += kx * T.v * dt; e.y += ky * T.v * dt; e.kat = Math.atan2(ky, kx);
         if (d < T.zas && e.cd <= 0 && R.kotw < 0) { e.cd = T.cd; const traf = Math.random() < 0.5; R.ev.push(['strzal', Math.round(e.x), Math.round(e.y), traf ? 1 : 0]); if (traf) this.statekBol(R, T.dmg, 'pirat'); } }
       else if (d < T.zas + S.dl / 2 && e.cd <= 0) { e.cd = T.cd; R.ev.push(['macka', e.id]); this.statekBol(R, T.dmg, 'kraken'); }
@@ -2952,7 +3037,7 @@ function budujStrefe(zs) {
   const cc = new THREE.Color(), T = M.t; let pos, col, P, hx = 0, hy = 0; const Rk = n => { const v = Math.sin(hx * 127.1 + hy * 311.7 + n * 74.7 + (zs.seed % 997)) * 43758.5453; return v - Math.floor(v); };
   const blisko = (x, y) => { for (let b = -1; b <= 1; b++) for (let a = -1; a <= 1; a++) { const X = x + a, Y = y + b; if (X >= 0 && Y >= 0 && X < w && Y < h && T[Y * w + X] !== 1) return true; } return false; };
   const MOT = [[0x8a6f52, 0x7c6248, 0x6a5a7c, 0x473c58, 0xc9b0ff], [0x5f7a52, 0x546e48, 0x4f7a66, 0x33524a, 0x9dffc0], [0x587088, 0x4d647c, 0x6688aa, 0x3c5674, 0x9fd8ff], [0x8a5648, 0x7c4a3e, 0x8a4a3a, 0x5a2c26, 0xffa070], [0x6a4e8a, 0x5e447c, 0x7a4a9a, 0x482a66, 0xe59bff]][kop ? clamp(zs.L, 1, 5) - 1 : 0];
-  const PK = { 0: [MOT[0], MOT[1]], 5: [0x5d4c74, 0x524266], 3: [0xe9d6a0, 0xdfca90], 4: [0x74b34e, 0x69a746], 6: [0x7d6c58, 0x72624f] }; zs.swiatla = [];
+  const PK = { 0: [MOT[0], MOT[1]], 5: [0x5d4c74, 0x524266], 3: [0xe9d6a0, 0xdfca90], 4: [0x74b34e, 0x69a746], 6: [0x7d6c58, 0x72624f], 7: [0xc9a06b, 0xbd945f], 8: [0x6a5446, 0x5e4a3e], 9: [0xa0703f, 0x94663a] }; zs.swiatla = [];
   if (kop) sc.add(new THREE.AmbientLight(MOT[4], 0.16));
   const plaski = (a, b, c, d, yy) => { for (const q of [a, yy, b, a, yy, d, c, yy, b, c, yy, b, a, yy, d, c, yy, d]) pos.push(q); for (let k = 0; k < 6; k++) col.push(cc.r, cc.g, cc.b); };
   zs.teren = () => { if (zs.terenM) zs.terenM.forEach(q => { sc.remove(q); q.geometry.dispose(); }); zs.terenM = []; pos = []; col = []; P = [];   // teren da się przebudować (zburzona ściana)
@@ -2997,7 +3082,13 @@ function budujStrefe(zs) {
   } else {   // wyspa: morze dookoła, łódź na plaży, maszt na flagę
     zs.wodaMat = wodaMaterial(false); zs.wodaMat.uniforms.uGl.value = 0.15; zs.woda = wodaSiatka(Math.hypot(w, h) * T3 / 2 + 46, zs.wodaMat); zs.woda.position.set(w * T3 / 2, -0.28, h * T3 / 2); sc.add(zs.woda);   // to samo morze co na rejsie
     const morze = new THREE.Mesh(new THREE.PlaneGeometry(w * T3 + 600, h * T3 + 600), new THREE.MeshBasicMaterial({ color: 0x1b62a8 })); morze.rotation.x = -Math.PI / 2; morze.position.set(w * T3 / 2, -0.34, h * T3 / 2); sc.add(morze);
-    const plycizna = new THREE.Mesh(new THREE.PlaneGeometry(w * T3 * 1.02, h * T3 * 1.04), new THREE.MeshLambertMaterial({ color: 0x5fc0d8, transparent: true, opacity: 0.55 })); plycizna.rotation.x = -Math.PI / 2; plycizna.position.set(w * T3 / 2, -0.14, h * T3 / 2); sc.add(plycizna);
+    const plycizna = zs.typ === 'abordaz' ? new THREE.Group() : new THREE.Mesh(new THREE.PlaneGeometry(w * T3 * 1.02, h * T3 * 1.04), new THREE.MeshLambertMaterial({ color: 0x5fc0d8, transparent: true, opacity: 0.55 })); plycizna.rotation.x = -Math.PI / 2; plycizna.position.set(w * T3 / 2, -0.14, h * T3 / 2); sc.add(plycizna);
+    if (zs.typ === 'abordaz') {   // dwa kadłuby burta w burtę: burty, relingi, maszty z żaglami – nasz jasny, piracki ciemny
+      const D = []; for (const [x0, kad, rel, zag, flaga] of [[2, 0x7a4e25, 0x5D3A1A, 0xf7f2e4, 0xc0392b], [17, 0x3a2f2a, 0x2a2220, 0x2b2b30, 0x111111]]) { const cx = (x0 + 5.5) * T3, cz = 8 * T3, sr = x0 === 2 ? 1 : -1;
+        D.push(BX(11 * T3, 1.3, 8 * T3, cx, -0.68, cz, kad)); D.push(BX(11 * T3, 0.55, 0.16, cx, 0.27, 4 * T3 + 0.08, rel)); D.push(BX(11 * T3, 0.55, 0.16, cx, 0.27, 12 * T3 - 0.08, rel)); D.push(BX(0.16, 0.55, 8 * T3, cx - sr * 5.5 * T3 + sr * 0.08, 0.27, cz, rel));
+        const mx = (x0 === 2 ? 8.5 : 21.5) * T3; D.push(CY(0.24, 0.3, 9, mx, 4.5, cz, 0x6b4a2a, 8)); D.push(BX(0.18, 0.18, 6.4, mx, 8.2, cz, 0x6b4a2a)); D.push(BX(0.1, 3.6, 5.8, mx + 0.12, 6.3, cz, zag)); D.push(BX(1.3, 0.8, 0.05, mx + 0.7, 9.3, cz, flaga));
+        D.push(CY(0.34, 0.34, 0.6, cx - sr * 4 * T3, 0.3, 5 * T3, 0x9a6a3f, 10)); D.push(CY(0.34, 0.34, 0.6, cx - sr * 4 * T3 + 0.8, 0.3, 5 * T3 + 0.3, 0x8a5a33, 10)); }
+      const m3 = siatka(D); m3.castShadow = false; sc.add(m3); zs.znakiG = new THREE.Group(); sc.add(zs.znakiG); zs.skarbyG = new THREE.Group(); sc.add(zs.skarbyG); return; }
     const lodz = budujStatek('lodka'); lodz.g.position.set((we[0] - 1.6) * T3, -0.05, we[1] * T3); lodz.g.rotation.y = 0.5; sc.add(lodz.g);
     const ax = M.alt[0] * T3, az = M.alt[1] * T3, F = siatka([CY(0.09, 0.12, 5.2, ax, 2.6, az, 0x8a5a33, 6), CY(0.7, 0.9, 0.35, ax, 0.17, az, 0x8c857a, 10), SP(0.16, ax, 5.3, az, 0xffd24a)]); F.castShadow = false; sc.add(F);
     zs.flaga = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.0, 0.06), new THREE.MeshLambertMaterial({ color: 0xffffff })); zs.flaga.position.set(ax + 0.85, 4.5, az); sc.add(zs.flaga);
@@ -3028,14 +3119,16 @@ function budujWezel(typ) {
 function budujPotwora(typ, L) {
   const g = new THREE.Group(), b = new THREE.Group(); g.add(b); const an = { b };
   const m = (geo, kol, x, y, z, par) => { const o = new THREE.Mesh(geo, ml(kol)); o.position.set(x, y, z); (par || b).add(o); return o; };
-  if (typ === 'grzybek' || typ === 'muchomor' || typ === 'b_grzyb') {
-    const boss = typ === 'b_grzyb', kap = boss ? [0x8e44ad, 0x2e86c1, 0x3f9d57, 0xc0392b, 0x33333d][(L - 1) % 5] : typ === 'muchomor' ? 0xd63a2f : 0xb9814a;
+  const prz = (geo, kol, op, x, y, z, par) => { const o = new THREE.Mesh(geo, new THREE.MeshLambertMaterial({ color: kol, transparent: true, opacity: op })); o.position.set(x, y, z); (par || b).add(o); return o; };   // półprzezroczyste (śluz, upiór)
+  if (typ === 'grzybek' || typ === 'muchomor' || typ === 'b_grzyb' || typ === 'szaman') {
+    const boss = typ === 'b_grzyb', kap = boss ? [0x8e44ad, 0x2e86c1, 0x3f9d57, 0xc0392b, 0x33333d][(L - 1) % 5] : typ === 'muchomor' ? 0xd63a2f : typ === 'szaman' ? 0x6a3fa8 : 0xb9814a;
     m(new THREE.CylinderGeometry(0.2, 0.28, 0.5, 8), 0xf1e6d0, 0, 0.3, 0);
     const k = new THREE.Group(); k.position.y = 0.5; b.add(k); an.kap = k;
     m(new THREE.SphereGeometry(0.5, 10, 6, 0, Math.PI * 2, 0, Math.PI / 2), kap, 0, 0, 0, k).scale.y = 0.8; m(new THREE.CylinderGeometry(0.49, 0.44, 0.07, 10), 0xe8dcc0, 0, 0, 0, k);
     if (typ !== 'grzybek') for (let j = 0; j < 6; j++) { const a = j * 1.05 + 0.4; m(new THREE.SphereGeometry(0.075, 5, 4), 0xffffff, Math.cos(a) * 0.3, 0.27 - (j % 2) * 0.05, Math.sin(a) * 0.3, k); }
     m(new THREE.BoxGeometry(0.07, 0.11, 0.04), 0x1b1b1b, -0.09, 0.36, 0.215); m(new THREE.BoxGeometry(0.07, 0.11, 0.04), 0x1b1b1b, 0.09, 0.36, 0.215);
     an.nogi = [m(new THREE.SphereGeometry(0.1, 6, 4), 0xe8dcc0, -0.13, 0.07, 0.03), m(new THREE.SphereGeometry(0.1, 6, 4), 0xe8dcc0, 0.13, 0.07, 0.03)];
+    if (typ === 'szaman') { m(new THREE.CylinderGeometry(0.03, 0.03, 1.15, 5), 0x6b4a2a, 0.42, 0.58, 0.1); const kula = new THREE.Mesh(new THREE.SphereGeometry(0.11, 8, 6), new THREE.MeshBasicMaterial({ color: 0x7dff8a })); kula.position.set(0.42, 1.22, 0.1); b.add(kula); an.kula = kula; }
     if (boss) { m(new THREE.CylinderGeometry(0.22, 0.25, 0.09, 10), 0xffd24a, 0, 0.4, 0, k); for (let j = 0; j < 5; j++) { const a = j * 1.257; m(new THREE.ConeGeometry(0.07, 0.22, 4), 0xffd24a, Math.cos(a) * 0.2, 0.54, Math.sin(a) * 0.2, k); }
       m(new THREE.BoxGeometry(0.11, 0.035, 0.04), 0x1b1b1b, -0.09, 0.45, 0.22).rotation.z = -0.45; m(new THREE.BoxGeometry(0.11, 0.035, 0.04), 0x1b1b1b, 0.09, 0.45, 0.22).rotation.z = 0.45; }
   } else if (typ === 'nietoperz') {
@@ -3043,6 +3136,23 @@ function budujPotwora(typ, L) {
     m(new THREE.SphereGeometry(0.2, 8, 6), 0x4a3b5e, 0, 0, 0, t); m(new THREE.ConeGeometry(0.06, 0.16, 4), 0x4a3b5e, -0.1, 0.2, 0, t); m(new THREE.ConeGeometry(0.06, 0.16, 4), 0x4a3b5e, 0.1, 0.2, 0, t);
     m(new THREE.BoxGeometry(0.05, 0.05, 0.03), 0xff5040, -0.07, 0.04, 0.19, t); m(new THREE.BoxGeometry(0.05, 0.05, 0.03), 0xff5040, 0.07, 0.04, 0.19, t);
     an.skrz = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.15, 0.02, 0); t.add(p); m(new THREE.BoxGeometry(0.5, 0.03, 0.3), 0x5d4a73, s * 0.26, 0, 0, p); return p; });
+  } else if (typ === 'pajak') {
+    m(new THREE.SphereGeometry(0.26, 8, 6), 0x3a2d33, 0, 0.36, 0.16).scale.set(1, 0.75, 1); m(new THREE.SphereGeometry(0.36, 8, 6), 0x4a363f, 0, 0.42, -0.3).scale.set(1, 0.8, 1.15);
+    for (const s of [-1, 1]) { m(new THREE.BoxGeometry(0.07, 0.07, 0.04), 0xff4030, s * 0.09, 0.42, 0.4); m(new THREE.BoxGeometry(0.05, 0.05, 0.04), 0xff4030, s * 0.19, 0.36, 0.36); m(new THREE.ConeGeometry(0.04, 0.16, 4), 0xe9e2d0, s * 0.07, 0.24, 0.4).rotation.x = Math.PI; }
+    an.nogi = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.2, 0.36, 0.05); b.add(p); for (let j = 0; j < 4; j++) { const n = m(new THREE.BoxGeometry(0.52, 0.05, 0.05), 0x2a2026, s * 0.3, 0.06, -0.3 + j * 0.2, p); n.rotation.z = s * -0.55; n.rotation.y = (j - 1.5) * 0.28 * s; m(new THREE.BoxGeometry(0.05, 0.34, 0.05), 0x2a2026, s * 0.52, -0.2, -0.36 + j * 0.24, p); } return p; }); an.pajak = 1;
+  } else if (typ === 'sluz' || typ === 'sluzik') {
+    const sk = typ === 'sluzik' ? 0.55 : 1, c = prz(new THREE.SphereGeometry(0.46 * sk, 10, 8), typ === 'sluzik' ? 0x9be86a : 0x5fcf78, 0.82, 0, 0.3 * sk, 0); c.scale.set(1, 0.72, 1);
+    prz(new THREE.SphereGeometry(0.2 * sk, 8, 6), 0xd8ffd0, 0.55, -0.1 * sk, 0.42 * sk, 0.1 * sk); m(new THREE.SphereGeometry(0.07 * sk, 6, 4), 0x1b1b1b, -0.15 * sk, 0.38 * sk, 0.36 * sk); m(new THREE.SphereGeometry(0.07 * sk, 6, 4), 0x1b1b1b, 0.15 * sk, 0.38 * sk, 0.36 * sk);
+  } else if (typ === 'ognik') {
+    an.lot = 1; const t = new THREE.Group(); t.position.y = 0.95; b.add(t); const bm = (geo, kol, x, y, z, par) => { const o = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ color: kol })); o.position.set(x, y, z); (par || t).add(o); return o; };
+    an.zar = bm(new THREE.SphereGeometry(0.2, 10, 8), 0xffb347, 0, 0, 0); bm(new THREE.SphereGeometry(0.11, 8, 6), 0xfff3c4, 0, 0.02, 0.06); bm(new THREE.ConeGeometry(0.13, 0.34, 6), 0xff7a1f, 0, 0.26, 0);
+    an.skrz = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.12, 0.05, 0); t.add(p); bm(new THREE.ConeGeometry(0.06, 0.22, 5), 0xffd24a, s * 0.12, 0.08, 0, p); return p; });
+  } else if (typ === 'upior') {
+    an.lot = 1; const t = new THREE.Group(); t.position.y = 0.75; b.add(t);
+    prz(new THREE.ConeGeometry(0.36, 1.0, 9), 0xcfe9ff, 0.62, 0, 0.05, 0, t).rotation.x = Math.PI; prz(new THREE.SphereGeometry(0.27, 10, 8), 0xe6f5ff, 0.7, 0, 0.6, 0, t);
+    m(new THREE.BoxGeometry(0.08, 0.11, 0.04), 0x14202b, -0.1, 0.63, 0.24, t); m(new THREE.BoxGeometry(0.08, 0.11, 0.04), 0x14202b, 0.1, 0.63, 0.24, t); m(new THREE.BoxGeometry(0.14, 0.07, 0.04), 0x14202b, 0, 0.5, 0.25, t);
+    m(new THREE.SphereGeometry(0.29, 10, 5, 0, Math.PI * 2, 0, Math.PI / 2), 0xe0b93a, 0, 0.68, 0, t); m(new THREE.BoxGeometry(0.1, 0.09, 0.08), 0xfff3a0, 0, 0.8, 0.26, t);
+    an.skrz = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.3, 0.3, 0.05); t.add(p); prz(new THREE.BoxGeometry(0.4, 0.1, 0.1), 0xcfe9ff, 0.6, s * 0.2, 0, 0.12, p); return p; });
   } else if (typ === 'golem') {
     m(new THREE.BoxGeometry(0.85, 0.8, 0.6), 0x7d776e, 0, 0.85, 0); m(new THREE.BoxGeometry(0.45, 0.4, 0.42), 0x8c857a, 0, 1.45, 0.02);
     m(new THREE.BoxGeometry(0.09, 0.07, 0.04), 0xffa040, -0.1, 1.48, 0.23); m(new THREE.BoxGeometry(0.09, 0.07, 0.04), 0xffa040, 0.1, 1.48, 0.23);
@@ -3053,17 +3163,17 @@ function budujPotwora(typ, L) {
     m(new THREE.BoxGeometry(0.06, 0.2, 0.06), k, -0.15, 0.55, 0.25); m(new THREE.BoxGeometry(0.06, 0.2, 0.06), k, 0.15, 0.55, 0.25); m(new THREE.SphereGeometry(0.07, 6, 4), 0x1b1b1b, -0.15, 0.68, 0.25); m(new THREE.SphereGeometry(0.07, 6, 4), 0x1b1b1b, 0.15, 0.68, 0.25);
     an.rece = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.5, 0.32, 0.25); b.add(p); m(new THREE.BoxGeometry(0.16, 0.14, 0.4), k, 0, 0, 0.2, p); m(new THREE.SphereGeometry(0.17, 6, 4), 0xf08a5a, 0, 0.02, 0.46, p); return p; }); an.szczypce = 1;
     an.nogi = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.45, 0.2, -0.05); b.add(p); for (let j = 0; j < 3; j++) m(new THREE.BoxGeometry(0.34, 0.06, 0.06), k, s * 0.15, -0.06, -0.2 + j * 0.2, p).rotation.z = s * -0.5; return p; });
-  } else if (typ === 'szkielet' || typ === 'b_kap') {
-    const kap = typ === 'b_kap', ko = 0xeee8d8; m(new THREE.BoxGeometry(0.5, 0.6, 0.28), ko, 0, 0.95, 0); m(new THREE.BoxGeometry(0.42, 0.06, 0.3), 0x8a8474, 0, 1.0, 0); m(new THREE.BoxGeometry(0.42, 0.06, 0.3), 0x8a8474, 0, 0.82, 0);
+  } else if (typ === 'szkielet' || typ === 'b_kap' || typ === 'pirat' || typ === 'pirat_s' || typ === 'b_pirat') {
+    const pir = typ !== 'szkielet' && typ !== 'b_kap', kap = typ === 'b_kap' || typ === 'b_pirat', ko = pir ? 0xe0ac7a : 0xeee8d8, kos = pir ? (typ === 'b_pirat' ? 0x7a1f2b : typ === 'pirat_s' ? 0x2f5d8a : 0xc0392b) : ko, pas = pir ? 0xf4f0e4 : 0x8a8474; m(new THREE.BoxGeometry(0.5, 0.6, 0.28), kos, 0, 0.95, 0); m(new THREE.BoxGeometry(0.42, 0.06, 0.3), pas, 0, 1.0, 0); m(new THREE.BoxGeometry(0.42, 0.06, 0.3), pas, 0, 0.82, 0);
     m(new THREE.BoxGeometry(0.44, 0.42, 0.42), ko, 0, 1.5, 0); m(new THREE.BoxGeometry(0.1, 0.1, 0.04), 0x1b1b1b, -0.1, 1.54, 0.22); m(new THREE.BoxGeometry(0.1, 0.1, 0.04), 0x1b1b1b, 0.1, 1.54, 0.22); m(new THREE.BoxGeometry(0.2, 0.05, 0.04), 0x1b1b1b, 0, 1.38, 0.22);
     m(new THREE.BoxGeometry(kap ? 0.9 : 0.6, 0.07, kap ? 0.6 : 0.5), 0x22222a, 0, 1.74, 0); m(new THREE.BoxGeometry(0.46, 0.2, 0.4), 0x22222a, 0, 1.85, 0); if (kap) m(new THREE.BoxGeometry(0.16, 0.16, 0.03), 0xf4f0e4, 0, 1.86, 0.21);
-    an.rece = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.34, 1.2, 0); b.add(p); m(new THREE.BoxGeometry(0.12, 0.6, 0.12), ko, 0, -0.3, 0, p); if (s > 0) m(new THREE.BoxGeometry(0.06, 0.05, 0.8), 0xb5bcc6, 0, -0.58, 0.4, p); return p; });
+    an.rece = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.34, 1.2, 0); b.add(p); m(new THREE.BoxGeometry(0.12, 0.6, 0.12), ko, 0, -0.3, 0, p); if (s > 0) { if (typ === 'pirat_s') { m(new THREE.BoxGeometry(0.08, 0.08, 1.05), 0x5a3a22, 0, -0.56, 0.42, p); m(new THREE.BoxGeometry(0.05, 0.05, 0.3), 0x3a3a40, 0, -0.52, 1.0, p); } else m(new THREE.BoxGeometry(0.06, 0.05, 0.8), 0xb5bcc6, 0, -0.58, 0.4, p); } return p; });
     an.nogi = [-1, 1].map(s => { const p = new THREE.Group(); p.position.set(s * 0.14, 0.65, 0); b.add(p); m(new THREE.BoxGeometry(0.13, 0.65, 0.13), ko, 0, -0.32, 0, p); return p; }); an.kroki = 1;
   } else m(new THREE.SphereGeometry(0.4, 8, 6), 0xc0563b, 0, 0.4, 0);
   return { g, an };
 }
 function dodajPotwora(zs, id, typ, x, y, hp) { const P = POTW[typ]; if (!P || zs.potw.has(id)) return null; const hpM = potwHp(typ, zs.L), o = budujPotwora(typ, zs.L); o.g.position.set(x * T3, 0, y * T3); zs.sc.add(o.g);
-  const q = { id, typ, x, y, tx: x, ty: y, hp: hp === undefined ? hpM : hp, hpM, st: 0, face: 0, g: o.g, an: o.an, trafT: 0, ciosT: 0, boss: !!P.boss, n: P.boss ? (zs.typ === 'kop' ? KOP[zs.L].boss : WYSPA_L[zs.L].bn) : P.n }; zs.potw.set(id, q); if (q.boss) zs.boss = q; return q; }
+  const q = { id, typ, x, y, tx: x, ty: y, hp: hp === undefined ? hpM : hp, hpM, st: 0, face: 0, g: o.g, an: o.an, trafT: 0, ciosT: 0, boss: !!P.boss, n: P.boss ? (zs.typ === 'kop' ? KOP[zs.L].boss : zs.typ === 'abordaz' ? P.n : WYSPA_L[zs.L].bn) : P.n }; zs.potw.set(id, q); if (q.boss) zs.boss = q; return q; }
 function stanPotwora(zs, s, odrazu) { const q = zs.potw.get(s[0]); if (!q) return; q.tx = s[1] / 20; q.ty = s[2] / 20; if (odrazu) { q.x = q.tx; q.y = q.ty; } q.hp = s[3]; if (s[4] === 2 && q.st !== 2) q.zamT = performance.now(); q.st = s[4]; }
 function usunStrefe() { const zs = K.zs; if (!zs) return; for (const c of RIGI.values()) if (c.rig.group.parent === zs.sc) zs.sc.remove(c.rig.group); zs.sc.traverse(o => { if (o.geometry && o.geometry.dispose && !o.isSprite) o.geometry.dispose(); }); K.zs = null; }
 function strefaKlatka(dt, t) {
@@ -3083,13 +3193,19 @@ function strefaKlatka(dt, t) {
     const A = q.an, tr = now - q.trafT < 130, pop = tr ? 1.2 : 1, nw = q.nowyT ? Math.min(1, (now - q.nowyT) / 300) : 1; let yy = 0, rx = 0, sy = 1;
     if (A.lot) { yy = Math.sin(t * 4 + q.id) * 0.15; A.skrz[0].rotation.z = Math.sin(t * 22 + q.id) * 0.7; A.skrz[1].rotation.z = -A.skrz[0].rotation.z; }
     else if (A.szczypce) { const s2 = Math.sin(t * 5 + q.id) * 0.25; A.rece[0].rotation.y = 0.3 + s2; A.rece[1].rotation.y = -0.3 - s2; A.rece[0].rotation.x = A.rece[1].rotation.x = 0; if (ruch) { const s = Math.sin(t * 16 + q.id) * 0.25; A.nogi[0].rotation.x = s; A.nogi[1].rotation.x = -s; } }
+    else if (A.pajak) { const s = ruch || q.st === 4 ? Math.sin(t * 26 + q.id) * 0.22 : Math.sin(t * 2 + q.id) * 0.04; A.nogi[0].rotation.x = s; A.nogi[1].rotation.x = -s; }
     else if (A.kroki) { const s = ruch ? Math.sin(t * 7 + q.id) * 0.5 : 0; A.nogi[0].rotation.x = s; A.nogi[1].rotation.x = -s; A.rece[0].rotation.x = -s * 0.7; A.rece[1].rotation.x = s * 0.7; }
     else { if (ruch) yy = Math.abs(Math.sin(t * 7 + q.id)) * 0.16; sy = 1 + Math.sin(t * 3 + q.id) * 0.04; if (A.nogi) { const s = ruch ? Math.sin(t * 14 + q.id) * 0.06 : 0; A.nogi[0].position.z = 0.03 + s; A.nogi[1].position.z = 0.03 - s; } }
     if (q.st === 2) { const f = Math.min(1, (now - (q.zamT || now)) / 450); rx = -0.45 * f; sy *= 1 + 0.14 * f; if (A.rece) A.rece[0].rotation.x = A.rece[1].rotation.x = -2.2 * f; }
+    else if (q.st === 3) { sy *= 0.62; rx = 0.18; }   // pająk przyczajony przed skokiem
+    else if (q.st === 4) { yy = 0.55; rx = -0.35; }
     else if (now - q.ciosT < 200) { rx = 0.55; if (A.rece) A.rece[0].rotation.x = A.rece[1].rotation.x = -0.5; }
+    if (A.zar) { const lont = q.st === 5; A.zar.scale.setScalar(lont ? 1.5 + Math.sin(t * 46) * 0.45 : 1 + Math.sin(t * 9 + q.id) * 0.1); A.zar.material.color.setHex(lont && Math.sin(t * 46) > 0 ? 0xffffff : 0xffb347); }
+    if (A.kula) A.kula.scale.setScalar(1 + Math.sin(t * 5 + q.id) * 0.18 + (now - (q.leczT || 0) < 500 ? 0.9 : 0));
     A.b.rotation.x = rx; A.b.position.y = yy; A.b.scale.set(pop, sy * pop, pop); q.g.scale.setScalar(sk * nw);
     q.g.position.set(q.x * T3 + (tr ? (Math.random() - 0.5) * 0.14 : 0), 0, q.y * T3);
   }
+  for (let k = (zs.wyb || []).length - 1; k >= 0; k--) { const b = zs.wyb[k], f = (now - b.t0) / 380; if (f >= 1) { zs.sc.remove(b.m); zs.wyb.splice(k, 1); continue; } b.m.scale.setScalar(1 + f * 5.2); b.m.material.opacity = 0.85 * (1 - f); }
   for (const w of zs.wez.values()) { const f = now - (w.trafT || 0); w.g.rotation.z = f < 160 ? Math.sin(f / 160 * Math.PI * 3) * 0.13 : 0; }
 }
 // miecz w ręce ludzika (kolor ostrza = z czego zrobiony) i zamach
@@ -3113,7 +3229,8 @@ function nakladkaStrefy(c, now) {
     const dziura = (wx, wz, r) => { const [sx, sy] = naEkran(wx, 1, wz); if (sx < -200 || sy < -200 || sx > VW + 200 || sy > VH + 200) return; const X = sx * kx, Y = sy * ky, gr = g.createRadialGradient(X, Y, r * 0.3, X, Y, r); gr.addColorStop(0, 'rgba(0,0,0,1)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.fillRect(X - r, Y - r, 2 * r, 2 * r); };
     dziura(ja.x * T3, ja.y * T3, R0 * 2.1); for (const pc of zs.pochodnie || []) dziura(pc.x, pc.z, R0 * 1.25); for (const s of zs.swiatla || []) { dziura(s.x, s.z, R0 * 0.75); s.sp.material.opacity = 0.65 + Math.sin(now / 500 + s.f) * 0.2; }
     c.imageSmoothingEnabled = true; c.drawImage(m, 0, 0, VW, VH); }
-  for (let k = (zs.poc || []).length - 1; k >= 0; k--) { const b = zs.poc[k], f = (now - b.t0) / b.dl; if (f >= 1) { zs.sc.remove(b.m); zs.poc.splice(k, 1); K.fx.push({ x: b.x1 - 0.5, y: b.y1 - 0.5, s: '💨', k: '#9dff5a', t0: now }); continue; }
+  for (let k = (zs.poc || []).length - 1; k >= 0; k--) { const b = zs.poc[k], f = (now - b.t0) / b.dl; if (f >= 1) { zs.sc.remove(b.m); zs.poc.splice(k, 1); if (!b.prosto) K.fx.push({ x: b.x1 - 0.5, y: b.y1 - 0.5, s: '💨', k: '#9dff5a', t0: now }); continue; }
+    if (b.prosto) { b.m.position.set((b.x0 + (b.x1 - b.x0) * f) * T3, 1.05, (b.y0 + (b.y1 - b.y0) * f) * T3); continue; }   // strzała leci prosto
     b.m.position.set((b.x0 + (b.x1 - b.x0) * f) * T3, 1 + Math.sin(f * Math.PI) * 2.2, (b.y0 + (b.y1 - b.y0) * f) * T3); const [sx, sy] = naEkran(b.x1 * T3, 0.05, b.y1 * T3); c.strokeStyle = 'rgba(157,255,90,' + (0.5 + 0.4 * f).toFixed(2) + ')'; c.lineWidth = 3; c.beginPath(); c.ellipse(sx, sy, 30 * camera.zoom, 16 * camera.zoom, 0, 0, 7); c.stroke(); }
   if (now - (zs.bolT || 0) < 260) { c.fillStyle = 'rgba(220,30,20,' + (0.3 * (1 - (now - zs.bolT) / 260)).toFixed(3) + ')'; c.fillRect(0, 0, VW, VH); }
   for (const q of zs.potw.values()) { if (q.um || q.boss || q.hp >= q.hpM) continue; const [sx, sy] = naEkran(q.x * T3, q.an.lot ? 2.2 : 1.6, q.y * T3); c.fillStyle = 'rgba(0,0,0,.65)'; c.fillRect(sx - 17, sy - 3, 34, 6); c.fillStyle = '#e5533a'; c.fillRect(sx - 16, sy - 2, 32 * clamp(q.hp / q.hpM, 0, 1), 4); }
@@ -3137,8 +3254,10 @@ function oceanSezon(se) { if (OCEAN) OCEAN.material.color.setHex(se === 3 ? 0xbf
 // statek: dziób w stronę +x; zwraca też miejsca dla załogi (x, y, z w układzie statku)
 function budujSkrzynke() { const m = siatka([BX(0.78, 0.42, 0.54, 0, 0.21, 0, 0x8a5a2b), BX(0.82, 0.18, 0.58, 0, 0.5, 0, 0x6b4423), BX(0.09, 0.62, 0.6, -0.25, 0.31, 0, 0xd9a520), BX(0.09, 0.62, 0.6, 0.25, 0.31, 0, 0xd9a520), BX(0.16, 0.18, 0.08, 0, 0.38, 0.29, 0xf2c14e)]); m.castShadow = false; return m; }
 function budujStatek(typ, ciemny) {
-  const g = new THREE.Group(), P = [], dr = ciemny ? 0x3a2f2a : 0x7a4e25, dr2 = ciemny ? 0x2a2220 : 0x8a5a33, pok = ciemny ? 0x4a3f38 : 0xc9a06b, o = { g, zagle: [], wiosla: [], st: {}, pas: [] };
-  const zagiel = (x, y, wys, szer) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, wys, szer), new THREE.MeshLambertMaterial({ color: ciemny ? 0x2b2b30 : 0xf7f2e4 })); m.geometry.translate(0, -wys / 2, 0); m.position.set(x, y, 0); g.add(m); o.zagle.push(m); };
+  const g = new THREE.Group(), P = [], dr = ciemny ? 0x3a2f2a : 0x7a4e25, dr2 = ciemny ? 0x2a2220 : 0x8a5a33, pok = ciemny ? 0x4a3f38 : 0xc9a06b, o = { g, zagle: [], reje: [], wiosla: [], st: {}, pas: [] };
+  const zagiel = (x, y, wys, szer) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, wys, szer), new THREE.MeshLambertMaterial({ color: ciemny ? 0x2b2b30 : 0xf7f2e4 })); m.geometry.translate(0, -wys / 2, 0); m.position.set(x, y, 0); g.add(m); o.zagle.push(m);
+    const r = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.16, szer + 0.4), ml(0x6b4a2a)); r.position.set(x - 0.15, y + 0.08, 0); g.add(r); o.reje.push(r); };   // reja obraca się razem z żaglem (brasowanie)
+  const kolo = (x, y) => { const k = new THREE.Group(); k.position.set(x, y, 0); const ob = new THREE.Mesh(new THREE.TorusGeometry(0.42, 0.06, 6, 14), ml(0x8a5a33)); ob.rotation.y = Math.PI / 2; k.add(ob); for (let j = 0; j < 4; j++) { const s = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.1, 0.06), ml(j ? 0x6b4a2a : 0xd9a520)); s.rotation.x = j * Math.PI / 4; k.add(s); } g.add(k); o.kolo = k; };
   if (typ === 'lodka') {
     P.push(BX(3.0, 0.5, 1.5, -0.1, 0.22, 0, dr2)); P.push(BX(1.06, 0.5, 1.06, 1.4, 0.22, 0, dr2, 0, Math.PI / 4)); P.push(BX(2.8, 0.06, 1.2, -0.1, 0.42, 0, 0x6B4423)); P.push(BX(3.0, 0.12, 0.1, -0.1, 0.52, 0.72, dr)); P.push(BX(3.0, 0.12, 0.1, -0.1, 0.52, -0.72, dr));
     P.push(BX(0.3, 0.07, 1.3, -0.8, 0.5, 0, pok)); P.push(BX(0.3, 0.07, 1.3, 0.5, 0.5, 0, pok));
@@ -3146,17 +3265,17 @@ function budujStatek(typ, ciemny) {
     o.st.ster = [-0.8, 0.0, 0]; o.pas = [[0.5, 0.0, 0]]; o.skrz = [[1.22, 0.45, 0]];
   } else if (typ === 'sredni') {
     P.push(BX(6.2, 1.2, 3.0, -0.2, 0.5, 0, dr)); P.push(BX(2.12, 1.2, 2.12, 2.9, 0.5, 0, dr, 0, Math.PI / 4)); P.push(BX(6.2, 0.1, 2.8, -0.2, 1.12, 0, pok)); P.push(BX(1.7, 0.6, 3.0, -2.45, 1.45, 0, dr2));
-    P.push(BX(6.2, 0.3, 0.1, -0.2, 1.3, 1.45, 0x5D3A1A)); P.push(BX(6.2, 0.3, 0.1, -0.2, 1.3, -1.45, 0x5D3A1A)); P.push(CY(0.16, 0.2, 7, 0.4, 4.6, 0, 0x6b4a2a, 8)); P.push(BX(0.14, 0.14, 4.4, 0.4, 6.7, 0, 0x6b4a2a));
-    P.push(CY(0.32, 0.32, 0.08, -2.3, 2.3, 0, 0x8a5a33, 10, 0)); P.push(BX(0.1, 0.6, 0.1, -2.3, 2.0, 0, 0x5D3A1A));
+    P.push(BX(6.2, 0.3, 0.1, -0.2, 1.3, 1.45, 0x5D3A1A)); P.push(BX(6.2, 0.3, 0.1, -0.2, 1.3, -1.45, 0x5D3A1A)); P.push(CY(0.16, 0.2, 7, 0.4, 4.6, 0, 0x6b4a2a, 8));
+    P.push(BX(0.1, 0.6, 0.1, -2.3, 2.0, 0, 0x5D3A1A)); kolo(-2.18, 2.3);
     const lufa = new THREE.CylinderGeometry(0.16, 0.2, 1.2, 8); lufa.rotateZ(-Math.PI / 2); lufa.translate(3.0, 1.42, 0); P.push([lufa, 0x2a2a2e]); P.push(BX(0.6, 0.25, 0.7, 2.6, 1.25, 0, 0x4E342E));
     P.push(BX(0.9, 0.5, 0.04, 0.9, 7.9, 0, ciemny ? 0x111111 : 0xc0392b));
     zagiel(0.55, 6.6, 4.4, 4.0); o.st.ster = [-2.6, 1.0, 0]; o.st.zagle = [0.3, 0.42, 0.9]; o.st.dzialo = [2.0, 0.42, 0]; o.pas = [[-0.9, 0.42, -0.8]]; o.skrz = [[1.15, 1.17, -0.95], [1.15, 1.17, 0.95], [-1.55, 1.17, 0.9]];
   } else {
     P.push(BX(9.4, 1.7, 4.2, -0.3, 0.7, 0, dr)); P.push(BX(2.97, 1.7, 2.97, 4.4, 0.7, 0, dr, 0, Math.PI / 4)); P.push(BX(9.4, 0.1, 4.0, -0.3, 1.57, 0, pok)); P.push(BX(2.8, 1.2, 4.2, -3.6, 2.2, 0, dr2)); P.push(BX(2.8, 0.1, 4.0, -3.6, 2.82, 0, pok)); P.push(BX(1.6, 0.6, 3.4, 3.6, 1.9, 0, dr2));
     P.push(BX(9.4, 0.35, 0.12, -0.3, 1.8, 2.05, 0x5D3A1A)); P.push(BX(9.4, 0.35, 0.12, -0.3, 1.8, -2.05, 0x5D3A1A)); P.push(BX(9.6, 0.25, 4.3, -0.3, 1.05, 0, 0xd9a520));
-    for (const mx of [1.9, -1.3]) { P.push(CY(0.2, 0.26, 9.5, mx, 6.2, 0, 0x6b4a2a, 8)); P.push(BX(0.16, 0.16, 5.8, mx, 9.4, 0, 0x6b4a2a)); P.push(BX(0.16, 0.16, 4.4, mx, 6.0, 0, 0x6b4a2a)); }
+    for (const mx of [1.9, -1.3]) { P.push(CY(0.2, 0.26, 9.5, mx, 6.2, 0, 0x6b4a2a, 8)); }
     for (const s of [-1, 1]) { const lufa = new THREE.CylinderGeometry(0.18, 0.22, 1.3, 8); lufa.rotateX(s * Math.PI / 2); lufa.translate(2.0, 1.95, s * 2.2); P.push([lufa, 0x2a2a2e]); P.push(BX(0.7, 0.3, 0.7, 2.0, 1.75, s * 1.7, 0x4E342E)); }
-    P.push(CY(0.36, 0.36, 0.08, -3.9, 3.55, 0, 0x8a5a33, 10)); P.push(BX(0.1, 0.7, 0.1, -3.9, 3.2, 0, 0x5D3A1A)); P.push(BX(1.2, 0.7, 0.04, 2.5, 11.2, 0, 0xc0392b));
+    P.push(BX(0.1, 0.7, 0.1, -3.9, 3.2, 0, 0x5D3A1A)); kolo(-3.78, 3.55); P.push(BX(1.2, 0.7, 0.04, 2.5, 11.2, 0, 0xc0392b));
     zagiel(2.05, 9.3, 5.0, 5.4); zagiel(-1.15, 9.3, 5.0, 5.4);
     o.st.ster = [-3.9, 2.12, 0]; o.st.zagle = [0.3, 0.87, 0]; o.st.dzialo = [2.0, 0.87, -1.2]; o.st.dzialo2 = [2.0, 0.87, 1.2]; o.pas = [[-1.4, 0.87, -1.2], [-1.4, 0.87, 1.2]]; o.skrz = [[0.95, 1.62, -1.55], [0.95, 1.62, 1.55], [0.1, 1.62, -1.55], [0.1, 1.62, 1.55], [-0.75, 1.62, -1.55], [-0.75, 1.62, 1.55]];
   }
@@ -3290,6 +3409,7 @@ function morzeKlatka(dt, t) {
     s.o.g.position.set(s.x, (s.typ === 'lodka' ? -0.1 : s.typ === 'sredni' ? -0.28 : -0.4) + Math.sin(t * 1.6 + s.x * 0.1) * 0.07, s.y); s.o.g.rotation.set(Math.sin(t * 1.3) * 0.025, -s.kat, Math.sin(t * 1.7 + 1) * 0.02);
     if (s.o.skrzM.length) { const n = (s.lad || [0])[0]; for (let i = 0; i < s.o.skrzM.length; i++) s.o.skrzM[i].visible = i < n; }
     const zg = s.typ === 'lodka' ? 0 : 0.18 + 0.41 * s.zag; s.o.zagle.forEach(q => q.scale.y += (zg - q.scale.y) * Math.min(1, dt * 4));
+    if (s.typ !== 'lodka') { const br = s === moj && ms.stan === 'zagle' ? (ms.br || 0) : (s.br || 0), rud = s === moj && ms.stan === 'ster' ? (ms.kolo || 0) / Math.PI : (s.rud || 0), kk = Math.min(1, dt * 6); for (const q of s.o.zagle) q.rotation.y += (-br - q.rotation.y) * kk; for (const q of s.o.reje) q.rotation.y += (-br - q.rotation.y) * kk; if (s.o.kolo) s.o.kolo.rotation.x += (rud * 2.8 - s.o.kolo.rotation.x) * kk; }
     s.o.wiosla.forEach((w, j) => { w.rotation.y = s.v > 0.4 ? Math.sin(t * 5) * 0.5 * (j ? -1 : 1) : 0; w.rotation.x = s.v > 0.4 ? Math.cos(t * 5) * 0.12 * (j ? -1 : 1) : 0; });
     if (s.siec >= 0) { if (!s.siecM) { const P = []; for (let q = 0; q < 10; q++) { const a = q * 0.628; P.push(SP(0.3, -STATKI[s.typ].dl / 2 - 4 + Math.cos(a) * 3, 0.25, Math.sin(a) * 3, q % 2 ? 0xf2c14e : 0xe8402e)); } s.siecM = siatka(P); s.siecM.castShadow = false; s.o.g.add(s.siecM); } s.siecM.visible = true; } else if (s.siecM) s.siecM.visible = false; }
   if (moj) { K.cam.x = moj.x / T3; K.cam.y = moj.y / T3; }
@@ -3328,6 +3448,7 @@ const DZW = {
   orka: v => szumik(520, 240, 0.18, 0.8, 0.55 * v), siej: v => { for (let k = 0; k < 3; k++) szumik(4200, 3200, 0.05, 2, 0.12 * v, k * 0.06); },
   podlej: v => { szumik(1900, 1300, 0.34, 1.1, 0.22 * v); ton(700 + Math.random() * 300, 1200, 0.05, 'sine', 0.05 * v, 0.1); }, buduj: v => { ton(300, 180, 0.07, 'square', 0.1 * v); szumik(1200, 500, 0.06, 0.8, 0.4 * v); ton(320, 190, 0.07, 'square', 0.1 * v, 0.14); szumik(1200, 500, 0.06, 0.8, 0.4 * v, 0.14); },
   zbior: v => { ton(520, 880, 0.09, 'sine', 0.3 * v); ton(1050, 1300, 0.07, 'sine', 0.14 * v, 0.06); }, moneta: v => { ton(988, 988, 0.08, 'square', 0.07 * v); ton(1319, 1319, 0.24, 'square', 0.07 * v, 0.075); },
+  luk: v => { szumik(2400, 900, 0.12, 1.2, 0.3 * v); ton(520, 260, 0.1, 'triangle', 0.12 * v); }, wybuch: v => { szumik(500, 80, 0.5, 0.8, 0.6 * v); ton(140, 50, 0.35, 'sine', 0.4 * v); },
   plusk: v => { szumik(1200, 500, 0.26, 0.9, 0.4 * v); ton(320, 760, 0.12, 'sine', 0.2 * v, 0.04); }, drzewo: v => { szumik(900, 300, 0.7, 1.4, 0.16 * v); for (let k = 0; k < 4; k++) ton(260 - k * 20, 180, 0.05, 'sawtooth', 0.05 * v, k * 0.13); ton(105, 42, 0.42, 'sine', 0.8 * v, 0.72); szumik(420, 130, 0.35, 0.7, 0.6 * v, 0.72); },
   klik: () => ton(620, 760, 0.045, 'sine', 0.13), krok: v => szumik(620 + Math.random() * 200, 320, 0.055, 0.9, 0.12 * v),
   poziom: () => [523, 659, 784, 1047].forEach((f, k) => ton(f, f, 0.3, 'triangle', 0.24, k * 0.1)), pora: () => [659, 784, 988].forEach((f, k) => ton(f, f, 0.6, 'sine', 0.16, k * 0.14)), gotowe: () => { ton(784, 784, 0.12, 'triangle', 0.2); ton(1175, 1175, 0.28, 'triangle', 0.2, 0.11); },
@@ -3831,7 +3952,7 @@ function idzDom(x, y, s) { const ja = K.pl.get(K.id); if (!ja || ja.x === undefi
 function obsluzPrzyg(m) {
   switch (m.t) {
     case 'Z': wejdzStrefa(m); return true;
-    case 'ZX': { usunStrefe(); K.ms = null; K.fx.length = 0; const ja = K.pl.get(K.id); if (ja) { ja.x = ja.tx = m.x; ja.y = ja.ty = m.y; ja.z = ''; } K.cam.x = m.x; K.cam.y = m.y; K.follow = true; K.recznie = 0; K.kol.clear(); pasek(); hudZdrowie(); return true; }
+    case 'ZX': { usunStrefe(); K.ms = null; K.fx.length = 0; document.body.classList.remove('bezjoya'); const ja = K.pl.get(K.id); if (ja) { ja.x = ja.tx = m.x; ja.y = ja.ty = m.y; ja.z = ''; } K.cam.x = m.x; K.cam.y = m.y; K.follow = true; K.recznie = 0; K.kol.clear(); pasek(); hudZdrowie(); return true; }
     case 'ZM': if (K.zs && K.zs.z === m.z) strefaZdarzenia(m); return true;
     case 'MZ': wejdzMorze(m.s); return true;
     case 'MX': wyjdzMorze(m); return true;
@@ -3843,7 +3964,7 @@ function obsluzPrzyg(m) {
 }
 const ZYLA_BLASK = { z_m: 0xff9a40, z_z: 0xa8c8ff, z_s: 0xffffff, z_d: 0x59e8ff, skrz: 0xffd75a };
 function wejdzStrefa(m) {
-  zamknij(); zamknijKolo(); usunStrefe(); K.ms = null; K.fx.length = 0;
+  zamknij(); zamknijKolo(); usunStrefe(); K.ms = null; K.fx.length = 0; document.body.classList.remove('bezjoya');
   const M = genStrefa(m.typ, m.L, m.seed); for (const i of m.br || []) M.t[i] = 0; const zs = { z: m.z, typ: m.typ, L: m.L, seed: m.seed, M, potw: new Map(), wez: new Map(), cel: null, droga: null, boss: null, kier: [0, 1], bossOk: m.typ === 'kop' && K.meta && K.meta.kop.boss.includes(m.L) ? 1 : 0 };
   budujStrefe(zs); const um = new Set(m.um), wz = new Set(m.wz);
   M.potw.forEach(q => { if (!um.has(q.id)) dodajPotwora(zs, q.id, q.typ, q.x, q.y); }); (m.dod || []).forEach(([id, typ]) => dodajPotwora(zs, id, typ, 0, 0)); (m.mp || []).forEach(s => stanPotwora(zs, s, true));
@@ -3851,7 +3972,7 @@ function wejdzStrefa(m) {
   rysujZnaki(zs, m.zn); rysujSkarby(zs, m.sk); zs.zd = m.zd;
   K.zs = zs; const ja = K.pl.get(K.id); if (ja) { ja.x = ja.tx = m.x; ja.y = ja.ty = m.y; ja.z = m.z; ja.in = 0; } K.cam.x = m.x; K.cam.y = m.y; K.recznie = performance.now(); K.cel = null; K.kol.clear(); K.hover = null; $('info').classList.add('hid');
   if (K.cam.z < 0.9) K.cam.z = VW < VH ? 1.0 : 1.4;
-  $('zNazwa').textContent = m.typ === 'kop' ? '⛏️ Kopalnia – poziom ' + m.L : '🏝️ ' + WYSPY[m.L - 1].n + (m.zd ? ' (zdobyta)' : ''); $('zZnaki').classList.add('hid'); hudZdrowie(); dzwiek('pora');
+  $('zNazwa').textContent = m.typ === 'kop' ? '⛏️ Kopalnia – poziom ' + m.L : m.typ === 'abordaz' ? '🏴‍☠️ Abordaż – pokonajcie kapitana piratów' : '🏝️ ' + WYSPY[m.L - 1].n + (m.zd ? ' (zdobyta)' : ''); $('zMapa').classList.toggle('hid', m.typ === 'abordaz'); $('zZnak').classList.toggle('hid', m.typ === 'abordaz'); $('zZnaki').classList.add('hid'); hudZdrowie(); dzwiek('pora');
   if (!LS.get('farma_kop_info', '')) { LS.set('farma_kop_info', '1'); setTimeout(() => toast('⚔️ Stuknij potwora albo złoże. Przycisk ⚔️ = cios (spacja)', 1), 900); }
 }
 function strefaZdarzenia(m) {
@@ -3864,7 +3985,11 @@ function strefaZdarzenia(m) {
     else if (co === 'bol') { const p = K.pl.get(a); if (p && p.x !== undefined) { K.fx.push({ x: p.x - 0.5, y: p.y - 0.5, s: '-' + b + ' ❤️', k: '#ff7a6b', t0: now }); if (a === K.id) { zs.bolT = now; dzwiek('bol'); if (navigator.vibrate) try { navigator.vibrate(40); } catch (er) {} } } }
     else if (co === 'wz') { const w = zs.wez.get(a); if (w) { w.trafT = now; dzwiek(w.typ === 'pn' || w.typ === 'stemp' ? 'usun' : w.typ === 'skrz' ? 'gotowe' : 'kilof', w.x, w.y, 40); if (b) { zs.sc.remove(w.g); zs.wez.delete(a); if (c) { K.fx.push({ x: w.x - 0.5, y: w.y - 0.5, s: c, k: '#ffe9a8', t0: now }); dzwiek('zbior', w.x, w.y); } } } }
     else if (co === 'nowy') { const q = dodajPotwora(zs, a, b, c / 20, d / 20, e[5]); if (q) q.nowyT = now; }
-    else if (co === 'poc') { const q = zs.potw.get(a); if (q) { const k = new THREE.Mesh(new THREE.SphereGeometry(0.22, 8, 6), new THREE.MeshBasicMaterial({ color: 0x9dff5a })); zs.sc.add(k); (zs.poc = zs.poc || []).push({ m: k, x0: q.x, y0: q.y, x1: b / 20, y1: c / 20, t0: now, dl: d }); dzwiek('plusk', q.x, q.y, 40); } }
+    else if (co === 'poc') { const q = zs.potw.get(a); if (q) { const kula = POTW[q.typ].kula, k = new THREE.Mesh(new THREE.SphereGeometry(kula ? 0.13 : 0.22, 8, 6), new THREE.MeshBasicMaterial({ color: kula ? 0x222226 : 0x9dff5a })); if (kula) dzwiek('dzialo', q.x, q.y, 60, 0.5); zs.sc.add(k); (zs.poc = zs.poc || []).push({ m: k, x0: q.x, y0: q.y, x1: b / 20, y1: c / 20, t0: now, dl: d }); dzwiek('plusk', q.x, q.y, 40); } }
+    else if (co === 'strz') { const p = K.pl.get(a); if (p && p.x !== undefined) { const g = new THREE.Group(), cz = (w, dl2, kol, z) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, w, dl2), new THREE.MeshBasicMaterial({ color: kol })); o.position.z = z; g.add(o); }; cz(0.05, 0.75, 0xc9965a, 0); cz(0.1, 0.14, 0xdfe6ec, 0.42); cz(0.12, 0.12, 0xe8483f, -0.36);
+        const x1 = b / 20, y1 = c / 20; g.rotation.y = Math.atan2(x1 - p.x, y1 - p.y); zs.sc.add(g); (zs.poc = zs.poc || []).push({ m: g, x0: p.x, y0: p.y, x1, y1, t0: now, dl: Math.max(60, d), prosto: 1 }); dzwiek('luk', p.x, p.y, 40); if (a !== K.id) { const rc = RIGI.get(a); if (rc) rc.atT = now / 1000; } } }
+    else if (co === 'wyb') { const x = a / 20, y = b / 20, k = new THREE.Mesh(new THREE.SphereGeometry(0.5, 12, 8), new THREE.MeshBasicMaterial({ color: 0xffa53a, transparent: true, opacity: 0.85 })); k.position.set(x * T3, 0.8, y * T3); zs.sc.add(k); (zs.wyb = zs.wyb || []).push({ m: k, t0: now }); K.fx.push({ x: x - 0.5, y: y - 0.5, s: '💥', k: '#ffd54f', t0: now }); dzwiek('wybuch', x, y, 40); }
+    else if (co === 'lecz') { const sz = zs.potw.get(a); if (sz) sz.leczT = now; for (const id of b || []) { const q = zs.potw.get(id); if (q) K.fx.push({ x: q.x - 0.5, y: q.y - 0.8, s: '+', k: '#7dff8a', t0: now }); } }
     else if (co === 'mur') { const X = a % zs.M.w, Y = (a / zs.M.w) | 0; dzwiek('kilof', X + 0.5, Y + 0.5, 40); K.fx.push({ x: X, y: Y, s: b ? '💥' : '⛏️', k: '#ffe9a8', t0: now }); if (b) { zs.M.t[a] = 0; zs.teren(); } }
     else if (co === 'boss') { zs.bossOk = 1; dzwiek('poziom'); }
     else if (co === 'zn') rysujZnaki(zs, a);
@@ -3917,20 +4042,31 @@ function atak(kx, ky) {
   zs.kier = [kx, ky]; const c = RIGI.get(K.id); if (c) { c.face = Math.atan2(kx, ky); c.atT = now / 1000; }
   wyslij({ t: 'atak', kx: +kx.toFixed(3), ky: +ky.toFixed(3) }); dzwiek('miecz');
 }
-addEventListener('keydown', e => { if (!K.gotowe || !K.zs || e.target.tagName === 'INPUT') return; if (e.key === ' ' || e.key === 'f' || e.key === 'F') { atak(); e.preventDefault(); } if (e.key === 'e' || e.key === 'E') { const b = $('zAkcja'); if (b.onclick) b.onclick(); } });
+// łuk: celuje sam w najbliższego potwora, którego widać w linii prostej; bez celu – strzała leci tam, gdzie patrzy ludzik
+function strzel() {
+  const zs = K.zs, now = performance.now(), ja = K.pl.get(K.id), B = K.ja.ekw && RZ[K.ja.ekw.luk]; if (!zs || !ja || ja.x === undefined || !B || now - (zs.luT || 0) < 660) return; zs.luT = now;
+  if (!((K.ja.pl || {}).strzala > 0)) { toast('➵ Brak strzał w plecaku – zrób je na koźle i weź ze skrzyni'); return; }
+  let kx = zs.kier[0], ky = zs.kier[1], bd = B.zas || 8; for (const q of zs.potw.values()) { if (q.um) continue; const d = Math.hypot(q.x - ja.x, q.y - ja.y); if (d < bd && d > 0.2 && liniaWolna(zs.M, ja.x, ja.y, q.x, q.y, 1)) { bd = d; kx = (q.x - ja.x) / d; ky = (q.y - ja.y) / d; } }
+  if (!kx && !ky) ky = 1; zs.kier = [kx, ky]; const c = RIGI.get(K.id); if (c) { c.face = Math.atan2(kx, ky); c.atT = now / 1000; }
+  wyslij({ t: 'strzal', kx: +kx.toFixed(3), ky: +ky.toFixed(3) });
+}
+addEventListener('keydown', e => { if (!K.gotowe || !K.zs || e.target.tagName === 'INPUT') return; if (e.key === ' ' || e.key === 'f' || e.key === 'F') { atak(); e.preventDefault(); } if (e.key === 'r' || e.key === 'R') strzel(); if (e.key === 'e' || e.key === 'E') { const b = $('zAkcja'); if (b.onclick) b.onclick(); } });
 // ---------- pasek zdrowia, przyciski ----------
 (function () {
   const d = document.createElement('div'); d.id = 'zHud'; d.className = 'hid';
-  d.innerHTML = '<div id="zNazwa"></div><div id="zHp"><i></i><span></span></div><div id="zJedz"></div><button id="zJedzB" title="Ekwipunek">🎒</button><button id="zAtak" title="Cios (spacja)">⚔️</button><button id="zAkcja" class="btn g hid"></button>';
+  d.innerHTML = '<div id="zNazwa"></div><div id="zHp"><i></i><span></span></div><div id="zJedz"></div><button id="zJedzB" title="Ekwipunek">🎒</button><button id="zAtak" title="Cios (spacja)">⚔️</button><button id="zLuk" class="hid" title="Strzał z łuku (R)">🏹<b></b></button><button id="zAkcja" class="btn g hid"></button>';
   document.body.appendChild(d);
   for (const [id, tx] of [['bKop', '⛏️ Kopalnia'], ['bStan', '']]) { const b = document.createElement('button'); b.id = id; b.className = 'btn g pbtn hid'; b.textContent = tx; document.body.appendChild(b); }
   let trzyma = 0; const pusc = () => { clearInterval(trzyma); trzyma = 0; };
   $('zAtak').addEventListener('pointerdown', e => { e.preventDefault(); atak(); pusc(); trzyma = setInterval(() => atak(), 420); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('zAtak').addEventListener(n, pusc));
+  let trzymaL = 0; const puscL = () => { clearInterval(trzymaL); trzymaL = 0; };
+  $('zLuk').addEventListener('pointerdown', e => { e.preventDefault(); strzel(); puscL(); trzymaL = setInterval(() => strzel(), 680); }); ['pointerup', 'pointercancel', 'pointerleave'].forEach(n => $('zLuk').addEventListener(n, puscL));
   $('zJedzB').onclick = () => panelMagazyn('j'); $('bKop').onclick = () => panelKopalnia(); $('bStan').onclick = () => { if ($('bStan')._id) otworzStacje($('bStan')._id); };
   $('pSkarb').onclick = () => panelMagazyn('s'); $('pHp').onclick = () => panelMagazyn('j');
 })();
 function hudZdrowie() {
-  const J = K.ja, f = clamp(J.hp / Math.max(1, J.hpM), 0, 1); $('zHp').firstChild.style.width = (f * 100) + '%'; $('zHp').lastChild.textContent = '❤️ ' + J.hp + ' / ' + J.hpM;
+  const J = K.ja, f = clamp(J.hp / Math.max(1, J.hpM), 0, 1); $('zHp').firstChild.style.width = (f * 100) + '%';
+  { const zl = $('zLuk'), mam = !!(J.ekw && J.ekw.luk), ile = (J.pl || {}).strzala | 0; zl.classList.toggle('hid', !mam); const bb = zl.querySelector('b'); if (bb && bb.textContent !== String(ile)) bb.textContent = String(ile); zl.classList.toggle('pusty', !ile); } $('zHp').lastChild.textContent = '❤️ ' + J.hp + ' / ' + J.hpM;
   const plc = Object.values(J.pl || {}).reduce((a, b) => a + b, 0);
   $('zJedz').innerHTML = (J.jedz || []).map(([id, s]) => '<span>' + RZ[id].e + ' ' + Math.max(1, Math.round(s / 60)) + '′</span>').join('') + (J.sen ? '<span>🛏️ ' + Math.max(1, Math.round(J.sen / 60)) + '′</span>' : '') + '<span title="Plecak">🎒 ' + plc + '</span>';
   const p = $('pHp'); p.textContent = '❤️ ' + J.hp + (J.hpM > HP_BAZA || J.hp < J.hpM ? '/' + J.hpM : ''); p.style.borderColor = f < 0.35 ? '#ff6a55' : '';
@@ -3955,17 +4091,17 @@ function przyciskiPrzyg(ja) {
     if (K.stanPo === st.id && !K.cel) { K.stanPo = ''; otworzStacje(st.id); } }
   if (wz) { const zs = K.zs, M = zs.M, b = $('zAkcja'); let txt = '', fn = '';
     if (ja && ja.x !== undefined && zs.typ === 'kop') { if (Math.hypot(ja.x - M.we[0], ja.y - M.we[1]) < 2.6) { txt = '⬅️ Wyjdź sztolnią na farmę'; fn = 'kop:wyjdz'; } else if (M.wy && Math.hypot(ja.x - M.wy[0], ja.y - M.wy[1]) < 2.6) { if (zs.L >= KOP_MAX) txt = '🏁 To już dno kopalni'; else if (zs.bossOk) { txt = '⬇️ Zejdź na poziom ' + (zs.L + 1); fn = 'kop:dalej'; } else txt = '🔒 Najpierw pokonaj bossa'; } }
-    else if (ja && ja.x !== undefined) { if (Math.hypot(ja.x - M.we[0], ja.y - M.we[1]) < 3) { txt = '⛵ Wróć na statek'; fn = 'wyspa:statek'; } else if ((zs.skarby || []).some(s => Math.hypot(s[0] - ja.x, s[1] - ja.y) < 1.7)) { txt = '⛏️ Wykop skarb!'; fn = 'wyspa:skarb'; }
+    else if (ja && ja.x !== undefined && zs.typ === 'wyspa') { if (Math.hypot(ja.x - M.we[0], ja.y - M.we[1]) < 3) { txt = '⛵ Wróć na statek'; fn = 'wyspa:statek'; } else if ((zs.skarby || []).some(s => Math.hypot(s[0] - ja.x, s[1] - ja.y) < 1.7)) { txt = '⛏️ Wykop skarb!'; fn = 'wyspa:skarb'; }
       else if (!zs.zd && Math.hypot(ja.x - M.alt[0], ja.y - M.alt[1]) < 3) { if (zs.boss && !zs.boss.um) txt = '🔒 Najpierw pokonaj strażnika wyspy'; else { txt = '🚩 Zatknij flagę – wyspa Wasza!'; fn = 'wyspa:flaga'; } } }
     if (b._t !== txt) { b._t = txt; b.textContent = txt; b.className = 'btn ' + (fn ? 'g' : 'w') + (txt ? '' : ' hid'); const [t, a] = fn.split(':'); b.onclick = fn ? () => wyslij({ t, a }) : null; } }
 }
 // ---------- okna ----------
 const ileMam = k => { const m = K.meta; return k === 'ryba' ? [0, 1, 2, 3].reduce((a, r) => a + (m.stragan['ryba' + r] || 0), 0) : k === 'dia' ? m.dia : k === 'kok' ? m.kok : wMagazynie(k) ? (m.mag[k] || 0) : (m.stragan[k] || 0); };
 function panelMagazyn() {
-  const m = K.meta, J = K.ja; if (!m || !m.mag) return; const M = m.mag, PL = J.pl || {}, E = J.ekw || {}, wDomu = !!K.wnetrze, sel = K.ekwSel || [], B = RZ[E.bron], U = RZ[E.ubr];
+  const m = K.meta, J = K.ja; if (!m || !m.mag) return; const M = m.mag, PL = J.pl || {}, E = J.ekw || {}, wDomu = !!K.wnetrze, sel = K.ekwSel || [], B = RZ[E.bron], U = RZ[E.ubr], Lk = RZ[E.luk];
   const sl = (skad, k, n, pod, ik) => '<div class="sl' + (sel[0] === skad && sel[1] === k && k ? ' on' : '') + (k ? '' : ' pus') + '" data-s="' + skad + '" data-k="' + (k || '') + '">' + (k ? (ik || rzNazwa(k).e) + (n > 1 ? '<b>' + n + '</b>' : '') : '') + (pod ? '<small>' + pod + '</small>' : '') + '</div>';
   const kil = M.kilof_z ? 'kilof_z' : M.kilof_m ? 'kilof_m' : M.kilof_k ? 'kilof_k' : '', pk = Object.keys(PL).filter(k => PL[k] > 0), sk = Object.keys(M).filter(k => M[k] > 0 && (MAT[k] || RZ[k]));
-  let h = '<h2>🎒 Ekwipunek <button class="x">✕</button></h2><div class="slots e">' + sl('e', E.bron ? 'bron' : '', 1, 'broń', B && B.e) + sl('e', E.ubr ? 'ubr' : '', 1, 'strój', U && U.e) + sl('n', kil, 1, 'kilof') + sl('n', M.siekiera ? 'siekiera' : '', 1, 'siekiera') + '<div class="slinfo"><b>❤️ ' + J.hp + ' / ' + J.hpM + '</b><br>obrażenia ' + (B ? B.dmg : 2) + ' · pancerz ' + (U ? Math.round(U.pan * 100) : 0) + '%<br>' + ((J.jedz || []).map(([id, s]) => RZ[id].e + ' ' + Math.max(1, Math.round(s / 60)) + '′').join(' ') || 'nic nie jadłeś') + (J.sen ? ' 🛏️' : '') + '</div></div>';
+  let h = '<h2>🎒 Ekwipunek <button class="x">✕</button></h2><div class="slots e">' + sl('e', E.bron ? 'bron' : '', 1, 'broń', B && B.e) + sl('e', E.ubr ? 'ubr' : '', 1, 'strój', U && U.e) + sl('e', E.luk ? 'luk' : '', 1, 'łuk', Lk && Lk.e) + sl('n', kil, 1, 'kilof') + sl('n', M.siekiera ? 'siekiera' : '', 1, 'siekiera') + '<div class="slinfo"><b>❤️ ' + J.hp + ' / ' + J.hpM + '</b> · cios ' + (B ? B.dmg : 2) + (Lk ? ' · łuk ' + Lk.dmg + ' (➵ ' + (PL.strzala | 0) + ')' : '') + ' · pancerz ' + (U ? Math.round(U.pan * 100) : 0) + '%<br>' + ((J.jedz || []).map(([id, s]) => RZ[id].e + ' ' + Math.max(1, Math.round(s / 60)) + '′').join(' ') || 'nic nie jadłeś') + (J.sen ? ' 🛏️' : '') + '</div></div>';
   h += '<div class="small" style="margin:8px 0 3px"><b>Plecak</b> – tylko Twój (' + pk.length + '/' + PLECAK_MAX + ')</div><div class="slots">' + pk.map(k => sl('p', k, PL[k])).join('') + Array.from({ length: Math.max(0, PLECAK_MAX - pk.length) }, () => sl('p', '', 0)).join('') + '</div>';
   h += '<div class="small" style="margin:10px 0 3px"><b>🧰 Skrzynia w domu</b> – wspólna: z niej biorą kuźnia, kozioł, kuchnia i stocznia, przez nią wymieniacie się rzeczami' + (wDomu ? '' : ' <span style="color:#ff9d8a">(wkładasz i bierzesz w domu)</span>') + '</div><div class="slots' + (wDomu ? '' : ' dim') + '">' + (sk.map(k => sl('s', k, M[k])).join('') || sl('s', '', 0)) + '</div>';
   // co można zrobić z zaznaczoną rzeczą
@@ -3973,8 +4109,8 @@ function panelMagazyn() {
   if (sel[0] === 'e' && E[k]) a = '<b>' + RZ[E[k]].e + ' ' + RZ[E[k]].n + '</b> ' + bt('Zdejmij do plecaka', 'zdejm', 'w');
   else if (sel[0] === 'n' && k) a = '<b>' + MAT[k].e + ' ' + MAT[k].n + '</b> <span class="small">narzędzie całej farmy – działa samo</span>';
   else if (naz && ((sel[0] === 'p' && PL[k] > 0) || (sel[0] === 's' && M[k] > 0))) { const zP = sel[0] === 'p', mogę = zP || wDomu;
-    a = '<b>' + naz.e + ' ' + naz.n + '</b> × ' + (zP ? PL[k] : M[k]) + (R && R.typ === 'jedz' ? ' <span class="small">+' + R.hp + ' ❤️ na ' + Math.round(R.t / 60) + ' min</span>' : R && R.typ === 'bron' ? ' <span class="small">obrażenia ' + R.dmg + '</span>' : R && R.typ === 'ubr' ? ' <span class="small">pancerz ' + Math.round(R.pan * 100) + '%</span>' : '') + '<br>';
-    if (mogę && R && R.typ === 'jedz') a += bt('🍴 Zjedz', 'jedz'); if (mogę && R && (R.typ === 'bron' || R.typ === 'ubr')) a += bt('Załóż', 'zaloz');
+    a = '<b>' + naz.e + ' ' + naz.n + '</b> × ' + (zP ? PL[k] : M[k]) + (R && R.typ === 'jedz' ? ' <span class="small">+' + R.hp + ' ❤️ na ' + Math.round(R.t / 60) + ' min</span>' : R && R.typ === 'bron' ? ' <span class="small">obrażenia ' + R.dmg + '</span>' : R && R.typ === 'luk' ? ' <span class="small">obrażenia ' + R.dmg + ', zasięg ' + R.zas + ' pól – strzela strzałami z plecaka</span>' : R && R.typ === 'ubr' ? ' <span class="small">pancerz ' + Math.round(R.pan * 100) + '%</span>' : '') + '<br>';
+    if (mogę && R && R.typ === 'jedz') a += bt('🍴 Zjedz', 'jedz'); if (mogę && R && (R.typ === 'bron' || R.typ === 'ubr' || R.typ === 'luk')) a += bt('Załóż', 'zaloz');
     if (zP && wDomu) a += bt('🧰 Odłóż 1', 'wloz:1', 'w') + bt('🧰 Odłóż wszystko', 'wloz:w', 'w');
     if (!zP && wDomu && !(MAT[k] && MAT[k].narz)) a += bt('🎒 Weź 1', 'wez:1', 'w') + (M[k] >= 10 ? bt('Weź 10', 'wez:10', 'w') : '') + bt('Weź wszystko', 'wez:w', 'w');
     if (!mogę) a += '<span class="small">Leży w skrzyni – podejdź do niej w domu.</span>'; }
@@ -4000,7 +4136,7 @@ function panelRzemioslo(st) {
   const m = K.meta; if (!m || !m.mag) return; K.rzSt = st; const S = STAN[st];
   let h = '<h2>' + S.e + ' ' + S.n + ' <button class="x">✕</button></h2><div class="small">' + (S.pole ? 'Stoi na farmie – podejdź do niego. ' : '') + 'Składniki bierzemy ze straganu (plony, ryby) i ze skrzyni w domu (surowce). Gotowe rzeczy trafiają do skrzyni 🧰.</div>';
   for (const [id, r] of Object.entries(RZ)) { if (r.st !== st) continue; const Nz = rzNazwa(id), d = r.d || id, mam = m.mag[d] || 0, max = Math.min(...Object.entries(r.z).map(([k, q]) => Math.floor(ileMam(k) / q))), jest = r.raz && mam;
-    const op = r.typ === 'jedz' ? '+' + r.hp + ' ❤️ na ' + Math.round(r.t / 60) + ' min' : r.typ === 'bron' ? '⚔️ obrażenia ' + r.dmg : r.typ === 'ubr' ? '🛡️ chroni przed ' + Math.round(r.pan * 100) + '% obrażeń' : r.opis || '';
+    const op = r.typ === 'jedz' ? '+' + r.hp + ' ❤️ na ' + Math.round(r.t / 60) + ' min' : r.typ === 'bron' ? '⚔️ obrażenia ' + r.dmg : r.typ === 'luk' ? '🏹 obrażenia ' + r.dmg + ', zasięg ' + r.zas + ' pól' : r.typ === 'ubr' ? '🛡️ chroni przed ' + Math.round(r.pan * 100) + '% obrażeń' : r.opis || '';
     h += '<div class="ord"><span class="ic">' + Nz.e + '</span><div style="flex:1"><b>' + Nz.n + '</b>' + (mam && !r.raz ? ' <span class="small">(masz ' + mam + ')</span>' : '') + (op ? '<br><span class="small">' + op + '</span>' : '') + '<br>' +
       Object.entries(r.z).map(([k, q]) => { const z = rzNazwa(k), c = ileMam(k); return '<span title="' + esc(z.n) + '" style="white-space:nowrap;font-size:12px;font-weight:bold;color:' + (c >= q ? '#b9f09a' : '#ff9d8a') + '">' + z.e + ' ' + c + '/' + q + '</span>'; }).join(' &nbsp;') + '</div>' +
       (jest ? '<b>✅</b>' : '<div style="text-align:center"><button class="btn g" data-id="' + id + '" data-n="1"' + (max < 1 ? ' disabled' : '') + '>Zrób</button>' + (max >= 5 && !r.raz ? '<br><button class="btn w" data-id="' + id + '" data-n="5" style="padding:4px 10px;font-size:12px">×5</button>' : '') + '</div>') + '</div>'; }
@@ -4043,14 +4179,17 @@ function wejdzMorze(typ) {
   zamknij(); zamknijKolo(); usunStrefe(); K.fx.length = 0; const S = morzeScena(), St = ((K.meta && K.meta.statki) || {})[typ] || { ul: {} };
   K.ms = { S, moj: typ, zoom: ({ lodka: 0.5, sredni: 0.38, duzy: 0.3 })[typ] * (St.ul.luneta ? 0.72 : 1), widok: ({ lodka: 30, sredni: 40, duzy: 50 })[typ] * (St.ul.luneta ? 1.6 : 1), kule: [], plusk: [], stan: 'pas', kurs: null, skx: 0, sky: 0, sterAt: 0, cel: K.msCel === undefined ? -1 : K.msCel, bolT: 0, hudK: '' };
   const ja = K.pl.get(K.id); if (ja) { ja.z = 'm'; ja.in = 0; } K.hover = null; $('info').classList.add('hid'); dzwiek('pora');
-  if (!LS.get('farma_morze_info', '')) { LS.set('farma_morze_info', '1'); setTimeout(() => toast('⛵ Przy sterze: stuknij morze, żeby obrać kurs. Stuknij swój statek = stop.', 1), 900); }
+  if (!LS.get('farma_morze_info', '')) { LS.set('farma_morze_info', '1'); if (typ === 'lodka') setTimeout(() => toast('⛵ Przy sterze: stuknij morze, żeby obrać kurs. Stuknij swój statek = stop.', 1), 900); }
 }
-function wyjdzMorze(m) { K.ms = null; K.fx.length = 0; const ja = K.pl.get(K.id); if (ja) { ja.x = ja.tx = m.x; ja.y = ja.ty = m.y; ja.z = ''; } K.cam.x = m.x; K.cam.y = m.y; K.follow = true; K.recznie = 0; K.kol.clear(); pasek(); }
+function wyjdzMorze(m) { K.ms = null; document.body.classList.remove('bezjoya'); K.fx.length = 0; const ja = K.pl.get(K.id); if (ja) { ja.x = ja.tx = m.x; ja.y = ja.ty = m.y; ja.z = ''; } K.cam.x = m.x; K.cam.y = m.y; K.follow = true; K.recznie = 0; K.kol.clear(); pasek(); }
 function morzeStan(m) {
   const ms = K.ms; if (!ms) return; const S = ms.S, now = performance.now(), ts = m.k === undefined ? now : czasSrv(m.k);
-  for (const [typ, x, y, kat, v, hp, zag, zal, siec, kotw, pokl, lad] of m.s) { let s = S.statki.get(typ); if (!s) { s = { typ, o: budujStatek(typ), x: x / 10, y: y / 10, kat: kat / 100 }; S.sc.add(s.o.g); S.statki.set(typ, s); }
-    s.tx = x / 10; s.ty = y / 10; s.tk = kat / 100; s.v = v / 10; s.tOd = ts; s.lad = lad || [0, 0]; s.hp = hp; s.zag = zag; s.zal = zal; s.siec = siec; s.kotw = kotw; s.pokl = pokl; s.st = 1; s.widz = now; }
-  const moj = S.statki.get(ms.moj); if (moj) { const k = STATKI[ms.moj].st.findIndex((n, j) => moj.zal[j] === K.id); ms.stan = k >= 0 ? STATKI[ms.moj].st[k] : 'pas'; }
+  if (m.wi !== undefined) ms.wiatr = m.wi / 100;
+  for (const [typ, x, y, kat, v, hp, zag, zal, siec, kotw, pokl, lad, rud, br, wf] of m.s) { let s = S.statki.get(typ); if (!s) { s = { typ, o: budujStatek(typ), x: x / 10, y: y / 10, kat: kat / 100 }; S.sc.add(s.o.g); S.statki.set(typ, s); }
+    s.tx = x / 10; s.ty = y / 10; s.tk = kat / 100; s.v = v / 10; s.tOd = ts; s.lad = lad || [0, 0]; s.hp = hp; s.zag = zag; s.zal = zal; s.siec = siec; s.kotw = kotw; s.pokl = pokl; s.st = 1; s.widz = now; s.rud = (rud || 0) / 100; s.br = (br || 0) / 100; s.wf = (wf === undefined ? 100 : wf) / 100; }
+  const moj = S.statki.get(ms.moj); if (moj) { const k = STATKI[ms.moj].st.findIndex((n, j) => moj.zal[j] === K.id), st0 = ms.stan; ms.stan = k >= 0 ? STATKI[ms.moj].st[k] : 'pas';
+    if (ms.stan !== st0) { if (ms.stan === 'ster') ms.kolo = moj.rud * Math.PI; if (ms.stan === 'zagle') ms.br = moj.br;
+      if (ms.moj !== 'lodka' && (ms.stan === 'ster' || ms.stan === 'zagle')) toast(ms.stan === 'ster' ? '🎡 Złap koło i kręć. Stuknięcie w środek = ster prosto' : '⛵ Obracaj reję: żagiel ma patrzeć w połowie między dziobem a wiatrem', 1); } }   // biorę stanowisko = przejmuję koło albo reje tak, jak je zostawiono
   for (const [id, typ, x, y, hp, kat] of m.w) { let e = S.wrogowie.get(id); if (!e) { e = { id, typ, g: budujWroga(typ), x: x / 10, y: y / 10, kat: kat / 100, hpM: MORZE[typ].hp }; S.sc.add(e.g); S.wrogowie.set(id, e); } e.ve = e.tx !== undefined && Math.hypot(x / 10 - e.tx, y / 10 - e.ty) > 0.04 ? (MORZE[typ].v || 0) : 0; e.tx = x / 10; e.ty = y / 10; e.tk = kat / 100; e.tOd = ts; e.hp = hp; e.widz = now; }
   const wb = new Set(); for (const [id, x, y] of m.b || []) { wb.add(id); if (!S.beczki.has(id)) { const q = { id, g: budujBeczke(), x: x / 10, y: y / 10 }; S.sc.add(q.g); S.beczki.set(id, q); } }
   for (const q of [...S.beczki.values()]) if (!wb.has(q.id)) { S.sc.remove(q.g); S.beczki.delete(q.id); }
@@ -4062,15 +4201,47 @@ function morzeStan(m) {
     else if (co === 'zat') { const q = S.wrogowie.get(a); if (q) { q.um = now; if (b) K.fx.push({ x: q.x / T3 - 0.5, y: q.y / T3 - 1.5, s: b, k: '#a8ffb0', t0: now }); dzwiek('pada'); } }
     else if (co === 'macka') { const q = S.wrogowie.get(a); if (q) q.mackaT = now; }
     else if (co === 'odp') { const q = S.wrogowie.get(a); if (q && !q.pod) { q.pod = 1; toast(MORZE[q.typ].e + ' ' + MORZE[q.typ].n + (q.typ === 'pirat' ? ' – piraci dali za wygraną i odpływają' : ' dał spokój i odpływa')); } }
+    else if (co === 'abw') { toast('🏴‍☠️ Piraci płyną prosto na Was – szykujcie broń do abordażu albo uciekajcie!', 1); dzwiek('bol'); }
     else if (co === 'bk') { if (moj) K.fx.push({ x: moj.x / T3 - 0.5, y: moj.y / T3 - 1.6, s: '🛢️ ' + b, k: '#ffe9a8', t0: now }); dzwiek('zbior'); }
     else if (co === 'siec' || co === 'wioslo') dzwiek('plusk'); }
   hudMorze();
 }
 // ---------- sterowanie na morzu ----------
+const normKat = a => Math.atan2(Math.sin(a), Math.cos(a));
 function morzeSter(dt, L, sx, sy) {
-  const ms = K.ms, now = performance.now(); if (ms.stan !== 'ster') return; let kx = 0, ky = 0;
+  const ms = K.ms, now = performance.now();
+  if (ms.moj !== 'lodka') {   // większy statek: sternik kręci kołem, żaglomistrz obraca reje – strzałki i A/D też działają
+    if (ms.stan === 'ster') { if (Math.abs(sx) > 0.15 && L >= 0.15) { ms.kolo = clamp((ms.kolo || 0) + sx * dt * 2.6, -Math.PI, Math.PI); rysujKolo(); }
+      const r = +((ms.kolo || 0) / Math.PI).toFixed(2); if (now - ms.sterAt > 90 && (r !== ms.rudW || now - ms.sterAt > 1500)) { ms.sterAt = now; ms.rudW = r; wyslij({ t: 'rejs', a: 'ster', r }); } }
+    else if (ms.stan === 'zagle') { if (Math.abs(sx) > 0.15 && L >= 0.15) { ms.br = clamp((ms.br || 0) + sx * dt * 1.5, -1.1, 1.1); rysujWiatr(); }
+      const b = +(ms.br || 0).toFixed(2); if (now - (ms.brAt || 0) > 110 && (b !== ms.brW || now - (ms.brAt || 0) > 2000)) { ms.brAt = now; ms.brW = b; wyslij({ t: 'rejs', a: 'zagle', br: b }); } }
+    return; }
+  if (ms.stan !== 'ster') return; let kx = 0, ky = 0;
   if (L >= 0.15) { const d = Math.max(1, L); kx = sx / d; ky = sy / d; ms.kurs = null; } else if (ms.kurs) { kx = ms.kurs[0]; ky = ms.kurs[1]; }
   if (now - ms.sterAt > 130 && (Math.abs(kx - ms.skx) > 0.02 || Math.abs(ky - ms.sky) > 0.02 || now - ms.sterAt > 1500)) { ms.sterAt = now; ms.skx = kx; ms.sky = ky; wyslij({ t: 'rejs', a: 'ster', kx: +kx.toFixed(2), ky: +ky.toFixed(2) }); }
+}
+function rysujKolo() {
+  const ms = K.ms, cv = $('mKolo'); if (!ms || !cv || cv.classList.contains('hid')) return; const g = cv.getContext('2d'), W = cv.width, c = W / 2, kat = ms.kolo || 0;
+  g.clearRect(0, 0, W, W); g.save(); g.translate(c, c); g.rotate(kat); g.lineCap = 'round';
+  for (let k = 0; k < 8; k++) { g.rotate(Math.PI / 4); for (const [kol, lw] of [['#3a2410', 0.1], [k === 7 ? '#f2c14e' : '#a9743c', 0.062]]) { g.strokeStyle = kol; g.lineWidth = W * lw; g.beginPath(); g.moveTo(0, -c * 0.16); g.lineTo(0, -c * 0.9); g.stroke(); } }
+  for (const [kol, lw] of [['#3a2410', 0.16], ['#8a5a2b', 0.118], ['#b07a45', 0.04]]) { g.strokeStyle = kol; g.lineWidth = W * lw; g.beginPath(); g.arc(0, 0, c * 0.6, 0, 7); g.stroke(); }
+  g.fillStyle = '#3a2410'; g.beginPath(); g.arc(0, 0, c * 0.2, 0, 7); g.fill(); g.fillStyle = '#f2c14e'; g.beginPath(); g.arc(0, 0, c * 0.15, 0, 7); g.fill(); g.restore();
+  g.fillStyle = '#ffe9a8'; g.strokeStyle = '#3a2410'; g.lineWidth = 3; g.beginPath(); g.moveTo(c, c * 0.17); g.lineTo(c - 13, 2); g.lineTo(c + 13, 2); g.closePath(); g.fill(); g.stroke();
+  const p = Math.round(kat / Math.PI * 100); $('mKoloT').textContent = Math.abs(p) < 4 ? 'ster prosto' : (p < 0 ? '◀ w lewo ' : 'w prawo ▶ ') + Math.abs(p) + '%';
+}
+function rysujWiatr() {
+  const ms = K.ms, cv = $('mWiatr'); if (!ms || !cv || cv.classList.contains('hid')) return; const moj = ms.S.statki.get(ms.moj); if (!moj) return;
+  const g = cv.getContext('2d'), W = cv.width, c = W / 2, br = ms.br || 0, [f, id, rel] = wiatrSila(ms.wiatr || 0, moj.kat, br), pr = Math.round((f - 0.45) / 0.75 * 100);
+  g.clearRect(0, 0, W, W); g.save(); g.translate(c, c); g.fillStyle = 'rgba(38,26,12,.72)'; g.strokeStyle = '#C9A15A'; g.lineWidth = 5; g.beginPath(); g.arc(0, 0, c * 0.95, 0, 7); g.fill(); g.stroke();
+  // kadłub dziobem do góry
+  g.fillStyle = '#8a5a2b'; g.strokeStyle = '#3a2410'; g.lineWidth = 4; g.beginPath(); g.moveTo(0, -c * 0.62); g.quadraticCurveTo(c * 0.26, -c * 0.2, c * 0.2, c * 0.5); g.lineTo(-c * 0.2, c * 0.5); g.quadraticCurveTo(-c * 0.26, -c * 0.2, 0, -c * 0.62); g.fill(); g.stroke();
+  // wiatr: trzy smugi lecące tam, dokąd wieje
+  g.save(); g.rotate(rel); g.strokeStyle = '#8fd4f5'; g.fillStyle = '#8fd4f5'; g.lineCap = 'round'; g.lineWidth = 6; for (const dx of [-c * 0.5, 0, c * 0.5]) { const y0 = c * 0.86 - Math.abs(dx) * 0.35, y1 = y0 - c * 0.3; g.beginPath(); g.moveTo(dx, y0); g.lineTo(dx, y1); g.stroke(); g.beginPath(); g.moveTo(dx, y1 - 14); g.lineTo(dx - 10, y1 + 4); g.lineTo(dx + 10, y1 + 4); g.closePath(); g.fill(); } g.restore();
+  // żagiel na rei: wybrzusza się tym mocniej, im lepiej łapie wiatr
+  g.save(); g.rotate(br); const wyb = c * (0.06 + 0.3 * Math.max(0, pr) / 100); g.fillStyle = 'rgba(255,250,235,.92)'; g.strokeStyle = '#3a2410'; g.lineWidth = 3; g.beginPath(); g.moveTo(-c * 0.6, 0); g.quadraticCurveTo(0, -wyb * 2, c * 0.6, 0); g.closePath(); g.fill(); g.stroke();
+  g.strokeStyle = '#3a2410'; g.lineWidth = 13; g.lineCap = 'round'; g.beginPath(); g.moveTo(-c * 0.64, 0); g.lineTo(c * 0.64, 0); g.stroke(); g.strokeStyle = '#c9965a'; g.lineWidth = 7; g.beginPath(); g.moveTo(-c * 0.64, 0); g.lineTo(c * 0.64, 0); g.stroke();
+  g.fillStyle = '#ffe9a8'; g.beginPath(); g.arc(-c * 0.64, 0, 11, 0, 7); g.arc(c * 0.64, 0, 11, 0, 7); g.fill(); g.restore(); g.restore();
+  const t = $('mWiatrT'); t.textContent = 'wiatr w żaglach ' + Math.max(0, pr) + '%'; t.style.color = pr > 80 ? '#a8ffb0' : pr > 45 ? '#ffe9a8' : '#ff9d8a';
 }
 function morzeOgnia(x, y) {   // działo: w punkt albo w najbliższego wroga; łódka: wiosłem
   const ms = K.ms, moj = ms.S.statki.get(ms.moj); if (!moj) return;
@@ -4080,7 +4251,8 @@ function morzeOgnia(x, y) {   // działo: w punkt albo w najbliższego wroga; ł
 }
 function stukMorze(sx, sy) {
   const ms = K.ms, moj = ms.S.statki.get(ms.moj); if (!moj) return; const [fx, fy] = s2t(sx, sy), x = fx * T3, y = fy * T3, dx = x - moj.x, dy = y - moj.y, d = Math.hypot(dx, dy);
-  if (ms.stan === 'ster') { if (d < STATKI[ms.moj].dl * 0.7) { ms.kurs = null; toast('⚓ Stop'); } else { ms.kurs = [dx / d, dy / d]; toast('🧭 Kurs ' + kursOpis(dx, dy)); } ms.sterAt = 0; }
+  if (ms.stan === 'ster' && ms.moj !== 'lodka') { toast('🎡 Kręć kołem sterowym – statek skręca, dopóki ster jest wychylony'); }
+  else if (ms.stan === 'ster') { if (d < STATKI[ms.moj].dl * 0.7) { ms.kurs = null; toast('⚓ Stop'); } else { ms.kurs = [dx / d, dy / d]; toast('🧭 Kurs ' + kursOpis(dx, dy)); } ms.sterAt = 0; }
   else if (ms.stan === 'dzialo' || ms.stan === 'dzialo2') morzeOgnia(x, y);
 }
 addEventListener('keydown', e => { const ms = K.ms; if (!K.gotowe || !ms || e.target.tagName === 'INPUT') return; const moj = ms.S.statki.get(ms.moj);
@@ -4089,11 +4261,21 @@ addEventListener('keydown', e => { const ms = K.ms; if (!K.gotowe || !ms || e.ta
 // ---------- pasek i przyciski na morzu ----------
 (function () {
   const d = document.createElement('div'); d.id = 'mHud'; d.className = 'hid';
-  d.innerHTML = '<div id="mNazwa"></div><div id="mHp"><i></i><span></span></div><div id="mStan"></div><div id="mZagle" class="hid"><button class="btn w" data-z="-1">▼</button><b></b><button class="btn w" data-z="1">▲</button></div><button id="mOgnia" class="hid">💥</button><div id="mPrzyc"><button class="btn w" id="mMapa">🗺️ Mapa</button><button class="btn w" id="mLad">🧰</button><button class="btn w hid" id="mSiec"></button><button class="btn g hid" id="mAkcja"></button></div>';
+  d.innerHTML = '<div id="mNazwa"></div><div id="mHp"><i></i><span></span></div><div id="mStan"></div><div id="mZagle" class="hid"><button class="btn w" data-z="-1">▼</button><b></b><button class="btn w" data-z="1">▲</button></div><canvas id="mKolo" class="hid" width="380" height="380"></canvas><div id="mKoloT" class="hid mpod"></div><canvas id="mWiatr" class="hid" width="340" height="340"></canvas><div id="mWiatrT" class="hid mpod"></div><button id="mOgnia" class="hid">💥</button><div id="mPrzyc"><button class="btn w" id="mMapa">🗺️ Mapa</button><button class="btn w" id="mLad">🧰</button><button class="btn w hid" id="mSiec"></button><button class="btn hid" id="mAbordaz">⚔️ Abordaż!</button><button class="btn g hid" id="mAkcja"></button></div>';
   document.body.appendChild(d);
   for (const [id, tx] of [['bStocz', '🔨 Stocznia'], ['bMolo', '⛵ Przystań']]) { const b = document.createElement('button'); b.id = id; b.className = 'btn g pbtn hid'; b.textContent = tx; document.body.appendChild(b); }
-  $('bStocz').onclick = () => panelStocznia(); $('bMolo').onclick = () => panelPrzystan(); $('mMapa').onclick = () => panelMapaMorza(); $('mLad').onclick = () => panelLadownia(); $('mSiec').onclick = () => wyslij({ t: 'rejs', a: 'siec' });
+  $('bStocz').onclick = () => panelStocznia(); $('bMolo').onclick = () => panelPrzystan(); $('mMapa').onclick = () => panelMapaMorza(); $('mLad').onclick = () => panelLadownia(); $('mSiec').onclick = () => wyslij({ t: 'rejs', a: 'siec' }); $('mAbordaz').onclick = () => { wyslij({ t: 'rejs', a: 'abordaz' }); dzwiek('klik'); };
   $('mOgnia').addEventListener('pointerdown', e => { e.preventDefault(); morzeOgnia(); });
+  // koło sterowe: łapiesz i kręcisz palcem dookoła osi; stuknięcie w środek prostuje ster
+  { const cv = $('mKolo'); let pid = null, a0 = 0, ruch = 0; const kat = e => { const r = cv.getBoundingClientRect(); return [Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2), Math.hypot(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2) / (r.width / 2)]; };
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (er) {} a0 = kat(e)[0]; ruch = 0; });
+    cv.addEventListener('pointermove', e => { if (e.pointerId !== pid || !K.ms) return; const [a, rr] = kat(e); if (rr < 0.12) { a0 = a; return; } const d = normKat(a - a0); a0 = a; ruch += Math.abs(d); K.ms.kolo = clamp((K.ms.kolo || 0) + d, -Math.PI, Math.PI); rysujKolo(); });
+    const kon = e => { if (e.pointerId !== pid) return; pid = null; if (ruch < 0.05 && kat(e)[1] < 0.3 && K.ms) { K.ms.kolo = 0; rysujKolo(); toast('🎡 Ster prosto'); } }; cv.addEventListener('pointerup', kon); cv.addEventListener('pointercancel', kon); }
+  // tarcza wiatru: łapiesz reję i obracasz – żagiel ma patrzeć w połowie między dziobem a wiatrem
+  { const cv = $('mWiatr'); let pid = null, a0 = 0; const kat = e => { const r = cv.getBoundingClientRect(); return Math.atan2(e.clientY - r.top - r.height / 2, e.clientX - r.left - r.width / 2); };
+    cv.addEventListener('pointerdown', e => { e.preventDefault(); e.stopPropagation(); pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (er) {} a0 = kat(e); });
+    cv.addEventListener('pointermove', e => { if (e.pointerId !== pid || !K.ms) return; const a = kat(e), d = normKat(a - a0); a0 = a; K.ms.br = clamp((K.ms.br || 0) + d, -1.1, 1.1); rysujWiatr(); });
+    const kon = e => { if (e.pointerId === pid) pid = null; }; cv.addEventListener('pointerup', kon); cv.addEventListener('pointercancel', kon); }
   $('mZagle').querySelectorAll('button').forEach(b => b.onclick = () => { const ms = K.ms, moj = ms && ms.S.statki.get(ms.moj); if (moj) wyslij({ t: 'rejs', a: 'zagle', v: clamp(moj.zag + (+b.dataset.z), 0, 2) }); });
   // znaki i mapa w kopalni
   const zh = $('zHud'); zh.insertAdjacentHTML('beforeend', '<button id="zMapa" title="Mapa – rysujesz sam">🗺️</button><button id="zZnak" title="Zostaw znak">🔦</button><div id="zZnaki" class="hid"></div>');
@@ -4105,14 +4287,17 @@ addEventListener('keydown', e => { const ms = K.ms; if (!K.gotowe || !ms || e.ta
 function hudMorze() {
   const ms = K.ms; if (!ms) return; const moj = ms.S.statki.get(ms.moj); if (!moj) return; const typ = ms.moj, S = STATKI[typ], St = ((K.meta.statki || {})[typ]) || { ul: {} }, max = statekHp(typ, St.ul), dP = Math.hypot(moj.x, moj.y);
   const brak = typ !== 'lodka' && (!moj.zal[0] || !moj.zal[1]);
-  $('mNazwa').textContent = S.e + ' ' + S.n + ' · kurs ' + kursOpis(Math.cos(moj.kat), Math.sin(moj.kat)) + ' · ' + moj.v.toFixed(1) + ' w. · port ' + Math.round(dP) + (brak ? '  ⚠️ potrzeba 2 osób: ster i żagle' : '');
+  $('mNazwa').textContent = S.e + ' ' + S.n + ' · kurs ' + kursOpis(Math.cos(moj.kat), Math.sin(moj.kat)) + ' · ' + moj.v.toFixed(1) + ' w. · port ' + Math.round(dP) + (typ !== 'lodka' && ms.wiatr !== undefined ? ' · 🌬️ ' + kursOpis(Math.cos(ms.wiatr), Math.sin(ms.wiatr)).split(' ')[1] + ' ' + Math.max(0, Math.round((moj.wf - 0.45) / 0.75 * 100)) + '%' : '') + (brak ? '  ⚠️ potrzeba 2 osób: ster i żagle' : '');
   $('mHp').firstChild.style.width = clamp(moj.hp / max * 100, 0, 100) + '%'; $('mHp').lastChild.textContent = '⛵ kadłub ' + Math.max(0, moj.hp) + ' / ' + max;
   const imie = id => { const p = K.pl.get(id); return p ? p.n : ''; }, kl = moj.zal.join() + '|' + ms.stan + '|' + moj.pokl.join();
   if (kl !== ms.hudK) { ms.hudK = kl; const el = $('mStan'); el.innerHTML = S.st.map((n, j) => '<button class="mst' + (ms.stan === n ? ' on' : '') + (moj.zal[j] && moj.zal[j] !== K.id ? ' zaj' : '') + '" data-st="' + n + '">' + STAN_N[n][0] + '<small>' + STAN_N[n][1] + (moj.zal[j] ? ': ' + esc(imie(moj.zal[j])) : '') + '</small></button>').join('') + (S.msc > S.st.length ? '<button class="mst' + (ms.stan === 'pas' ? ' on' : '') + '" data-st="pas">🪑<small>Pokład</small></button>' : '');
     el.querySelectorAll('button').forEach(b => b.onclick = () => { wyslij({ t: 'rejs', a: 'stan', st: b.dataset.st }); dzwiek('klik'); }); }
   const zg = $('mZagle'); zg.classList.toggle('hid', ms.stan !== 'zagle'); if (ms.stan === 'zagle') zg.querySelector('b').textContent = '⛵ Żagle: ' + ['zwinięte', 'pół', 'pełne'][moj.zag];
+  { const duzy = typ !== 'lodka', ko = duzy && ms.stan === 'ster', wi = duzy && ms.stan === 'zagle'; $('mKolo').classList.toggle('hid', !ko); $('mKoloT').classList.toggle('hid', !ko); $('mWiatr').classList.toggle('hid', !wi); $('mWiatrT').classList.toggle('hid', !wi); document.body.classList.toggle('bezjoya', ko || wi);
+    if (ko) rysujKolo(); if (wi) rysujWiatr(); }
   const og = $('mOgnia'), strz = ms.stan === 'dzialo' || ms.stan === 'dzialo2' || typ === 'lodka'; og.classList.toggle('hid', !strz); if (strz) og.textContent = typ === 'lodka' ? '🏏' : '💥';
   { const ld = moj.lad || [0, 0], tl = '🧰 ' + ld[0] + '/' + S.skrz + (ld[1] ? ' · schowki ' + ld[1] + '/' + S.sch : ''), b = $('mLad'); if (b.textContent !== tl) { b.textContent = tl; b.className = ld[0] ? 'btn' : 'btn w'; } }
+  { let blisko = false; if (typ !== 'lodka') for (const e of ms.S.wrogowie.values()) if (e.typ === 'pirat' && !e.um && !e.pod && Math.hypot(e.x - moj.x, e.y - moj.y) < 13 + S.dl / 2) blisko = true; $('mAbordaz').classList.toggle('hid', !blisko); }
   const si = $('mSiec'); si.classList.toggle('hid', !St.ul.sieci); if (St.ul.sieci) { const t = moj.siec < 0 ? '🕸️ Zarzuć sieci' : moj.siec > 0 ? '⏳ Sieci: ' + czas(moj.siec) : '🕸️ Wyciągnij sieci!'; if (si.textContent !== t) { si.textContent = t; si.className = 'btn ' + (moj.siec === 0 ? 'g' : 'w'); } }
   const ak = $('mAkcja'); let txt = '', fn = ''; if (dP < PORT_R) { txt = '⚓ Zacumuj – wróć na farmę'; fn = 'cumuj'; } else for (let i = 0; i < WYSPY.length; i++) { if (i > 0 && !(K.meta.mapy || []).includes(i)) continue; if (Math.hypot(moj.x - WYSPY[i].x, moj.y - WYSPY[i].y) < WYSPA_R + LAD_R) { txt = '🏝️ Zejdź na ląd: ' + WYSPY[i].n; fn = 'lad'; } }
   if (ak._t !== txt) { ak._t = txt; ak.textContent = txt; ak.className = 'btn g' + (txt ? '' : ' hid'); ak.onclick = fn ? () => wyslij({ t: 'rejs', a: fn }) : null; }
