@@ -125,7 +125,7 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 #zAtak:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,.5)}
 #zJedzB{right:max(29px,calc(env(safe-area-inset-right) + 15px));bottom:calc(env(safe-area-inset-bottom) + 198px);width:58px;height:58px;border-radius:50%;border:2px solid #C9A15A;background:linear-gradient(#5c3f23,#38240f);font-size:26px;box-shadow:0 3px 0 rgba(0,0,0,.5);cursor:pointer}
 #zAkcja{left:50%;bottom:calc(env(safe-area-inset-bottom) + 22px);transform:translateX(-50%);white-space:nowrap;margin:0}
-.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.slots.dim .sl{opacity:.6}.slots.e{grid-template-columns:62px 62px 62px 1fr}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}.slots.dim .sl{opacity:.6}.slots.e{grid-template-columns:repeat(4,54px) 1fr}
 .sl{aspect-ratio:1;border:2px solid #8f7140;border-radius:10px;background:rgba(0,0,0,.3);position:relative;display:flex;align-items:center;justify-content:center;font-size:27px;cursor:pointer;box-shadow:inset 0 2px 5px rgba(0,0,0,.45)}.sl b{position:absolute;right:4px;bottom:1px;font-size:12px;color:#fff;text-shadow:0 1px 2px #000}.sl small{position:absolute;left:0;right:0;top:1px;text-align:center;font-size:9px;color:#d8c08a}.sl.on{border-color:#ffd75a;box-shadow:0 0 0 2px #ffd75a}.sl.pus{cursor:default;opacity:.55}.slinfo{font-size:12px;line-height:1.45;padding-left:6px;align-self:center}
 .pbtn{position:fixed;left:-999px;top:0;transform:translate(-50%,-100%);z-index:4;font-size:14px;padding:6px 11px;margin:0;white-space:nowrap}
 .btn.pbtn:active,.btn.pbtn:hover{transform:translate(-50%,-100%)}.btn.pbtn:active{filter:brightness(.88)}
@@ -220,7 +220,7 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 </script>
 <script>
 // ===================== §DANE =====================
-const WERSJA = 'F7.8';
+const WERSJA = 'F7.9';
 const N = 56, CH = 8, NCH = N / CH;            // mapa 56×56, działki 8×8 (7×7 działek; od 21.12.2026 dodatkowy pierścień)
 const STARE_N = 40, PRZES = 8;                  // stare zapisy 40×40 przesuwamy o 8 pól
 const SEZ = ['Wiosna', 'Lato', 'Jesień', 'Zima'], SEZ_IC = ['🌱', '☀️', '🍂', '❄️'];
@@ -261,7 +261,7 @@ const BUDY = {
   dom:      { n: 'Dom',              e: '🏠', k: 0,    w: 3, h: 3, sol: 1, L: 99, kat: 'b' },
   stragan:  { n: 'Stragan',          e: '🧺', k: 0,    w: 1, h: 1, sol: 1, L: 99, kat: 'b' },
   stocznia: { n: 'Stocznia',         e: '⚓', k: 0,    w: 3, h: 2, sol: 1, L: 99, kat: 'b', opis: 'tu budujecie łódź i statki' },
-  koziol:   { n: 'Kozioł stolarski', e: '🪚', k: 80,   w: 2, h: 1, sol: 1, L: 1, kat: 'b', opis: 'stolarka: drewniany miecz, kamienny kilof' },
+  koziol:   { n: 'Kozioł stolarski', e: '🪚', k: 80,   w: 2, h: 1, sol: 1, L: 1, kat: 'b', opis: 'stolarka: drewniany miecz i inne rzeczy z drewna' },
   kuznia:   { n: 'Kuźnia z piecem',  e: '⚒️', k: 300,  w: 2, h: 2, sol: 1, L: 1, kat: 'b', opis: 'wytop rud na sztabki, miecze, kilofy, pancerz' },
   stodola:  { n: 'Stodoła',          e: '🛖', k: 1500, w: 2, h: 2, sol: 1, L: 4, kat: 'b', opis: '+10% za produkty zwierząt' },
   wiatrak:  { n: 'Wiatrak',          e: '🌬️', k: 2500, w: 2, h: 2, sol: 1, L: 8, kat: 'b', opis: '+8% za wszystkie plony' },
@@ -359,17 +359,21 @@ const MAT = {
   plotno:  { n: 'Płótno',           e: '🧵' },
   lina:    { n: 'Lina',             e: '🪢' },
   perla:   { n: 'Perła',            e: '🦪' },
+  siekiera: { n: 'Siekiera',        e: '🪓', narz: 1 },
   kilof_k: { n: 'Kamienny kilof',   e: '⛏️', narz: 1 },
   kilof_m: { n: 'Miedziany kilof',  e: '⛏️', narz: 1 },
   kilof_z: { n: 'Żelazny kilof',    e: '⛏️', narz: 1 }
 };
+// narzędzia całej farmy kupowane w Sklepie (jak w Drwalu): bez siekiery nie zetniesz drzewa, bez kilofa nie rozbijesz kamienia ani żyły w kopalni
+const NARZ_SKLEP = { siekiera: { c: 40, opis: 'ścinanie drzew – dają drewno i odrastają w tym samym miejscu' }, kilof_k: { c: 90, opis: 'rozbijanie kamieni, kopanie w górze i w kopalni (miedź, skała)' } };
+const DRZ_ODROST = 480;   // sekundy, po których ścięte dzikie drzewo odrasta w tym samym miejscu (w Drwalu 500)
+const maKilof = mag => !!(mag && (mag.kilof_k || mag.kilof_m || mag.kilof_z));
 // wszystko, co da się zrobić: st = stanowisko w domu, typ = jedz / bron / ubr / mat, z = składniki, d = co powstaje
 // jedzenie: hp = o ile rośnie zdrowie, t = na ile sekund (jak w Valheim – naraz działają 3 potrawy)
 const RZ = {
   chleb:     { st: 'kominek',  typ: 'jedz', n: 'Chleb',            e: '🍞', hp: 20, t: 900,  z: { pszenica: 3 } },
   ryba_p:    { st: 'kominek',  typ: 'jedz', n: 'Pieczona ryba',    e: '🍢', hp: 30, t: 900,  z: { ryba: 2 } },
   miecz_d:   { st: 'koziol',   typ: 'bron', n: 'Drewniany miecz',  e: '🗡️', dmg: 6, poz: 1, z: { drewno: 8 } },
-  kilof_k:   { st: 'koziol',   typ: 'mat',  raz: 1, opis: 'bez kilofa nie ruszysz żadnej żyły; ten bierze miedź i skałę', z: { drewno: 6, kamien: 6 } },
   jajecz:    { st: 'kuchnia',  typ: 'jedz', n: 'Jajecznica',       e: '🍳', hp: 28, t: 1200, z: { kura: 2 } },
   salatka:   { st: 'kuchnia',  typ: 'jedz', n: 'Sałatka',          e: '🥗', hp: 35, t: 1200, z: { kapusta: 1, marchew: 2 } },
   zupa:      { st: 'kuchnia',  typ: 'jedz', n: 'Zupa grzybowa',    e: '🍲', hp: 45, t: 1200, z: { grzyb: 3, ziemniak: 1 } },
@@ -1250,6 +1254,8 @@ class Serwer {
         const D = DRZEWA[o.id]; const a = o.p >= 1, f0 = o.f >= 1;
         if (o.p < 1) o.p = Math.min(1, o.p + dt * tp / D.t); else if (se !== 3) o.f = Math.min(1, o.f + dt * tp / D.f);
         if (a !== (o.p >= 1) || f0 !== (o.f >= 1) || (Math.floor(W.t / S) !== Math.floor((W.t - dt) / S))) this.dirty.add(i);
+      } else if (o.k === 'w') {
+        if (o.p !== undefined) { o.p += dt * tp / DRZ_ODROST; if (o.p >= 1) { delete o.p; this.dirty.add(i); } }   // odrosło – znów pełne drzewo
       } else if (o.k === 'a') {
         const Z = ZWIERZ[o.id]; if (!o.fed && o.p < 1 && this.karm[i] && W.money >= Z.kar) { o.fed = 1; W.money -= Z.kar; this.metaDirty = true; this.dirty.add(i); }
         if (o.fed && o.p < 1) { o.p = Math.min(1, o.p + dt * tp * (this.poj[i] ? 1.3 : 1) / Z.p); if (o.p >= 1) this.dirty.add(i); }
@@ -1292,6 +1298,8 @@ class Serwer {
     switch (m.t) {
       case 'a': if (p.in || p.z) break; if (m.clr) { p.q = []; p.path = []; } if (Array.isArray(m.q)) for (const a of m.q.slice(0, 80)) if (p.q.length < 120) p.q.push(a); break;
       case 'stop': p.q = []; p.path = []; p.act = null; break;
+      case 'kupn': { const T = NARZ_SKLEP[m.id], W = this.W; if (!T) break; if (W.mag[m.id]) { this.info(p, 'To narzędzie już macie'); break; } if (W.money < T.c) { this.info(p, 'Za mało pieniędzy (' + fmt(T.c) + ' 💰)'); break; }
+        this.kasa(-T.c); this.mag(m.id, 1); this.doWsz({ t: 'info', s: MAT[m.id].e + ' ' + p.n + ' kupuje: ' + MAT[m.id].n + ' (narzędzie całej farmy)' }); break; }
       case 'mv': if (p.in || p.z) break; p.q = [['idz', m.x | 0, m.y | 0]]; p.path = []; break;
       case 'chat': { const s = String(m.s || '').replace(/[<>]/g, '').slice(0, 120); if (s) this.doWsz({ t: 'chat', n: p.n, c: p.c, s, id: p.id }); break; }
       case 'land': this.kupZiemie(p, m.cx | 0, m.cy | 0); break;
@@ -1392,9 +1400,15 @@ class Serwer {
       if (!o && pk.length) { if (wyk) { pk.forEach(k => delete W.plot[k]); this.kasa(Math.round(pk.length * BUDY.plot.k * 0.5)); this.metaDirty = true; this.save_dirty = true; } return ''; }
       if (!o) { if (g === 0) return 'Tu nic nie ma'; if (wyk) this.setG(i, 0); return ''; }
       if (o.k === 'x') { const a2 = o.a; return this.sprawdz(['usun', a2 % N, (a2 / N) | 0], wyk, p); }
+      if ((o.k === 'w' || o.k === 't') && !W.mag.siekiera) return this.brakNarz(p, '🪓 Bez siekiery nie zetniesz drzewa – kupisz ją w Sklepie (Narzędzia)');
+      if ((o.k === 'r' || o.k === 'g') && !maKilof(W.mag)) return this.brakNarz(p, '⛏️ Bez kilofa nie ruszysz kamienia – kupisz go w Sklepie (Narzędzia)');
       if (o.k === 'g') { if (wyk) { this.kasa(5); this.mag('kamien', 1); this.dodajXp(1); fx('+5 💰 +1 🪨'); } return ''; }   // góra: kopie się bez końca
+      if (o.k === 'w' && o.p !== undefined) {   // ścięte drzewo odrasta: pniak z młodym drzewkiem; miejsce zwalnia dopiero karczowanie
+        if (item !== 'karcz') return '🌱 To drzewko odrasta (jeszcze ' + czas(Math.ceil((1 - o.p) * DRZ_ODROST / (W.ust.tempo || 1))) + '). Żeby zwolnić miejsce: przytrzymaj je i wybierz „Wykarczuj”';
+        if (wyk) { this.setO(i, null); fx('🪓 wykarczowane', '#d8c9a8'); } return ''; }
+      if (o.k === 'w' && item === 'karcz' && !wyk) return '';
       if (wyk) {
-        if (o.k === 'w') { this.kasa(12); this.mag('drewno', 3); this.dodajXp(2); fx('+12 💰 +3 🪵'); }
+        if (o.k === 'w') { if (item === 'karcz') return ''; this.kasa(12); this.mag('drewno', 3); this.dodajXp(2); fx('+12 💰 +3 🪵'); this.setO(i, { k: 'w', v: o.v | 0, p: 0 }); return ''; }   // jak w Drwalu: w tym samym miejscu rośnie nowe
         else if (o.k === 'r') { this.kasa(8); this.mag('kamien', 2); this.dodajXp(2); fx('+8 💰 +2 🪨'); }
         else if (o.k === 't') { const v = Math.round(DRZEWA[o.id].k * 0.3); this.kasa(v); this.mag('drewno', 2); fx('+' + v + ' 💰 +2 🪵'); }
         else if (o.k === 'a') { const v = Math.round(ZWIERZ[o.id].k * 0.5); this.kasa(v); fx('+' + v); }
@@ -1466,7 +1480,8 @@ class Serwer {
       const NP = this.npc.map(n => [n.id, Math.round(n.x * 100), Math.round(n.y * 100), n.st, n.kol]); const s = JSON.stringify([P, NP]); if (s !== this.lastPos || now - (this._pFull || 0) > 3000) { this.lastPos = s; this._pFull = now; this.doWsz({ t: 'P', k: this.taktN, p: P, n: NP }); }
     }
   }
-  info(p, s) { const now = Date.now(); if (p.lastInfo === s && now - p.liAt < 2500) return; p.lastInfo = s; p.liAt = now; try { p.conn.send({ t: 'info', s }); } catch (e) {} }
+  brakNarz(p, s) { const now = Date.now(); if (now - (p.brakAt || 0) < 3000) return '-'; p.brakAt = now; return s; }   // jeden komunikat na 3 s, nie po jednym na każde pole
+  info(p, s) { if (s === '-') return; const now = Date.now(); if (p.lastInfo === s && now - p.liAt < 2500) return; p.lastInfo = s; p.liAt = now; try { p.conn.send({ t: 'info', s }); } catch (e) {} }
   // ---------- stragan i mieszkańcy (jak klienci w Drwalu) ----------
   doStr(k) { const S = this.W.stragan; S[k] = (S[k] || 0) + 1; this.metaDirty = true; this.save_dirty = true; }
   cenaT(k) { const d = 1 + (this.bDom || 0); if (UPRAWY[k] || DRZEWA[k]) return Math.round(towar(k).c * (this.bWiatr ? 1.08 : 1) * d); if (ZWIERZ[k]) return Math.round(towar(k).c * (this.bStod ? 1.1 : 1) * d); return Math.round(towar(k).c * d); }
@@ -1550,7 +1565,7 @@ class Serwer {
   }
   urosnij() {
     const W = this.W, se = this.sezon();
-    W.o.forEach((o, i) => { if (!o) return; if (o.k === 'c') { o.p = 1; o.r = 0; } else if (o.k === 't') { o.p = 1; if (se !== 3) o.f = 1; } else if (o.k === 'a') { o.fed = 1; o.p = 1; } else if (o.k === 'b' && o.id === 'ul') o.p = 1; else return; this.dirty.add(i); });
+    W.o.forEach((o, i) => { if (!o) return; if (o.k === 'c') { o.p = 1; o.r = 0; } else if (o.k === 't') { o.p = 1; if (se !== 3) o.f = 1; } else if (o.k === 'w' && o.p !== undefined) delete o.p; else if (o.k === 'a') { o.fed = 1; o.p = 1; } else if (o.k === 'b' && o.id === 'ul') o.p = 1; else return; this.dirty.add(i); });
     this.save_dirty = true; this.doWsz({ t: 'info', s: '🧙 Tryb boga: wszystko urosło!', big: 1 });
   }
   // ---------- panel serwera: zapisy ----------
@@ -1750,7 +1765,7 @@ Object.assign(Serwer.prototype, {
     else { Z.bossZyje = 0; Z.ev.push(['boss', 1]); this.doWsz({ t: 'info', s: '⚔️ ' + p.n + ' i drużyna pokonali strażnika: ' + WYSPA_L[L].bn + '! Zatknijcie flagę na wyspie ' + WYSPY[L - 1].n, big: 1 }); }
     this.metaDirty = true; this.save_dirty = true; },
   wezelCios(Z, w, p) { const T = WEZ[w.typ], W = this.W, moc = W.mag.kilof_z ? 3 : W.mag.kilof_m ? 2 : W.mag.kilof_k ? 1 : 0, zyla = !!T.moc;
-    if (zyla && moc < T.moc) { const now = Date.now(); if (now - (p.kilAt || 0) > 2500) { p.kilAt = now; this.info(p, '⛏️ ' + T.n + ': potrzebny ' + ['', 'kilof (kamienny zrobisz na koźle stolarskim obok domu: 6 🪵 + 6 🪨)', 'miedziany kilof (kuźnia)', 'żelazny kilof (kuźnia)'][T.moc]); } Z.ev.push(['wz', w.id, 0, '', p.id]); return; }
+    if (zyla && moc < T.moc) { const now = Date.now(); if (now - (p.kilAt || 0) > 2500) { p.kilAt = now; this.info(p, '⛏️ ' + T.n + ': potrzebny ' + ['', 'kilof (kamienny kupisz w Sklepie → Narzędzia)', 'miedziany kilof (kuźnia)', 'żelazny kilof (kuźnia)'][T.moc]); } Z.ev.push(['wz', w.id, 0, '', p.id]); return; }
     w.hp -= zyla ? moc : 1;
     if (w.hp > 0) { Z.ev.push(['wz', w.id, 0, '', p.id]); return; }
     Z.wez.delete(w.id); let s = '';
@@ -2397,7 +2412,8 @@ function przebudujPule(se) {
     if (K.g[i] === 1) { const mok = o && o.k === 'c' && o.w > 0 && o.p < 1; mok ? pulaDodaj('rolaM', ROLA_MOKRA, 0, cx, zr) : pulaDodaj('rola' + (se === 3 ? 'Z' : ''), ZIEMIA_ROLA(se), 0, cx, zr); }
     if (!o) { if (y !== DROGA_Y && (odblokK(x, y) || i % 4 === 0)) ozdobyDoPuli(i, x, y, se, ((i * 2654435761) ^ (i * 40503 << 7)) >>> 0); continue; }
     if (o.k === 'c' && UPRAWY[o.id]) { const st = Math.min(3, Math.floor(o.p * 4)), got = o.p >= 1; pulaDodaj('c|' + o.id + '|' + st + '|' + (got ? 1 : 0), () => czesciUprawy(o.id, st, got), 0, cx, zr, o.id === 'slonecznik' || o.id === 'dynia' || o.id === 'arbuz' ? 0 : (h % 4) * Math.PI / 2, skalaRosnij(i, o), i); }
-    else if (o.k === 'w') { const t = o.v | 0; pulaDodaj('w|' + t + '|' + se, () => czesciDrzewa(t, se), 1, cx, cz, (h % 628) / 100, 0.9 + (h % 30) / 100, i); }
+    else if (o.k === 'w') { const t = o.v | 0; if (o.p !== undefined) pulaDodaj('pien', PIEN_CZ, 1, cx, cz, (h % 628) / 100, 1);   // ścięte: pniak, a z niego rośnie nowe (jak w Drwalu)
+      pulaDodaj('w|' + t + '|' + se, () => czesciDrzewa(t, se), 1, cx, cz, (h % 628) / 100, skalaRosnij(i, o), i); }
     else if (o.k === 'r') pulaDodaj('r', KAMIEN, 1, cx, cz, (h % 628) / 100, 0.8 + (h % 40) / 100);
     else if (o.k === 't' && DRZEWA[o.id]) { const ml2 = o.p < 1, ow = !ml2 && o.f >= 1 && se !== 3, sk = skalaRosnij(i, o); pulaDodaj('t|' + o.id + '|' + se + '|' + (ow ? 1 : 0) + '|' + (ml2 ? 1 : 0), () => czesciOwocowego(o.id, se, ow, ml2), 1, cx, cz, (h % 628) / 100, sk, i); }
   }
@@ -2620,13 +2636,14 @@ let lastF = performance.now(), poleDirty = true;
 function odswiezZiemie(full) { poleDirty = true; if (full) gSe = -1; }
 function klatka() {
   requestAnimationFrame(klatka);
-  const now = performance.now(), dt = Math.min(0.1, (now - lastF) / 1000); lastF = now;
+  const now = performance.now(), dtR = Math.min(0.3, (now - lastF) / 1000), dt = Math.min(0.1, dtR); lastF = now;
   if ((!K.gotowe && !K.pokaz) || !K.podglad || !renderer) return;
   if (K.spect && now - (K._sp || 0) < 180) return; K._sp = now;
   const t = now / 1000; if (K.pokaz) pokazKlatka(t); else mierzJakosc((now - (K._kl || now)) / 1000, now); K._kl = now;
   const se = sezonK(), wt = nowT();
-  if (window.ruchKlatka) ruchKlatka(dt);
-  for (const p of K.pl.values()) { if (p.tx === undefined) continue; const wiek = p.vx || p.vy ? Math.min(0.22, Math.max(0, (now - (p.tOd || now)) / 1000)) : 0, dx = p.tx + (p.vx || 0) * wiek - p.x, dy = p.ty + (p.vy || 0) * wiek - p.y, d = Math.hypot(dx, dy);   // cel jedzie dalej z ostatnią prędkością, obraz go dogania – chód bez szarpania
+  if (window.ruchKlatka) for (let zost = dtR; zost > 1e-4; zost -= 0.05) ruchKlatka(Math.min(0.05, zost));   // kroki po 50 ms: równe tempo także przy wolnych klatkach, bez przeskakiwania przeszkód
+  const sam = now - (K.recznie || 0) < 700;   // sam prowadzę postać (joystick, strzałki) – wtedy jej nie dociągam do tego, co mówił serwer
+  for (const p of K.pl.values()) { if (p.tx === undefined) continue; if (sam && p.id === K.id) { p.vx = p.vy = 0; p.x = p.tx; p.y = p.ty; continue; } const wiek = p.vx || p.vy ? Math.min(0.22, Math.max(0, (now - (p.tOd || now)) / 1000)) : 0, dx = p.tx + (p.vx || 0) * wiek - p.x, dy = p.ty + (p.vy || 0) * wiek - p.y, d = Math.hypot(dx, dy);   // cel jedzie dalej z ostatnią prędkością, obraz go dogania – chód bez szarpania
     if (d > 4) { p.x = p.tx; p.y = p.ty; } else { const k = 1 - Math.exp(-dt * 12); p.x += dx * k; p.y += dy * k; } }
   if (se !== gSe || (K.meta && K.meta.land !== gLand)) { if (se !== gSe) { GRD.material.map = TRAWA[se === 3 ? 1 : 0]; DROGA.material.map = DROGI[se === 3 ? 1 : 0]; UZ.uZima.value = se === 3 ? 1 : 0; budujBrzegi(se); }
     gSe = se; gLand = K.meta ? K.meta.land : ''; for (let i = 0; i < N * N; i++) malujPole(i, se); GPREV = K.g.slice(); odswiezMaske(); odswiezMokre(); przebudujPule(se); syncIndiv(se); K.ziemiaDo = null; poleDirty = false; }
@@ -2772,14 +2789,15 @@ function promoFloater(now) {
 
 // ===== efekty z Drwala: upadek ściętego drzewa (obrót do ziemi, pień) i płynne rośnięcie =====
 const UPADKI = [], POPY = new Map();
-function upadek(i, o) {
+const PIEN_CZ = () => [CY(0.3, 0.38, 0.4, 0, 0.2, 0, 0x6B4226, 8), CY(0.27, 0.27, 0.03, 0, 0.41, 0, 0xC9A06B, 8)];
+function upadek(i, o, zostajePien) {
   const se = sezonK(), x = i % N, y = (i / N) | 0, cx = (x + 0.5) * T3, cz = (y + 0.5) * T3, I = INSTP[i] || { ry: 0, s: 1 };
   let key, parts; if (o.k === 'w') { const t = o.v | 0; key = 'w|' + t + '|' + se; parts = () => czesciDrzewa(t, se); }
   else { const ow = o.p >= 1 && o.f >= 1 && se !== 3, ml2 = o.p < 1; key = 't|' + o.id + '|' + se + '|' + (ow ? 1 : 0) + '|' + (ml2 ? 1 : 0); parts = () => czesciOwocowego(o.id, se, ow, ml2); }
   const mesh = new THREE.Mesh(geo(key, parts), MVf); mesh.castShadow = true; mesh.scale.setScalar(I.s || 1);
   let ang = Math.random() * 6.28; for (const p of K.pl.values()) if (p.cel === i && p.x !== undefined) ang = Math.atan2(x + 0.5 - p.x, y + 0.5 - p.y);
   const piv = new THREE.Group(); piv.rotation.order = 'YXZ'; piv.rotation.y = ang; piv.position.set(cx, 0, cz); mesh.rotation.y = (I.ry || 0) - ang; piv.add(mesh); scene.add(piv);
-  const pien = siatka([CY(0.3, 0.38, 0.4, 0, 0.2, 0, 0x6B4226, 8), CY(0.27, 0.27, 0.03, 0, 0.41, 0, 0xC9A06B, 8)]); pien.position.set(cx, 0, cz); scene.add(pien);
+  const pien = siatka(PIEN_CZ()); pien.position.set(cx, 0, cz); pien.visible = !zostajePien; scene.add(pien);   // gdy drzewo odrasta, pniak rysuje już sama mapa
   UPADKI.push({ piv, mesh, pien, t: 0, liscie: null, kol: o.k === 'w' && (o.v | 0) === 0 ? 0x2E7D32 : se === 2 ? 0xd9822b : se === 3 ? 0xf4f8fb : 0x5dbb4a, ang });
 }
 function upadkiKlatka(dt) {
@@ -2796,11 +2814,13 @@ function upadkiKlatka(dt) {
 function postepK(i, o) {
   const dt = performance.now() / 1000 - K.oT[i], tp = (K.meta && K.meta.tempo) || 1;
   if (o.k === 'c') return Math.min(1, o.p + (o.r || 0) * dt);
-  if (o.k === 't') return Math.min(1, o.p + (o.p < 1 ? dt * tp / DRZEWA[o.id].t : 0)); return 1;
+  if (o.k === 't') return Math.min(1, o.p + (o.p < 1 ? dt * tp / DRZEWA[o.id].t : 0));
+  if (o.k === 'w') return o.p === undefined ? 1 : Math.min(1, o.p + dt * tp / DRZ_ODROST); return 1;
 }
 function skalaRosnij(i, o) {
   const pn = postepK(i, o); let s;
   if (o.k === 't') s = o.p >= 1 ? 1 : 0.1 + Math.min(pn, 1) * 0.9;
+  else if (o.k === 'w') { const h = (i * 2654435761) >>> 0; s = (0.9 + (h % 30) / 100) * (o.p === undefined ? 1 : 0.22 + pn * 0.78); }
   else { if (o.p >= 1) s = 1; else { const st = Math.min(3, Math.floor(o.p * 4)), fr = clamp(pn * 4 - st, 0, 1); s = 0.78 + 0.22 * fr; } }
   const t0 = POPY.get(i); if (t0) { const a = (performance.now() - t0) / 380; if (a >= 1) POPY.delete(i); else s *= 1 + 0.28 * Math.sin(Math.PI * a); }
   return s;
@@ -2810,7 +2830,7 @@ function rosnijKlatka(now) {
   const wszystko = now - rosnijT > 400; if (wszystko) rosnijT = now;
   const tiles = wszystko ? Object.keys(INSTP) : [...POPY.keys()];
   const brudne = new Set();
-  for (const k of tiles) { const i = +k, I = INSTP[i], o = K.o[i]; if (!I || !o || (o.k !== 'c' && o.k !== 't') || DRZY.has(i)) continue;
+  for (const k of tiles) { const i = +k, I = INSTP[i], o = K.o[i]; if (!I || !o || (o.k !== 'c' && o.k !== 't' && !(o.k === 'w' && o.p !== undefined)) || DRZY.has(i)) continue;
     const s = skalaRosnij(i, o); if (Math.abs(s - I.s) < 0.002 && !POPY.has(i)) continue; I.s = s;
     EU.set(0, I.ry, 0); QT.setFromEuler(EU); SV.set(s, s, s); PV.set(I.x, 0, I.z); MT.compose(PV, QT, SV); I.P.m.setMatrixAt(I.j, MT); brudne.add(I.P.m); }
   brudne.forEach(m => m.instanceMatrix.needsUpdate = true);
@@ -3335,9 +3355,16 @@ function przelaczDzwiek() { DZ.on = !DZ.on; LS.set('farma_dzwiek', DZ.on ? '1' :
 
 // ===================== §KLIENT – sieć, panele, sterowanie =====================
 function toast(s, big) { const t = $('toast'); t.innerHTML = ''; const d = document.createElement('div'); d.className = 'tst'; d.textContent = s; if (big) d.style.animationDuration = '3.2s'; t.appendChild(d); setTimeout(() => d.remove(), big ? 3300 : 2100); }
-function wyslij(m) { if (K.conn && K.conn.open !== false) try { K.conn.send(m); } catch (e) {} }
+function wyslij(m) { if (m && (m.t === 'mv' || m.t === 'a')) K.recznie = 0; if (K.conn && K.conn.open !== false) try { K.conn.send(m); } catch (e) {} }
 let BATCH = [];
-function akcja(tool, x, y, e) { if (!inMap(x, y)) return; const it = tool === 'siej' ? K.item.siej : tool === 'buduj' ? (K.item.buduj === 'plot' ? 'plot:' + (e === undefined ? (K.rot || 0) : e) : K.item.buduj) : ''; BATCH.push([tool, x, y, it]); if (tool !== 'idz') K.kol.set(ix(x, y), performance.now()); }
+const magK = () => (K.meta && K.meta.mag) || {};
+function brakNarzK(k) { const now = performance.now(); if (now - (K.brakT || 0) < 2500) return; K.brakT = now; toast(k === 'w' ? '🪓 Potrzebna siekiera – Sklep → Narzędzia' : '⛏️ Potrzebny kilof – Sklep → Narzędzia'); }
+// czy mamy narzędzie do tego, co stoi na polu (drzewo → siekiera, kamień i góra → kilof); gdy brak – krótka podpowiedź
+function narzDo(o) { if (!o) return true; if ((o.k === 'w' || o.k === 't') && !magK().siekiera) { brakNarzK('w'); return false; } if ((o.k === 'r' || o.k === 'g') && !maKilof(magK())) { brakNarzK('r'); return false; } return true; }
+const mlodeDrz = o => !!o && o.k === 'w' && o.p !== undefined;
+function akcja(tool, x, y, e) { if (!inMap(x, y)) return;
+  if (tool === 'usun') { let o = K.o[ix(x, y)]; if (o && o.k === 'x') o = K.o[o.a]; if (!narzDo(o)) return; if (e === undefined && mlodeDrz(o) && K.tool === 'usun') e = 'karcz'; }   // narzędzie 🪚 na pniaku z drzewkiem = karczowanie
+  const it = tool === 'usun' ? (e || '') : tool === 'siej' ? K.item.siej : tool === 'buduj' ? (K.item.buduj === 'plot' ? 'plot:' + (e === undefined ? (K.rot || 0) : e) : K.item.buduj) : ''; BATCH.push([tool, x, y, it]); if (tool !== 'idz') K.kol.set(ix(x, y), performance.now()); }
 setInterval(() => { if (BATCH.length) { wyslij({ t: 'a', q: BATCH }); BATCH = []; } }, 90);
 setInterval(() => { const n = performance.now(); for (const [i, t] of K.kol) if (n - t > 45000) K.kol.delete(i); }, 5000);
 // moment nadania wiadomości na zegarze tej przeglądarki, bez drgań sieci: serwer numeruje takty (co 50 ms), a my pamiętamy najmniejsze zauważone opóźnienie
@@ -3354,7 +3381,7 @@ function obsluz(m) {
       K.cam.x = 27.5; K.cam.y = 28.5; K.cam.z = VW < VH ? 1.0 : 1.6; break;
     }
     case 'T': { const tn = performance.now() / 1000; K.ziemiaDo = K.ziemiaDo || new Set();
-      for (const [i, g, o] of m.c) { const st = K.o[i]; if (st && (st.k === 'w' || st.k === 't') && (!o || o.k !== st.k)) { upadek(i, st); dzwiek('drzewo', i % N, i / N | 0, 150); }
+      for (const [i, g, o] of m.c) { const st = K.o[i]; if (st && ((st.k === 't' && (!o || o.k !== 't')) || (st.k === 'w' && st.p === undefined && (!o || o.k !== 'w' || o.p !== undefined)))) { upadek(i, st, !!o && o.k === 'w'); dzwiek('drzewo', i % N, i / N | 0, 150); }
         if (o && (o.k === 'c' || o.k === 't') && (!st || st.k !== o.k || Math.floor(st.p * 4) !== Math.floor(o.p * 4))) POPY.set(i, performance.now());
         K.g[i] = g; K.o[i] = o; K.oT[i] = tn; K.ziemiaDo.add(i); K.kol.delete(i); }
       if (m.fx) for (const f of m.fx) { const s = f[2]; dzwiek(/🐟|🐠|🐡|✨|👢/.test(s) ? 'plusk' : /🧺/.test(s) ? 'zbior' : /💰|^\+\d/.test(s) ? 'moneta' : '', f[0], f[1], 60); K.fx.push({ x: f[0], y: f[1], s: f[2], k: f[3], t0: performance.now() }); } break; }
@@ -3425,18 +3452,21 @@ const sezony = s => s.map(k => SEZ_IC[k]).join('');
 const porySiewu = s => s.length === 4 ? '🗓 cały rok' : '🗓 ' + s.slice().sort((a, b) => a - b).map(k => (k === sezonK() ? '<b style="color:#a5e86c">' : '') + SEZ_IC[k] + ' ' + SEZ[k] + (k === sezonK() ? '</b>' : '')).join(', ');
 function sklep(tab) {
   K.tab = tab || K.tab || 'u'; const lv = K.meta ? K.meta.lv : 1, se = sezonK();
-  const T = [['u', '🌱 Uprawy'], ['d', '🌳 Drzewa'], ['z', '🐄 Zwierzęta'], ['b', '🏗️ Budynki'], ['o', '🌷 Ozdoby'], ['g', '🟫 Teren']];
+  const T = [['u', '🌱 Uprawy'], ['d', '🌳 Drzewa'], ['z', '🐄 Zwierzęta'], ['b', '🏗️ Budynki'], ['n', '🪓 Narzędzia'], ['o', '🌷 Ozdoby'], ['g', '🟫 Teren']];
   let it = [];
   if (K.tab === 'u') it = Object.entries(UPRAWY).map(([id, u]) => [id, u, (u.s.includes(se) ? '' : '⛔ nie teraz · ') + porySiewu(u.s) + ' · ⏱ ' + czas(u.t) + '<br>💰 ' + u.k + ' → ' + (u.mag ? u.mag + '× do magazynu 🎒' : u.c) + ' · ⭐ +' + u.xp, u.s.includes(se)]);
   if (K.tab === 'd') it = Object.entries(DRZEWA).map(([id, d]) => [id, d, 'dorasta ' + czas(d.t) + ' · owoce co ' + czas(d.f) + '<br>💰 ' + d.k + ' · owoc ' + d.c + ' (nie zimą)', 1]);
   if (K.tab === 'z') it = Object.entries(ZWIERZ).map(([id, z]) => [id, z, z.pr + ' ' + z.pn + ' co ' + czas(z.p) + ' po nakarmieniu<br>💰 ' + z.k + ' · karma ' + z.kar + ' · ' + z.pn.toLowerCase() + ' ' + z.c, 1]);
   if (K.tab === 'b' || K.tab === 'o' || K.tab === 'g') it = Object.entries(BUDY).filter(([id, b]) => b.L < 99 && b.kat === ({ b: 'b', o: 'd', g: 'z' })[K.tab]).map(([id, b]) => [id, b, (b.opis ? b.opis + '<br>' : '') + '💰 ' + b.k + (b.w > 1 ? ' · ' + b.w + '×' + b.h : ''), 1]);
-  const sel = K.tab === 'u' ? K.item.siej : K.item.buduj;
+  if (K.tab === 'n') it = Object.entries(NARZ_SKLEP).map(([id, t]) => [id, MAT[id], t.opis + '<br>' + (magK()[id] || (id === 'kilof_k' && maKilof(magK())) ? '✅ już macie – służy całej farmie' : '💰 ' + t.c + ' · kupujesz raz, dla wszystkich'), 1]);
+  const sel = K.tab === 'n' ? '' : K.tab === 'u' ? K.item.siej : K.item.buduj;
   otworz('<h2>🛒 Sklep <button class="x">✕</button></h2><div class="tabs">' + T.map(([k, n]) => '<span class="tab' + (K.tab === k ? ' on' : '') + '" data-t="' + k + '">' + n + '</span>').join('') + '</div><div class="grid">' +
     it.map(([id, d, opis, ok]) => { const lock = d.L > lv; return '<div class="it' + (lock ? ' lock' : '') + (id === sel ? ' sel' : '') + '" data-id="' + id + '"><span class="ic">' + d.e + '</span><b>' + d.n + '</b>' + (lock ? ' 🔒 poz. ' + d.L : '') + '<br>' + opis + '</div>'; }).join('') + '</div>' +
     '<div class="small" style="margin-top:8px">Kasa jest wspólna dla wszystkich graczy na farmie. 🌾 obok zwierzęcia = głodne (karma z kasy).</div>', 'sklep');
   $('panel').querySelectorAll('.tab').forEach(e => e.onclick = () => sklep(e.dataset.t));
-  $('panel').querySelectorAll('.it').forEach(e => e.onclick = () => { const id = e.dataset.id, d = infoPrzedmiotu(id); if (d.L > lv) { toast('Odblokujesz na poziomie ' + d.L); return; }
+  $('panel').querySelectorAll('.it').forEach(e => e.onclick = () => { const id = e.dataset.id;
+    if (K.tab === 'n') { const t = NARZ_SKLEP[id]; if (!t) return; if (magK()[id] || (id === 'kilof_k' && maKilof(magK()))) { toast('✅ To narzędzie już macie'); return; } if (K.meta.money < t.c) { toast('Za mało pieniędzy (' + t.c + ' 💰)'); return; } wyslij({ t: 'kupn', id }); dzwiek('moneta'); setTimeout(() => { if (K.panel === 'sklep' && K.tab === 'n') sklep('n'); }, 700); return; }
+    const d = infoPrzedmiotu(id); if (d.L > lv) { toast('Odblokujesz na poziomie ' + d.L); return; }
     if (K.kolCel && id === 'plot') { K.kolCel = null; K.item.buduj = 'plot'; K.tool = 'buduj'; zamknij(); pasek(); toast('🚧 Stuknij przy krawędzi pola'); return; }
     if (K.kolCel) { const [cx, cy] = K.kolCel; K.kolCel = null; if (UPRAWY[id]) K.item.siej = id; else K.item.buduj = id; akcja(UPRAWY[id] ? 'siej' : 'buduj', cx, cy); zamknij(); pasek(); toast(d.e + ' ' + d.n + ' – stawiam tutaj'); return; }
     if (UPRAWY[id]) { K.item.siej = id; K.tool = 'siej'; } else { K.item.buduj = id; K.tool = 'buduj'; } zamknij(); pasek(); toast(id === 'plot' ? '🚧 Stuknij przy krawędzi pola' : d.e + ' ' + d.n + ' – stuknij pole'); });
@@ -3543,6 +3573,7 @@ function opcjeKola(x, y) {
   } else if (o.k === 'c') { const U = UPRAWY[o.id]; t = U.e + ' ' + U.n;
     if (o.p >= 1) d('🧺', 'Zbierz', tryb('zbierz', '🧺 Zbieram')); else { if (!(o.w > 0)) d('💧', 'Podlej', tryb('podlej', '💧 Podlewam')); d('🗑️', 'Usuń', raz('usun')); }
   } else if (o.k === 't') { const D = DRZEWA[o.id]; t = D.e + ' ' + D.n; if (o.p >= 1 && o.f >= 1) d('🧺', 'Zbierz owoce', raz('zbierz')); d('🪓', 'Zetnij', raz('usun', '🪓 Ścinam')); d('✋', 'Przesuń', przes); }
+  else if (mlodeDrz(o)) { t = '🌱 Drzewko odrasta'; d('🪓', 'Wykarczuj', () => { if (!narzDo(o)) return; akcja('usun', ax, ay, 'karcz'); toast('🪓 Karczuję – miejsce będzie wolne'); }); d('✋', 'Przesuń', przes); }
   else if (o.k === 'w') { t = '🌳 Dzikie drzewo'; d('🪓', 'Zetnij', raz('usun', '🪓 Ścinam')); d('✋', 'Przesuń', przes); }
   else if (o.k === 'r') { t = '🪨 Kamień'; d('⛏️', 'Rozbij', raz('usun', '⛏️ Rozbijam')); d('✋', 'Przesuń', przes); }
   else if (o.k === 'g') { t = '⛰️ Góra'; d('🕳️', 'Kopalnia', () => panelKopalnia(ax, ay)); d('⛏️', 'Kop kamień', raz('usun', '⛏️ Kopię – góra się nie kończy')); }
@@ -3630,7 +3661,7 @@ cv.addEventListener('pointerup', konczP); cv.addEventListener('pointercancel', k
 cv.addEventListener('contextmenu', e => e.preventDefault());
 cv.addEventListener('wheel', e => { e.preventDefault(); zoomWokol(e.clientX, e.clientY, e.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
 function maluj(sx, sy) { if (trybPlotu()) { const [x, y, e] = krawedz(sx, sy), k = ix(x, y) * 4 + e; if (!inMap(x, y) || DR.set.has(k)) return; DR.set.add(k); K.hover = [x, y]; K.hoverE = e; akcja('buduj', x, y, e); return; }
-  const [x, y] = tileAt(sx, sy); const k = ix(x, y); if (!inMap(x, y) || DR.set.has(k)) return; DR.set.add(k); K.hover = [x, y]; const o0 = K.o[k]; if (K.tool === 'orka' && o0 && (o0.k === 'w' || o0.k === 'r')) akcja('usun', x, y); akcja(K.tool, x, y); }
+  const [x, y] = tileAt(sx, sy); const k = ix(x, y); if (!inMap(x, y) || DR.set.has(k)) return; DR.set.add(k); K.hover = [x, y]; const o0 = K.o[k]; if (K.tool === 'orka' && o0 && (o0.k === 'w' || o0.k === 'r')) { if (!narzDo(o0)) return; if (!mlodeDrz(o0)) akcja('usun', x, y); if (o0.k === 'w') akcja('usun', x, y, 'karcz'); } akcja(K.tool, x, y); }
 function stuk(sx, sy) {
   if (K.ms) { stukMorze(sx, sy); return; }
   if (K.zs) { stukStrefa(sx, sy); return; }
@@ -3641,7 +3672,8 @@ function stuk(sx, sy) {
     if (K.przen) { wyslij({ t: 'przenies', z: K.przen.z, x, y }); K.przen = null; if (K.kolPrzes) { K.kolPrzes = false; K.tool = 'chodz'; pasek(); } } else toast('✋ Stuknij, co przesunąć'); return; }
   // drzewo albo kamień: od razu ścinanie / rozbijanie, bez przełączania narzędzia
   { let o0 = K.o[ix(x, y)]; if (o0 && o0.k === 'x' && K.o[o0.a] && K.o[o0.a].k === 'g') o0 = K.o[o0.a]; if (o0 && o0.k === 'g' && odblokK(x, y) && K.tool !== 'buduj') { const a0 = K.o[ix(x, y)], az = a0.k === 'x' ? a0.a : ix(x, y); if (K.tool === 'usun') { akcja('usun', x, y); toast('⛏️ Kopię w górze'); } else panelKopalnia(az % N, (az / N) | 0); return; }
-    if (o0 && (o0.k === 'w' || o0.k === 'r') && odblokK(x, y) && K.tool !== 'buduj' && K.tool !== 'usun') { akcja('usun', x, y); if (K.tool === 'orka') akcja('orka', x, y); toast(o0.k === 'w' ? '🪚 Ścinam drzewo' : '⛏️ Rozbijam kamień'); return; } }
+    if (o0 && (o0.k === 'w' || o0.k === 'r') && odblokK(x, y) && K.tool === 'orka') { if (!narzDo(o0)) return; if (!mlodeDrz(o0)) akcja('usun', x, y); if (o0.k === 'w') akcja('usun', x, y, 'karcz'); akcja('orka', x, y); toast(o0.k === 'w' ? '🪓 Karczuję pod pole' : '⛏️ Rozbijam kamień'); return; }   // orka: drzewo znika razem z pniakiem
+    if (o0 && ((o0.k === 'w' && !mlodeDrz(o0)) || o0.k === 'r') && odblokK(x, y) && K.tool !== 'buduj' && K.tool !== 'usun') { if (!narzDo(o0)) return; akcja('usun', x, y); toast(o0.k === 'w' ? '🪓 Ścinam drzewo' : '⛏️ Rozbijam kamień'); return; } }
   if (K.tool === 'orka' && K.g[ix(x, y)] === 1 && !K.o[ix(x, y)] && odblokK(x, y)) { menuSiewu(x, y); return; }
   if (trybPlotu()) { const [, , e] = krawedz(sx, sy); K.hoverE = e; akcja('buduj', x, y, e); return; }
   if (K.tool !== 'chodz') { akcja(K.tool, x, y); return; }
@@ -3677,7 +3709,7 @@ function pokazInfo(h, tap) {
   else if (o.k === 't') { const D = DRZEWA[o.id]; s = D.e + ' <b>' + D.n + '</b><br>' + (o.p < 1 ? 'dorasta: ' + Math.floor(o.p * 100) + '%' : o.f >= 1 ? '✅ owoce do zebrania' : sezonK() === 3 ? '❄️ zimą odpoczywa' : 'owoce: ' + Math.floor(o.f * 100) + '%'); }
   else if (o.k === 'a') { const Z = ZWIERZ[o.id]; s = Z.e + ' <b>' + Z.n + '</b><br>' + (o.p >= 1 ? '✅ ' + Z.pn + ' do zebrania' : o.fed ? '😊 najedzona: ' + Math.floor(o.p * 100) + '%' : '🌾 głodna – stuknij, żeby nakarmić (' + Z.kar + ' 💰)'); }
   else if (o.k === 'b') { const B = BUDY[o.id]; s = B.e + ' <b>' + B.n + '</b>' + (B.opis ? '<br>' + B.opis : '') + (o.id === 'ul' ? '<br>' + ((o.p || 0) >= 1 ? '✅ miód gotowy' : 'miód: ' + Math.floor((o.p || 0) * 100) + '%') : '') + (o.id === 'stragan' ? '<br>Towaru: ' + Object.values((K.meta && K.meta.stragan) || {}).reduce((a, b) => a + b, 0) + ' szt. – stuknij, żeby zobaczyć' : ''); }
-  else if (o.k === 'w') s = '🌳 Dzikie drzewo – stuknij, żeby ściąć (+12 💰 +3 🪵)'; else if (o.k === 'r') s = '🪨 Kamień – stuknij, żeby rozbić (+8 💰 +2 🪨)'; else if (o.k === 'g') s = '⛰️ Góra z wejściem do <b>kopalni</b> – stuknij, żeby zejść. Kilofem wykopiesz też kamień (+5 💰 +1 🪨).';
+  else if (o.k === 'w') s = mlodeDrz(o) ? '🌱 Drzewko odrasta – jeszcze ' + czas(Math.ceil((1 - postepK(i, o)) * DRZ_ODROST / ((K.meta && K.meta.tempo) || 1))) + '. Przytrzymaj → Wykarczuj, żeby zwolnić miejsce' : '🌳 Dzikie drzewo – stuknij, żeby ściąć siekierą (+12 💰 +3 🪵). Odrośnie w tym samym miejscu'; else if (o.k === 'r') s = '🪨 Kamień – stuknij, żeby rozbić kilofem (+8 💰 +2 🪨)'; else if (o.k === 'g') s = '⛰️ Góra z wejściem do <b>kopalni</b> – stuknij, żeby zejść. Kilofem wykopiesz też kamień (+5 💰 +1 🪨).';
   el.innerHTML = s; el.classList.remove('hid'); clearTimeout(infoT); if (tap) infoT = setTimeout(() => el.classList.add('hid'), 4000);
 }
 addEventListener('keydown', e => {
@@ -3758,7 +3790,7 @@ function stukPokoj(sx, sy) {
   const reset = () => { aktywny = null; stick.style.transform = 'translate(-50%, -50%)'; RUCH.jx = 0; RUCH.jy = 0; };
   zone.addEventListener('pointerdown', e => { aktywny = e.pointerId; const r = zone.getBoundingClientRect(); cx = r.left + r.width / 2; cy = r.top + r.height / 2; try { zone.setPointerCapture(e.pointerId); } catch (er) {} ruch(e.clientX, e.clientY); e.preventDefault(); e.stopPropagation(); });
   zone.addEventListener('pointermove', e => { if (e.pointerId === aktywny) { ruch(e.clientX, e.clientY); e.preventDefault(); } });
-  zone.addEventListener('pointerup', e => { if (e.pointerId === aktywny) reset(); }); zone.addEventListener('pointercancel', reset);
+  const koniec = e => { if (e.pointerId === aktywny) reset(); }; zone.addEventListener('pointerup', koniec); zone.addEventListener('pointercancel', koniec); zone.addEventListener('lostpointercapture', koniec);
 })();
 
 // ===================== §KLIENT – przygoda: zdrowie, magazyn, rzemiosło, pokoje w domu, kopalnia (sterowanie i okna) =====================
@@ -3889,7 +3921,7 @@ addEventListener('keydown', e => { if (!K.gotowe || !K.zs || e.target.tagName ==
 // ---------- pasek zdrowia, przyciski ----------
 (function () {
   const d = document.createElement('div'); d.id = 'zHud'; d.className = 'hid';
-  d.innerHTML = '<div id="zNazwa"></div><div id="zHp"><i></i><span></span></div><div id="zJedz"></div><button id="zJedzB" title="Jedzenie">🍖</button><button id="zAtak" title="Cios (spacja)">⚔️</button><button id="zAkcja" class="btn g hid"></button>';
+  d.innerHTML = '<div id="zNazwa"></div><div id="zHp"><i></i><span></span></div><div id="zJedz"></div><button id="zJedzB" title="Ekwipunek">🎒</button><button id="zAtak" title="Cios (spacja)">⚔️</button><button id="zAkcja" class="btn g hid"></button>';
   document.body.appendChild(d);
   for (const [id, tx] of [['bKop', '⛏️ Kopalnia'], ['bStan', '']]) { const b = document.createElement('button'); b.id = id; b.className = 'btn g pbtn hid'; b.textContent = tx; document.body.appendChild(b); }
   let trzyma = 0; const pusc = () => { clearInterval(trzyma); trzyma = 0; };
@@ -3933,7 +3965,7 @@ function panelMagazyn() {
   const m = K.meta, J = K.ja; if (!m || !m.mag) return; const M = m.mag, PL = J.pl || {}, E = J.ekw || {}, wDomu = !!K.wnetrze, sel = K.ekwSel || [], B = RZ[E.bron], U = RZ[E.ubr];
   const sl = (skad, k, n, pod, ik) => '<div class="sl' + (sel[0] === skad && sel[1] === k && k ? ' on' : '') + (k ? '' : ' pus') + '" data-s="' + skad + '" data-k="' + (k || '') + '">' + (k ? (ik || rzNazwa(k).e) + (n > 1 ? '<b>' + n + '</b>' : '') : '') + (pod ? '<small>' + pod + '</small>' : '') + '</div>';
   const kil = M.kilof_z ? 'kilof_z' : M.kilof_m ? 'kilof_m' : M.kilof_k ? 'kilof_k' : '', pk = Object.keys(PL).filter(k => PL[k] > 0), sk = Object.keys(M).filter(k => M[k] > 0 && (MAT[k] || RZ[k]));
-  let h = '<h2>🎒 Ekwipunek <button class="x">✕</button></h2><div class="slots e">' + sl('e', E.bron ? 'bron' : '', 1, 'broń', B && B.e) + sl('e', E.ubr ? 'ubr' : '', 1, 'strój', U && U.e) + sl('n', kil, 1, 'kilof') + '<div class="slinfo"><b>❤️ ' + J.hp + ' / ' + J.hpM + '</b><br>obrażenia ' + (B ? B.dmg : 2) + ' · pancerz ' + (U ? Math.round(U.pan * 100) : 0) + '%<br>' + ((J.jedz || []).map(([id, s]) => RZ[id].e + ' ' + Math.max(1, Math.round(s / 60)) + '′').join(' ') || 'nic nie jadłeś') + (J.sen ? ' 🛏️' : '') + '</div></div>';
+  let h = '<h2>🎒 Ekwipunek <button class="x">✕</button></h2><div class="slots e">' + sl('e', E.bron ? 'bron' : '', 1, 'broń', B && B.e) + sl('e', E.ubr ? 'ubr' : '', 1, 'strój', U && U.e) + sl('n', kil, 1, 'kilof') + sl('n', M.siekiera ? 'siekiera' : '', 1, 'siekiera') + '<div class="slinfo"><b>❤️ ' + J.hp + ' / ' + J.hpM + '</b><br>obrażenia ' + (B ? B.dmg : 2) + ' · pancerz ' + (U ? Math.round(U.pan * 100) : 0) + '%<br>' + ((J.jedz || []).map(([id, s]) => RZ[id].e + ' ' + Math.max(1, Math.round(s / 60)) + '′').join(' ') || 'nic nie jadłeś') + (J.sen ? ' 🛏️' : '') + '</div></div>';
   h += '<div class="small" style="margin:8px 0 3px"><b>Plecak</b> – tylko Twój (' + pk.length + '/' + PLECAK_MAX + ')</div><div class="slots">' + pk.map(k => sl('p', k, PL[k])).join('') + Array.from({ length: Math.max(0, PLECAK_MAX - pk.length) }, () => sl('p', '', 0)).join('') + '</div>';
   h += '<div class="small" style="margin:10px 0 3px"><b>🧰 Skrzynia w domu</b> – wspólna: z niej biorą kuźnia, kozioł, kuchnia i stocznia, przez nią wymieniacie się rzeczami' + (wDomu ? '' : ' <span style="color:#ff9d8a">(wkładasz i bierzesz w domu)</span>') + '</div><div class="slots' + (wDomu ? '' : ' dim') + '">' + (sk.map(k => sl('s', k, M[k])).join('') || sl('s', '', 0)) + '</div>';
   // co można zrobić z zaznaczoną rzeczą
@@ -3976,7 +4008,7 @@ function panelRzemioslo(st) {
 }
 function panelKopalnia(tx, ty) {
   const m = K.meta; if (!m || !m.kop) return; if (tx !== undefined) K.goraTap = [tx, ty]; const max = m.kop.max || 1, B = new Set(m.kop.boss);
-  let h = '<h2>⛏️ Kopalnia <button class="x">✕</button></h2><div class="small">Pod górą jest wielki labirynt – <b>za każdym zejściem inny</b>. Mapy nie ma: rysujecie ją sami (🗺️) i zostawiacie znaki (🔦), służą jednej wyprawie. <b>Żył nie ruszysz gołą ręką</b>: kamienny kilof (kominek) bierze miedź i skałę, miedziany – żelazo, żelazny – srebro i diamenty. Grzybostwory biją mocno, muchomory plują zarodnikami (odskocz z zielonego kręgu), a z ciemności co jakiś czas wyłażą nowe – weź miecz i jedzenie. Twój kilof: ' + (m.mag.kilof_z ? 'żelazny' : m.mag.kilof_m ? 'miedziany' : m.mag.kilof_k ? 'kamienny' : '<b style="color:#ff9d8a">brak</b>') + '. Urobek niesiesz w plecaku: do magazynu trafia po wyjściu drabiną, a kto zemdleje, traci połowę. Można iść całą drużyną (do 6 osób).</div>';
+  let h = '<h2>⛏️ Kopalnia <button class="x">✕</button></h2><div class="small">Pod górą jest wielki labirynt – <b>za każdym zejściem inny</b>. Mapy nie ma: rysujecie ją sami (🗺️) i zostawiacie znaki (🔦), służą jednej wyprawie. <b>Żył nie ruszysz gołą ręką</b>: kamienny kilof (Sklep → Narzędzia) bierze miedź i skałę, miedziany – żelazo, żelazny – srebro i diamenty. Grzybostwory biją mocno, muchomory plują zarodnikami (odskocz z zielonego kręgu), a z ciemności co jakiś czas wyłażą nowe – weź miecz i jedzenie. Twój kilof: ' + (m.mag.kilof_z ? 'żelazny' : m.mag.kilof_m ? 'miedziany' : m.mag.kilof_k ? 'kamienny' : '<b style="color:#ff9d8a">brak</b>') + '. Urobek niesiesz w plecaku: do magazynu trafia po wyjściu drabiną, a kto zemdleje, traci połowę. Można iść całą drużyną (do 6 osób).</div>';
   for (let l = 1; l <= KOP_MAX; l++) { const T = KOP[l], ok = l <= max; h += '<div class="ord"' + (ok ? '' : ' style="opacity:.5"') + '><span class="ic">' + (B.has(l) ? '👑' : ok ? '🕳️' : '🔒') + '</span><div style="flex:1"><b>Poziom ' + l + '</b> – boss: ' + T.boss + (B.has(l) ? ' ✅' : '') + '<br><span class="small">' + Object.keys(T.wez).filter(k => WEZ[k].d).map(k => WEZ[k].e).join(' ') + ' · ' + Object.keys(T.potw).map(k => POTW[k].n).join(', ') + '</span></div>' + (ok ? '<div style="text-align:center"><button class="btn g" data-l="' + l + '">Zejdź</button><br><button class="btn w" data-mapa="' + l + '" style="padding:3px 9px;font-size:12px">🗺️ mapa</button></div>' : '<span class="small">po bossie ' + (l - 1) + '</span>') + '</div>'; }
   h += '<div class="row"><button class="btn w" id="kKop">⛏️ Kop kamień w górze (+5 💰 +1 🪨)</button></div>';
   otworz(h, 'kop'); $('panel').querySelectorAll('[data-l]').forEach(b => b.onclick = () => { zamknij(); zejdzDoKopalni(+b.dataset.l); }); $('panel').querySelectorAll('[data-mapa]').forEach(b => b.onclick = () => panelPergamin('k' + b.dataset.mapa));
@@ -3988,7 +4020,7 @@ function domHtml() {   // urządzenia do domu – kupujesz, pojawia się w środ
   return '<div class="small" style="margin:10px 0 2px"><b>Urządzenia w domu</b> – stają w środku, a Ty przestawiasz je, gdzie chcesz (w domu przytrzymaj urządzenie palcem → „Przestaw”).</div>' +
     '<div class="ord"><span class="ic">🧰</span><div style="flex:1"><b>Skrzynia i kominek</b><br><span class="small">są od początku: wspólny skład, chleb i pieczona ryba</span></div><b>✅</b></div>' +
     Object.entries(URZ).filter(e => e[1].k).map(([id, U]) => '<div class="ord"><span class="ic">' + STAN[id].e + '</span><div style="flex:1"><b>' + STAN[id].n + '</b><br><span class="small">' + U.opis + ' · od poziomu ' + U.L + '</span></div>' + (mam(id) ? '<b>✅ jest</b>' : '<button class="btn g" data-urz="' + id + '" style="line-height:1.25">' + fmt(U.k) + ' 💰<br>' + U.kok + ' 🎀</button>') + '</div>').join('') +
-    '<div class="small" style="margin-top:6px">Na dworze (Sklep → Budynki): 🪚 <b>kozioł stolarski</b> – drewniany miecz i kamienny kilof; ⚒️ <b>kuźnia z piecem</b> – wytop rud, miecze, kilofy, pancerz.</div>';
+    '<div class="small" style="margin-top:6px">Na dworze (Sklep → Budynki): 🪚 <b>kozioł stolarski</b> – drewniany miecz; siekiera i kamienny kilof są w Sklepie (Narzędzia); ⚒️ <b>kuźnia z piecem</b> – wytop rud, miecze, kilofy, pancerz.</div>';
 }
 function domPodepnij() { $('panel').querySelectorAll('[data-urz]').forEach(b => b.onclick = () => { const U = URZ[b.dataset.urz], m = K.meta; if (m.lv < U.L) { toast('Od poziomu ' + U.L); return; } if (m.money < U.k || m.kok < U.kok) { toast('Brakuje: ' + fmt(U.k) + ' 💰, ' + U.kok + ' 🎀'); return; } wyslij({ t: 'urz', a: 'kup', id: b.dataset.urz }); }); }
 function panelWyprawy() {
