@@ -217,7 +217,7 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 </script>
 <script>
 // ===================== §DANE =====================
-const WERSJA = 'F7.5';
+const WERSJA = 'F7.6';
 const N = 56, CH = 8, NCH = N / CH;            // mapa 56×56, działki 8×8 (7×7 działek; od 21.12.2026 dodatkowy pierścień)
 const STARE_N = 40, PRZES = 8;                  // stare zapisy 40×40 przesuwamy o 8 pól
 const SEZ = ['Wiosna', 'Lato', 'Jesień', 'Zima'], SEZ_IC = ['🌱', '☀️', '🍂', '❄️'];
@@ -813,7 +813,8 @@ class Serwer {
     if (raw) { try { this.W = JSON.parse(raw); this.po_wczytaniu(); ok = true; } catch (e) { console.warn('zły zapis', e); } }
     if (!ok) this.nowy(Date.now() % 100000);
     this.przelicz();
-    setInterval(() => this.tick(0.05), 50);
+    { let ost = performance.now(), dlug = 0;   // takt gry co 50 ms prawdziwego czasu: spóźniony budzik nadrabiamy (najwyżej 4 takty naraz), żeby gra nie zwalniała, gdy komputer jest zajęty
+      setInterval(() => { const n = performance.now(); dlug += n - ost; ost = n; let k = 0; while (dlug >= 50 && k < 4) { this.tick(0.05); dlug -= 50; k++; } if (dlug > 250) dlug = 0; }, 16); }
     setInterval(() => this.sim(1), 1000);
     setInterval(() => this.zapisz(false), 20000);
     window.addEventListener('beforeunload', () => this.zapisz(true));
@@ -1152,7 +1153,7 @@ class Serwer {
     return null;
   }
   tick(dt) {
-    const now = Date.now(); this.fx = this.fx || [];
+    const now = Date.now(); this.fx = this.fx || []; this.taktN = (this.taktN | 0) + 1;   // numer taktu (co 50 ms gry) – klient układa po nim płynny ruch
     for (const p of [...this.gr.values()]) {
       if (now - p.seen > 30000) { this.wyjdz(p); continue; }
       if (p.in || p.z) continue;
@@ -1181,10 +1182,10 @@ class Serwer {
     // wysyłka
     if (this.dirty.size || this.fx.length) { const c = []; for (const i of this.dirty) c.push([i, this.W.g[i], this.W.o[i]]); this.dirty.clear(); this.doWsz({ t: 'T', c, fx: this.fx }); this.fx = []; }
     if (this.metaDirty && now - (this._mAt || 0) > 250) { this.metaDirty = false; this._mAt = now; this.doWsz({ t: 'M', m: this.meta() }); }
-    if (now - (this._pAt || 0) >= 110) {
+    if ((this.taktN & 1) === 0) {   // pozycje co drugi takt = równo co 100 ms
       this._pAt = now;
       const P = [...this.gr.values()].map(p => [p.id, Math.round(p.x * 100), Math.round(p.y * 100), p.act ? NARZ.findIndex(n => n[0] === p.act.a[0]) + 1 : 0, Math.round(p.dir * 100), p.q.length + (p.path.length ? 1 : 0), p.act ? ix(p.act.a[1], p.act.a[2]) : -1, p.in ? 1 : 0, p.siad, p.z || 0, Math.ceil(p.hp), this.hpM(p), p.at | 0]);
-      const NP = this.npc.map(n => [n.id, Math.round(n.x * 100), Math.round(n.y * 100), n.st, n.kol]); const s = JSON.stringify([P, NP]); if (s !== this.lastPos || now - (this._pFull || 0) > 3000) { this.lastPos = s; this._pFull = now; this.doWsz({ t: 'P', p: P, n: NP }); }
+      const NP = this.npc.map(n => [n.id, Math.round(n.x * 100), Math.round(n.y * 100), n.st, n.kol]); const s = JSON.stringify([P, NP]); if (s !== this.lastPos || now - (this._pFull || 0) > 3000) { this.lastPos = s; this._pFull = now; this.doWsz({ t: 'P', k: this.taktN, p: P, n: NP }); }
     }
   }
   info(p, s) { const now = Date.now(); if (p.lastInfo === s && now - p.liAt < 2500) return; p.lastInfo = s; p.liAt = now; try { p.conn.send({ t: 'info', s }); } catch (e) {} }
@@ -1598,7 +1599,7 @@ Object.assign(Serwer.prototype, {
       for (const p of poklad) { p.x = R.x; p.y = R.y; }
       this.wrogowieTick(R, S, dt, now, poklad.length); this.beczkiTick(R, S, now, poklad.length);
       for (let k = R.kule.length - 1; k >= 0; k--) { const b = R.kule[k]; if (now < b.t) continue; R.kule.splice(k, 1); for (const e of [...R.wr]) if (Math.hypot(e.x - b.x, e.y - b.y) < 5.5) this.wrogCios(R, e, 26); }
-      if (now - R.wysl >= 110) { R.wysl = now; const msg = { t: 'S', s: [...this.rejsy.values()].map(r => this.statekStan(r)), w: R.wr.map(e => [e.id, e.typ, Math.round(e.x * 10), Math.round(e.y * 10), Math.round(e.hp), Math.round(e.kat * 100)]), b: (R.bk || []).map(q => [q.id, Math.round(q.x * 10), Math.round(q.y * 10)]), e: R.ev }; R.ev = []; for (const p of poklad) { try { p.conn.send(msg); } catch (e) {} } }
+      if ((this.taktN & 1) === 0) { R.wysl = now; const msg = { t: 'S', k: this.taktN, s: [...this.rejsy.values()].map(r => this.statekStan(r)), w: R.wr.map(e => [e.id, e.typ, Math.round(e.x * 10), Math.round(e.y * 10), Math.round(e.hp), Math.round(e.kat * 100)]), b: (R.bk || []).map(q => [q.id, Math.round(q.x * 10), Math.round(q.y * 10)]), e: R.ev }; R.ev = []; for (const p of poklad) { try { p.conn.send(msg); } catch (e) {} } }
       if (R.hp <= 0) this.koniecRejsu(R, 'wrak');
     }
   },
@@ -2332,7 +2333,8 @@ function klatka() {
   const t = now / 1000; if (K.pokaz) pokazKlatka(t); else mierzJakosc((now - (K._kl || now)) / 1000, now); K._kl = now;
   const se = sezonK(), wt = nowT();
   if (window.ruchKlatka) ruchKlatka(dt);
-  for (const p of K.pl.values()) { if (p.tx === undefined) continue; const dx = p.tx - p.x, dy = p.ty - p.y, d = Math.hypot(dx, dy); if (d > 4) { p.x = p.tx; p.y = p.ty; } else { const k = Math.min(1, dt * 10); p.x += dx * k; p.y += dy * k; } }
+  for (const p of K.pl.values()) { if (p.tx === undefined) continue; const wiek = p.vx || p.vy ? Math.min(0.22, Math.max(0, (now - (p.tOd || now)) / 1000)) : 0, dx = p.tx + (p.vx || 0) * wiek - p.x, dy = p.ty + (p.vy || 0) * wiek - p.y, d = Math.hypot(dx, dy);   // cel jedzie dalej z ostatnią prędkością, obraz go dogania – chód bez szarpania
+    if (d > 4) { p.x = p.tx; p.y = p.ty; } else { const k = 1 - Math.exp(-dt * 12); p.x += dx * k; p.y += dy * k; } }
   if (se !== gSe || (K.meta && K.meta.land !== gLand)) { if (se !== gSe) { GRD.material.map = TRAWA[se === 3 ? 1 : 0]; DROGA.material.map = DROGI[se === 3 ? 1 : 0]; UZ.uZima.value = se === 3 ? 1 : 0; budujBrzegi(se); }
     gSe = se; gLand = K.meta ? K.meta.land : ''; for (let i = 0; i < N * N; i++) malujPole(i, se); GPREV = K.g.slice(); odswiezMaske(); odswiezMokre(); przebudujPule(se); syncIndiv(se); K.ziemiaDo = null; poleDirty = false; }
   if (K.ziemiaDo || poleDirty) { if (poleDirty) odswiezMaske(); else { const zm = []; for (const i of K.ziemiaDo) if (GPREV && GPREV[i] !== K.g[i]) { zm.push(i); GPREV[i] = K.g[i]; } if (zm.length) odswiezMaske(zm); }
@@ -2615,6 +2617,7 @@ function zycie(dt, t, se, noc, poz) {
     ZYC.ptaT.count = q.n * 2; ZYC.ptaT.instanceMatrix.needsUpdate = true; ZYC.pta.count = j; ZYC.pta.instanceMatrix.needsUpdate = true; if (q.d > 80) { ZYC.ptaki = null; ZYC.pta.count = 0; ZYC.ptaT.count = 0; ZYC.ptakiAt = t + 25 + Math.random() * 45; } }
 }
 // --- jakość: na słabszym telefonie gra sama schodzi z rozdzielczością i cieniami, żeby chodziła płynnie
+if (LS.get('farma_grafika_w', '') !== 'F7.6') { LS.set('farma_grafika_w', 'F7.6'); LS.set('farma_grafika_p', '0'); }   // F7.5 miało za ciężką wodę i mogło samo obniżyć jakość – zaczynamy pomiar od nowa
 const JAK = { tryb: LS.get('farma_grafika', 'auto'), poz: clamp(+LS.get('farma_grafika_p', '0') || 0, 0, 3), n: 0, s: 0, start: performance.now() + 5000 };
 if (/[?&]q=max/.test(location.search)) JAK.tryb = 'max';
 function jakoscPoziom() { return JAK.tryb === 'max' ? 0 : JAK.tryb === 'szybka' ? 3 : JAK.poz; }
@@ -2679,8 +2682,8 @@ function budujStrefe(zs) {
     const m2 = siatka(D); m2.castShadow = false; sc.add(m2);
     zs.krata = siatka([BX(2.6, 0.16, 0.16, X, 0.55, Z, 0x7a4e25, 0, Math.PI / 4), BX(2.6, 0.16, 0.16, X, 0.55, Z, 0x7a4e25, 0, -Math.PI / 4)]); zs.krata.castShadow = false; sc.add(zs.krata);
   } else {   // wyspa: morze dookoła, łódź na plaży, maszt na flagę
-    zs.wodaMat = new THREE.ShaderMaterial({ vertexShader: WODA_VS, fragmentShader: WODA_FS, uniforms: { uT: { value: 0 }, uGl: { value: 0.15 }, uZima: { value: 0 }, uBrzeg: { value: 0 }, uW: { value: WYSPY.map(() => new THREE.Vector3(0, 0, 0)) } } });   // to samo morze co na rejsie
-    const morze = new THREE.Mesh(new THREE.PlaneGeometry(w * T3 + 300, h * T3 + 300), zs.wodaMat); morze.rotation.x = -Math.PI / 2; morze.position.set(w * T3 / 2, -0.28, h * T3 / 2); sc.add(morze);
+    zs.wodaMat = wodaMaterial(false); zs.wodaMat.uniforms.uGl.value = 0.15; zs.woda = wodaSiatka(Math.hypot(w, h) * T3 / 2 + 46, zs.wodaMat); zs.woda.position.set(w * T3 / 2, -0.28, h * T3 / 2); sc.add(zs.woda);   // to samo morze co na rejsie
+    const morze = new THREE.Mesh(new THREE.PlaneGeometry(w * T3 + 600, h * T3 + 600), new THREE.MeshBasicMaterial({ color: 0x1b62a8 })); morze.rotation.x = -Math.PI / 2; morze.position.set(w * T3 / 2, -0.34, h * T3 / 2); sc.add(morze);
     const plycizna = new THREE.Mesh(new THREE.PlaneGeometry(w * T3 * 1.02, h * T3 * 1.04), new THREE.MeshLambertMaterial({ color: 0x5fc0d8, transparent: true, opacity: 0.55 })); plycizna.rotation.x = -Math.PI / 2; plycizna.position.set(w * T3 / 2, -0.14, h * T3 / 2); sc.add(plycizna);
     const lodz = budujStatek('lodka'); lodz.g.position.set((we[0] - 1.6) * T3, -0.05, we[1] * T3); lodz.g.rotation.y = 0.5; sc.add(lodz.g);
     const ax = M.alt[0] * T3, az = M.alt[1] * T3, F = siatka([CY(0.09, 0.12, 5.2, ax, 2.6, az, 0x8a5a33, 6), CY(0.7, 0.9, 0.35, ax, 0.17, az, 0x8c857a, 10), SP(0.16, ax, 5.3, az, 0xffd24a)]); F.castShadow = false; sc.add(F);
@@ -2751,7 +2754,7 @@ function dodajPotwora(zs, id, typ, x, y, hp) { const P = POTW[typ]; if (!P || zs
 function stanPotwora(zs, s, odrazu) { const q = zs.potw.get(s[0]); if (!q) return; q.tx = s[1] / 20; q.ty = s[2] / 20; if (odrazu) { q.x = q.tx; q.y = q.ty; } q.hp = s[3]; if (s[4] === 2 && q.st !== 2) q.zamT = performance.now(); q.st = s[4]; }
 function usunStrefe() { const zs = K.zs; if (!zs) return; for (const c of RIGI.values()) if (c.rig.group.parent === zs.sc) zs.sc.remove(c.rig.group); zs.sc.traverse(o => { if (o.geometry && o.geometry.dispose && !o.isSprite) o.geometry.dispose(); }); K.zs = null; }
 function strefaKlatka(dt, t) {
-  if (K.zs && K.zs.wodaMat) K.zs.wodaMat.uniforms.uT.value = t;
+  if (K.zs && K.zs.woda) { const U = K.zs.wodaMat.uniforms; U.uT.value = t; U.uFaza.value = (t * 1.7) % 6.283185307; }
   const zs = K.zs, now = performance.now(), ja = K.pl.get(K.id);
   if (zs.lampa && ja && ja.x !== undefined) { zs.lampa.position.set(ja.x * T3, 2.9, ja.y * T3); zs.lampa.intensity = 1.2 + Math.sin(t * 9) * 0.04 + Math.sin(t * 23) * 0.03; }
   if (zs.krata) zs.krata.visible = !zs.bossOk;
@@ -2853,33 +2856,50 @@ function syncStatkiFarma() {
 }
 // ---------- scena morza ----------
 let MORZE_SC = null;
-// ---------- woda: fale liczone w shaderze, w kanciastym stylu gry (trójkątne „ścianki”, błyski słońca, piana na grzbietach i przy brzegach) ----------
-const WODA_VS = 'varying vec2 vW; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xz; gl_Position = projectionMatrix * viewMatrix * wp; }';
-const WODA_FS = `
-varying vec2 vW; uniform float uT; uniform float uGl; uniform float uZima; uniform float uBrzeg; uniform vec3 uW[6];
+// ---------- woda: prawdziwa siatka trójkątów. Fale, światło i kolory liczy procesor graficzny raz na wierzchołek (kilkanaście tysięcy na klatkę),
+// a nie raz na piksel (miliony) – wygląda tak samo kanciasto, a jest tania nawet na słabszym telefonie. W pikselach zostaje tylko piana przy brzegu. ----------
+const WOD_S = 3.0, WOD_H = WOD_S * 0.866025;
+const WODA_VS = `
+attribute vec2 pa; attribute vec2 pb; attribute vec2 fc;
+uniform float uT; uniform float uGl; uniform float uZima; uniform float uBrzeg; uniform vec2 uSiat; uniform vec3 uW[6];
+varying vec3 vCol; varying float vDno; varying float vWob;
 float hsh(vec2 p){ p = fract(p * vec2(0.1031, 0.1030)); p += dot(p, p.yx + 33.33); return fract((p.x + p.y) * p.x); }
 float szum(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f); return mix(mix(hsh(i), hsh(i + vec2(1.0, 0.0)), f.x), mix(hsh(i + vec2(0.0, 1.0)), hsh(i + vec2(1.0, 1.0)), f.x), f.y); }
 float fala(vec2 p){ float h = sin(dot(p, vec2(0.105, 0.052)) + uT * 0.95) * 0.52; h += sin(dot(p, vec2(-0.071, 0.142)) + uT * 1.2 + 1.7) * 0.34; h += sin(dot(p, vec2(0.21, -0.17)) + uT * 1.75 + 0.6) * 0.16; h += (szum(p * 0.11 + vec2(uT * 0.16, uT * 0.07)) - 0.5) * 0.8; return h; }
-vec2 doSwiata(vec2 v){ return vec2(v.x + v.y * 0.5, v.y * 0.866025) * 3.0; }
 void main(){
-  vec2 p = vW, q = vec2(p.x - p.y * 0.57735, p.y * 1.1547) / 3.0, c = floor(q), f = fract(q); bool gora = f.x + f.y > 1.0;   // siatka równobocznych trójkątów
-  vec2 a = gora ? c + vec2(1.0, 1.0) : c, b = gora ? c + vec2(0.0, 1.0) : c + vec2(1.0, 0.0), d = gora ? c + vec2(1.0, 0.0) : c + vec2(0.0, 1.0);
-  vec2 wa = doSwiata(a), wb = doSwiata(b), wd = doSwiata(d); float ha = fala(wa), hb = fala(wb), hd = fala(wd), hm = (ha + hb + hd) / 3.0;
-  vec3 n = normalize(cross(vec3(wd.x - wa.x, (hd - ha) * 1.7, wd.y - wa.y), vec3(wb.x - wa.x, (hb - ha) * 1.7, wb.y - wa.y))); if (n.y < 0.0) n = -n;
-  vec3 L = normalize(vec3(0.45, 0.8, 0.4)), V = normalize(vec3(0.0, 0.94, 0.35)), H = normalize(L + V);
+  vec2 o = vec2(modelMatrix[3][0], modelMatrix[3][2]), a = position.xz + o, b = pa + o, d = pb + o, id = fc + uSiat;   // siatka przesuwa się tylko o całe oczka, więc fale stoją w świecie
+  float ha = fala(a), hb = fala(b), hd = fala(d), hm = (ha + hb + hd) / 3.0;
+  vec3 n = normalize(cross(vec3(d.x - a.x, (hd - ha) * 1.7, d.y - a.y), vec3(b.x - a.x, (hb - ha) * 1.7, b.y - a.y))); if (n.y < 0.0) n = -n;
+  vec3 L = normalize(vec3(0.45, 0.8, 0.4)), H = normalize(L + normalize(vec3(0.0, 0.94, 0.35)));
   float dif = dot(n, L) - 0.8, spec = pow(clamp(dot(n, H), 0.0, 1.0), 70.0);
-  float brzeg = mix(1000.0, p.x + 9.0, uBrzeg), pl = smoothstep(46.0, 2.0, brzeg), dno = brzeg;
-  for (int k = 0; k < 6; k++) { if (uW[k].z > 0.5) { float dd = length(p - uW[k].xy) - uW[k].z; pl = max(pl, smoothstep(17.0, 1.0, dd)); dno = min(dno, dd); } }
-  float falaB = sin(dno * 0.95 - uT * 1.7 + szum(p * 0.3) * 4.0), pian = smoothstep(0.6, 0.95, falaB) * smoothstep(8.0, 0.5, dno) * 0.75 + smoothstep(1.1, 0.0, dno);
+  float brzeg = mix(1000.0, a.x + 9.0, uBrzeg), pl = smoothstep(46.0, 2.0, brzeg), dno = brzeg;
+  for (int k = 0; k < 6; k++) { if (uW[k].z > 0.5) { float dd = length(a - uW[k].xy) - uW[k].z; pl = max(pl, smoothstep(17.0, 1.0, dd)); dno = min(dno, dd); } }
   vec3 gleb = mix(vec3(0.060, 0.345, 0.660), vec3(0.030, 0.170, 0.430), uGl), jasn = mix(vec3(0.115, 0.480, 0.790), vec3(0.060, 0.300, 0.610), uGl), tur = vec3(0.22, 0.74, 0.78);
   vec3 col = mix(gleb, jasn, smoothstep(-0.8, 0.9, hm)); col = mix(col, tur, pl * 0.7);
   col *= 1.0 + dif * 1.6; col += vec3(0.10, 0.17, 0.19) * smoothstep(0.75, 1.15, hm) * (1.0 - pl * 0.5);
-  float grz = smoothstep(1.0, 1.22, hm + (szum(p * 0.8 + uT * 0.3) - 0.5) * 0.45); col = mix(col, vec3(0.90, 0.96, 1.0), grz * 0.7);
-  float bl = step(0.988, hsh(a * 1.3 + b * 2.7 + d * 0.9 + floor(uT * 2.5) * 0.37)); col += vec3(1.0, 0.98, 0.9) * (spec * 0.22 + bl * 0.06);
-  col = mix(col, vec3(0.96, 0.99, 1.0), clamp(pian, 0.0, 1.0));
+  float los = hsh(id), grz = smoothstep(1.05, 1.3, hm + (los - 0.5) * 0.6); col = mix(col, vec3(0.90, 0.96, 1.0), grz * 0.38);
+  float bl = step(0.988, hsh(id * 1.7 + floor(uT * 2.5) * 0.37)); col += vec3(1.0, 0.98, 0.9) * (spec * 0.22 + bl * 0.06);
   col = mix(col, vec3(0.80, 0.90, 0.96) * (0.9 + dif * 0.4), uZima * 0.55);
-  gl_FragColor = vec4(col, 1.0);
+  vCol = col; vDno = min(dno, 40.0); vWob = sin(a.x * 0.31) * 1.3 + sin(a.y * 0.27) * 1.3;
+  gl_Position = projectionMatrix * viewMatrix * vec4(a.x, modelMatrix[3][1], a.y, 1.0);
 }`;
+const WODA_FS = `
+varying vec3 vCol; varying float vDno; varying float vWob; uniform float uFaza;
+void main(){
+  float fb = sin(vDno * 0.95 - uFaza + vWob), pian = smoothstep(0.6, 0.95, fb) * smoothstep(8.0, 0.5, vDno) * 0.75 + smoothstep(1.1, 0.0, vDno);
+  gl_FragColor = vec4(mix(vCol, vec3(0.96, 0.99, 1.0), clamp(pian, 0.0, 1.0)), 1.0);
+}`;
+function wodaMaterial(brzeg) { return new THREE.ShaderMaterial({ vertexShader: WODA_VS, fragmentShader: WODA_FS, side: THREE.DoubleSide, uniforms: { uT: { value: 0 }, uFaza: { value: 0 }, uGl: { value: 0 }, uZima: { value: 0 }, uBrzeg: { value: brzeg ? 1 : 0 }, uSiat: { value: new THREE.Vector2(0, 0) }, uW: { value: WYSPY.map(() => new THREE.Vector3(0, 0, 0)) } } }); }
+function wodaSiatka(R, mat) {   // siatka trójkątów równobocznych o „promieniu” R wokół (0,0); co drugi wiersz przesunięty o pół oczka
+  const nx = Math.ceil(R / WOD_S) + 1, nz = Math.ceil(R / WOD_H / 2) * 2 + 2, ile = nx * 2 * nz * 2 * 2 * 3, pos = new Float32Array(ile * 3), pa = new Float32Array(ile * 2), pb = new Float32Array(ile * 2), fc = new Float32Array(ile * 2); let k = 0;
+  const P = (i, j) => [(i + (j & 1 ? 0.5 : 0)) * WOD_S, j * WOD_H], tr = (A, B, C, f0, f1) => { for (const [p, q, r] of [[A, B, C], [B, C, A], [C, A, B]]) { pos[k * 3] = p[0]; pos[k * 3 + 2] = p[1]; pa[k * 2] = q[0]; pa[k * 2 + 1] = q[1]; pb[k * 2] = r[0]; pb[k * 2 + 1] = r[1]; fc[k * 2] = f0; fc[k * 2 + 1] = f1; k++; } };
+  for (let j = -nz; j < nz; j++) for (let i = -nx; i < nx; i++) { const a = P(i, j), b = P(i + 1, j), c = P(i, j + 1), d = P(i + 1, j + 1); if (j & 1) { tr(a, b, d, i * 2, j); tr(a, d, c, i * 2 + 1, j); } else { tr(a, b, c, i * 2, j); tr(b, d, c, i * 2 + 1, j); } }
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(pos, 3)); g.setAttribute('pa', new THREE.BufferAttribute(pa, 2)); g.setAttribute('pb', new THREE.BufferAttribute(pb, 2)); g.setAttribute('fc', new THREE.BufferAttribute(fc, 2));
+  const m = new THREE.Mesh(g, mat); m.frustumCulled = false; m.userData.R = R; return m;
+}
+function wodaKlatka(m, t, x, z) {   // czas i przesunięcie siatki za statkiem – zawsze o całe oczko w poziomie i dwa wiersze w pionie
+  const U = m.material.uniforms, cx = Math.round(x / WOD_S), cz = Math.round(z / (2 * WOD_H)); U.uT.value = t; U.uFaza.value = (t * 1.7) % 6.283185307; U.uSiat.value.set(cx * 2, cz * 2); m.position.x = cx * WOD_S; m.position.z = cz * 2 * WOD_H;
+}
 const SLAD_VS = 'attribute float al; attribute float uu; varying vec2 vW; varying float vA; varying float vU; void main(){ vec4 wp = modelMatrix * vec4(position, 1.0); vW = wp.xz; vA = al; vU = uu; gl_Position = projectionMatrix * viewMatrix * wp; }';
 const SLAD_FS = `
 varying vec2 vW; varying float vA; varying float vU; uniform float uT;
@@ -2895,6 +2915,7 @@ function budujSlad(S) {   // kilwater: wstęga piany za rufą, rozszerza się i 
 }
 function sladKlatka(o, x, y, kat, v, szer, dl2, now) {   // o = ślad jednej jednostki; punkty co ~0.11 s, żyją 5.5 s
   const P = o.pts, rx = x - Math.cos(kat) * dl2, ry = y - Math.sin(kat) * dl2;
+  if (P.length && Math.hypot(rx - P[0][0], ry - P[0][1]) > 12) P.length = 0;   // skok (port, wyspa) – stary ślad znika, zamiast rozciągać się przez pół morza
   if (now - o.t > 110) { o.t = now; P.unshift([rx, ry, now, clamp(v / 4, 0, 1)]); if (P.length > SLAD_N) P.length = SLAD_N; }
   const pos = o.m.geometry.attributes.position.array, al = o.m.geometry.attributes.al.array;
   for (let k = 0; k < SLAD_N; k++) { const q = P[Math.min(k, P.length - 1)] || [rx, ry, now, 0], q2 = P[Math.min(k + 1, P.length - 1)] || q, wiek = clamp((now - q[2]) / 5500, 0, 1); let dx = q[0] - q2[0], dy = q[1] - q2[1]; const dl = Math.hypot(dx, dy); if (dl < 0.001 || k >= P.length - 1) { dx = Math.cos(kat); dy = Math.sin(kat); } else { dx /= dl; dy /= dl; }
@@ -2905,8 +2926,7 @@ function sladKlatka(o, x, y, kat, v, szer, dl2, now) {   // o = ślad jednej jed
 function morzeScena() {
   if (MORZE_SC) return MORZE_SC; const sc = new THREE.Scene(); sc.background = new THREE.Color(0x2b7fc2);
   sc.add(new THREE.HemisphereLight(0xEAF6FF, 0x2b6fa0, 0.72)); const sl = new THREE.DirectionalLight(0xFFF1DA, 0.7); sl.position.set(30, 80, 40); sc.add(sl);
-  const wodaMat = new THREE.ShaderMaterial({ vertexShader: WODA_VS, fragmentShader: WODA_FS, uniforms: { uT: { value: 0 }, uGl: { value: 0 }, uZima: { value: 0 }, uBrzeg: { value: 1 }, uW: { value: WYSPY.map(() => new THREE.Vector3(0, 0, 0)) } } });
-  const woda = new THREE.Mesh(new THREE.PlaneGeometry(1100, 1100), wodaMat); woda.rotation.x = -Math.PI / 2; woda.position.y = -0.3; sc.add(woda);
+  const wodaMat = wodaMaterial(true), woda = wodaSiatka(60, wodaMat); woda.position.y = -0.3; sc.add(woda);
   const sladMat = new THREE.ShaderMaterial({ vertexShader: SLAD_VS, fragmentShader: SLAD_FS, uniforms: { uT: wodaMat.uniforms.uT }, transparent: true, depthWrite: false, side: THREE.DoubleSide });
   // rodzinny brzeg: plaża, łąka, molo, latarnia morska
   const P = [BX(8, 0.6, 700, -14, -0.2, 0, 0xe6d29a), BX(160, 0.9, 700, -98, -0.1, 0, 0x6fae4a), BX(16, 0.3, 2.6, -4, 0.25, 0, 0xa87a48), CY(1.5, 2.1, 11, -16, 5.5, 14, 0xf4f0e4, 10), CY(1.7, 1.7, 1.6, -16, 11.6, 14, 0xc0392b, 10), CO(1.9, 1.8, -16, 13.3, 14, 0x8a2a1f, 10), BX(5, 3.2, 4.4, -20, 1.9, -8, 0x8B5A2B), BX(5.6, 0.5, 5, -20, 3.7, -8, 0x6B4423)];
@@ -2941,23 +2961,30 @@ function morzeMiejsce(pid) {   // gdzie na pokładzie stoi dany gracz
     const wolni = s.pokl.filter(id => !s.zal.includes(id)), j = wolni.indexOf(pid), q = s.o.pas[j % s.o.pas.length] || s.o.pas[0]; return { g: s.o.g, x: q[0] + (j >= s.o.pas.length ? 0.6 : 0), y: q[1], z: q[2], stan: 'pas' }; }
   return null;
 }
+// płynny ruch między wiadomościami serwera: cel jedzie dalej ze znaną prędkością (najwyżej ćwierć sekundy), a obraz łagodnie go dogania – bez szarpania co wiadomość
+function plynnie(o, dt, now, vx, vy, ost) {
+  const wiek = Math.min(0.3, Math.max(0, (now - (o.tOd || now)) / 1000)), dx = o.tx + vx * wiek - o.x, dy = o.ty + vy * wiek - o.y;
+  if (dx * dx + dy * dy > 400) { o.x = o.tx; o.y = o.ty; return; }   // skok (np. powrót do portu)
+  const k = 1 - Math.exp(-dt * (ost || 9)); o.x += dx * k; o.y += dy * k;
+}
 function morzeKlatka(dt, t) {
   const ms = K.ms, S = ms.S, now = performance.now(), moj = S.statki.get(ms.moj), znane = i => i === 0 || (K.meta.mapy || []).includes(i), zd = K.meta.wyspy || [];
   for (const s of S.statki.values()) { if (now - s.widz > 1500) { S.sc.remove(s.o.g); if (s.slad) { S.sc.remove(s.slad.m); s.slad.m.geometry.dispose(); } S.statki.delete(s.typ); continue; }
-    const k = Math.min(1, dt * 8); s.x += (s.tx - s.x) * k; s.y += (s.ty - s.y) * k; let d = s.tk - s.kat; d = Math.atan2(Math.sin(d), Math.cos(d)); s.kat += d * k;
+    plynnie(s, dt, now, Math.cos(s.tk) * (s.v || 0), Math.sin(s.tk) * (s.v || 0)); const k = 1 - Math.exp(-dt * 8); let d = s.tk - s.kat; d = Math.atan2(Math.sin(d), Math.cos(d)); s.kat += d * k;
     s.o.g.position.set(s.x, (s.typ === 'lodka' ? -0.1 : s.typ === 'sredni' ? -0.28 : -0.4) + Math.sin(t * 1.6 + s.x * 0.1) * 0.07, s.y); s.o.g.rotation.set(Math.sin(t * 1.3) * 0.025, -s.kat, Math.sin(t * 1.7 + 1) * 0.02);
     const zg = s.typ === 'lodka' ? 0 : 0.18 + 0.41 * s.zag; s.o.zagle.forEach(q => q.scale.y += (zg - q.scale.y) * Math.min(1, dt * 4));
     s.o.wiosla.forEach((w, j) => { w.rotation.y = s.v > 0.4 ? Math.sin(t * 5) * 0.5 * (j ? -1 : 1) : 0; w.rotation.x = s.v > 0.4 ? Math.cos(t * 5) * 0.12 * (j ? -1 : 1) : 0; });
     if (s.siec >= 0) { if (!s.siecM) { const P = []; for (let q = 0; q < 10; q++) { const a = q * 0.628; P.push(SP(0.3, -STATKI[s.typ].dl / 2 - 4 + Math.cos(a) * 3, 0.25, Math.sin(a) * 3, q % 2 ? 0xf2c14e : 0xe8402e)); } s.siecM = siatka(P); s.siecM.castShadow = false; s.o.g.add(s.siecM); } s.siecM.visible = true; } else if (s.siecM) s.siecM.visible = false; }
-  if (moj) { K.cam.x = moj.x / T3; K.cam.y = moj.y / T3; S.woda.position.set(moj.x, -0.3, moj.y); }
-  const U = S.wodaMat.uniforms; U.uT.value = t; U.uZima.value = sezonK() === 3 ? 1 : 0; WYSPY.forEach((w, i) => U.uW.value[i].set(w.x, w.y, znane(i) ? WYSPA_R + 2.2 : 0));
+  if (moj) { K.cam.x = moj.x / T3; K.cam.y = moj.y / T3; }
+  { const potrz = ms.widok * 1.16 + 6; if (Math.abs(S.woda.userData.R - potrz) > 3) { S.sc.remove(S.woda); S.woda.geometry.dispose(); S.woda = wodaSiatka(potrz, S.wodaMat); S.woda.position.y = -0.3; S.sc.add(S.woda); } wodaKlatka(S.woda, t, moj ? moj.x : 0, moj ? moj.y : 0); }   // siatka sięga tylko tam, gdzie widać morze (dalej jest mgła)
+  const U = S.wodaMat.uniforms; U.uZima.value = sezonK() === 3 ? 1 : 0; WYSPY.forEach((w, i) => U.uW.value[i].set(w.x, w.y, znane(i) ? WYSPA_R + 2.2 : 0));
   for (const s of S.statki.values()) { if (!s.slad) s.slad = budujSlad(S); const St = STATKI[s.typ]; sladKlatka(s.slad, s.x, s.y, s.kat, s.v || 0, St.dl * 0.16 + 0.5, St.dl * 0.32, now); }
   const R = ms.widok, mx = moj ? moj.x : 0, my = moj ? moj.y : 0;
   S.wyspy.forEach((w, i) => { const W2 = WYSPY[i]; w.g.visible = znane(i) && Math.hypot(W2.x - mx, W2.y - my) < R + WYSPA_R + 6; w.fl.visible = zd.includes(i); if (w.fl.visible) w.fl.rotation.y = Math.sin(t * 2.2) * 0.2; });
   for (const e of S.wrogowie.values()) { if (now - e.widz > 700 || e.um && now - e.um > 900) { S.sc.remove(e.g); if (e.g.userData.lab) S.sc.remove(e.g.userData.lab); if (e.slad) { S.sc.remove(e.slad.m); e.slad.m.geometry.dispose(); } S.wrogowie.delete(e.id); continue; }
     if (e.typ !== 'kraken') { if (!e.slad) e.slad = budujSlad(S); sladKlatka(e.slad, e.x, e.y, e.kat, e.um ? 0 : Math.hypot(e.tx - e.x, e.ty - e.y) * 8 + 2.2, e.typ === 'rekin' ? 0.55 : 1.9, e.typ === 'rekin' ? 2.6 : 3.5, now); }
     if (e.g.userData.ogon) e.g.userData.ogon.rotation.y = Math.sin(t * 7 + e.id) * 0.45; { const lb = e.g.userData.lab; if (lb) { if (!lb.parent) S.sc.add(lb); lb.visible = !e.um && Math.hypot(e.x - mx, e.y - my) < R + 4; lb.position.set(e.x, 2.5, e.y - e.g.userData.labDz); lb.material.opacity = e.pod ? 0.45 : 1; } }
-    const k = Math.min(1, dt * 8); e.x += (e.tx - e.x) * k; e.y += (e.ty - e.y) * k; let d = e.tk - e.kat; d = Math.atan2(Math.sin(d), Math.cos(d)); e.kat += d * k;
+    plynnie(e, dt, now, Math.cos(e.tk) * (e.ve || 0), Math.sin(e.tk) * (e.ve || 0)); const k = 1 - Math.exp(-dt * 8); let d = e.tk - e.kat; d = Math.atan2(Math.sin(d), Math.cos(d)); e.kat += d * k;
     e.g.visible = Math.hypot(e.x - mx, e.y - my) < R + 4; e.g.position.set(e.x, e.um ? -(now - e.um) / 300 : e.typ === 'pirat' ? -0.28 : 0, e.y); e.g.rotation.y = -e.kat;
     if (e.g.userData.macki) e.g.userData.macki.forEach((p, j) => { const ud = now - (e.mackaT || 0) < 500; p.rotation.z = Math.sin(t * 2 + j) * 0.25 + (ud ? -0.8 : 0); p.rotation.x = Math.cos(t * 1.7 + j * 2) * 0.25; });
     if (e.g.userData.zagle) e.g.userData.zagle.forEach(q => q.scale.y = 0.8); }
@@ -3016,6 +3043,8 @@ let BATCH = [];
 function akcja(tool, x, y, e) { if (!inMap(x, y)) return; const it = tool === 'siej' ? K.item.siej : tool === 'buduj' ? (K.item.buduj === 'plot' ? 'plot:' + (e === undefined ? (K.rot || 0) : e) : K.item.buduj) : ''; BATCH.push([tool, x, y, it]); if (tool !== 'idz') K.kol.set(ix(x, y), performance.now()); }
 setInterval(() => { if (BATCH.length) { wyslij({ t: 'a', q: BATCH }); BATCH = []; } }, 90);
 setInterval(() => { const n = performance.now(); for (const [i, t] of K.kol) if (n - t > 45000) K.kol.delete(i); }, 5000);
+// moment nadania wiadomości na zegarze tej przeglądarki, bez drgań sieci: serwer numeruje takty (co 50 ms), a my pamiętamy najmniejsze zauważone opóźnienie
+function czasSrv(k) { const tn = performance.now(), r = tn - k * 50; if (K.zOff === undefined || r < K.zOff || r - K.zOff > 2000) K.zOff = r; else K.zOff += 0.02; return Math.min(tn, k * 50 + K.zOff); }
 function obsluz(m) {
   K.lastMsg = performance.now(); if (obsluzPrzyg(m)) return;
   switch (m.t) {
@@ -3035,7 +3064,9 @@ function obsluz(m) {
     case 'M': ustawMeta(m.m); break;
     case 'P': for (const [id, x, y, act, dir, q, cel, wn, siad, z, hp, hpM, at] of m.p) { let p = K.pl.get(id); if (!p) continue; p.cel = cel === undefined ? -1 : cel; const byl = p.in, bylZ = p.z; p.in = wn | 0; p.siad = siad === undefined ? -1 : siad; p.hp = hp; p.hpM = hpM; p.at = at;
       if (id !== K.id || !K.zs) { p.z = z || ''; if (bylZ !== undefined && bylZ !== p.z && id !== K.id) p.x = undefined; }
-      if (byl !== undefined && byl !== p.in) { p.x = undefined; if (id === K.id) { K.recznie = 0; K.cel = null; } } if (!(id === K.id && performance.now() - (K.recznie || 0) < 700)) { p.tx = x / 100; p.ty = y / 100; } if (p.x === undefined) { p.x = p.tx; p.y = p.ty; } p.act = act; p.q = q; if (id === K.id && !q) K.kol.clear(); }
+      if (byl !== undefined && byl !== p.in) { p.x = undefined; if (id === K.id) { K.recznie = 0; K.cel = null; } } if (!(id === K.id && performance.now() - (K.recznie || 0) < 700)) { const nx = x / 100, ny = y / 100, tn = m.k === undefined ? performance.now() : czasSrv(m.k), ddx = p.tx === undefined ? 0 : nx - p.tx, ddy = p.ty === undefined ? 0 : ny - p.ty, dd = Math.hypot(ddx, ddy), dtm = (tn - (p.tOd || 0)) / 1000;
+        if (dd > 0.03 && dd < 2.5 && dtm > 0.03 && dtm < 0.6) { const v = q && !wn && !z ? SEK_RUCH : Math.min(SEK_RUCH * 1.15, dd / Math.max(0.09, dtm)); p.vx = ddx / dd * v; p.vy = ddy / dd * v; } else p.vx = p.vy = 0;   // prędkość do płynnego ruchu między wiadomościami
+        p.tx = nx; p.ty = ny; p.tOd = tn; } if (p.x === undefined) { p.x = p.tx; p.y = p.ty; p.vx = p.vy = 0; } p.act = act; p.q = q; if (id === K.id && !q) K.kol.clear(); }
       if (m.n) { const ids = new Set(); for (const [id, x, y, st, kol] of m.n) { ids.add(id); let n = K.npc.get(id); if (!n) { n = { id, kol }; K.npc.set(id, n); } n.tx = x / 100; n.ty = y / 100; n.st = st; } for (const id of [...K.npc.keys()]) if (!ids.has(id)) K.npc.delete(id); }
       break;
     case 'pl': ustawListe(m.l); break;
@@ -3394,10 +3425,11 @@ function ruchKlatka(dt) {
 function pokojRuch(dt, L, sx, sy, ja) {
   let dx = 0, dy = 0, sila = 1;
   if (L >= 0.15) { const nx = sx / L, ny = sy / L; dx = (nx + ny) / Math.SQRT2; dy = (ny - nx) / Math.SQRT2; sila = Math.min(1, L); K.cel = null; K.celQ = null; if (ja.siad >= 0) { ja.siad = -1; wyslij({ t: 'siad', s: -1 }); } }
-  else if (K.cel) { const ex = K.cel[0] - ja.x, ey = K.cel[1] - ja.y, d = Math.hypot(ex, ey);
-    if (d <= SEK_RUCH * 0.8 * dt + 0.03 && K.celQ && K.celQ.length) { K.cel = K.celQ.shift(); return; }
-    if (d <= SEK_RUCH * 0.8 * dt + 0.03) { const s = K.cel[2]; ja.x = ja.tx = K.cel[0]; ja.y = ja.ty = K.cel[1]; K.cel = null; K.recznie = performance.now(); RUCH.szedl = false; wyslij({ t: 'poz', x: +ja.x.toFixed(3), y: +ja.y.toFixed(3) }); if (s >= 0) { wyslij({ t: 'siad', s }); ja.siad = s; } return; }
-    dx = ex / d; dy = ey / d; }
+  else if (K.cel) { let ex = K.cel[0] - ja.x, ey = K.cel[1] - ja.y, d = Math.hypot(ex, ey);
+    while (d <= 0.06 && K.celQ && K.celQ.length) { K.cel = K.celQ.shift(); ex = K.cel[0] - ja.x; ey = K.cel[1] - ja.y; d = Math.hypot(ex, ey); }   // punkt pośredni: od razu dalej, bez przystanku
+    if (d <= SEK_RUCH * 0.8 * dt + 0.03 && !(K.celQ && K.celQ.length)) { const s = K.cel[2]; ja.x = ja.tx = K.cel[0]; ja.y = ja.ty = K.cel[1]; K.cel = null; K.recznie = performance.now(); RUCH.szedl = false; wyslij({ t: 'poz', x: +ja.x.toFixed(3), y: +ja.y.toFixed(3) }); if (s >= 0) { wyslij({ t: 'siad', s }); ja.siad = s; } return; }
+    dx = ex / d; dy = ey / d; if (K.celQ && K.celQ.length) sila = Math.min(1, d / (SEK_RUCH * 0.8 * dt));   // przed punktem pośrednim krok nie dłuższy niż do niego – nie przeskakuje rogu
+    }
   else { if (RUCH.szedl) { RUCH.szedl = false; wyslij({ t: 'poz', x: +ja.x.toFixed(3), y: +ja.y.toFixed(3) }); } return; }
   const v = SEK_RUCH * 0.8 * sila * dt, doSiad = K.cel && K.cel[2] >= 0; let x = ja.x, y = ja.y;
   const uw = !wPokoju(ja.x, ja.y), ok = (a, b) => wPokoju(a, b, uw || (doSiad && Math.hypot(a - K.cel[0], b - K.cel[1]) < 1.2));   // uw: wstaje z kanapy/krzesła
@@ -3446,18 +3478,23 @@ const pokojeKlucz = () => JSON.stringify(domK());
 function stacje() { return domK().urz.map((u, i) => ({ id: u[0], i, x: u[1], y: +(u[2] + URZ[u[0]].hh + 0.55).toFixed(2), ux: u[1], uy: u[2] })); }
 function urzPod(fx, fy) { for (const s of stacje()) { const U = URZ[s.id]; if (Math.abs(fx - s.ux) < U.hw + 0.35 && fy > s.uy - U.hh - 1.0 && fy < s.uy + U.hh + 0.4) return s; } return null; }
 // droga po domu: omija ścianki, meble i urządzenia (siatka co 0,3 pola), potem prostowanie
-function sciezkaDom(x0, y0, x1, y1) { return sciezkaDomR(x0, y0, x1, y1, 0.33) || sciezkaDomR(x0, y0, x1, y1, 0.22); }   // najpierw z zapasem od ścian i mebli, a jak się nie da – na styk
-function sciezkaDomR(x0, y0, x1, y1, rr) {
-  const P = planK(), S = 0.3, w = Math.ceil((P.maxX - P.minX) / S), h = Math.ceil((P.maxY - P.minY) / S), wolne = new Uint8Array(w * h), gx = i => P.minX + (i + 0.5) * S, gy = j => P.minY + (j + 0.5) * S;
-  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) wolne[j * w + i] = wPokoju(gx(i), gy(j), false, rr) ? 1 : 0;
-  const najbl = (x, y, r) => { let b = -1, bd = r; for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) if (wolne[j * w + i]) { const d = Math.hypot(gx(i) - x, gy(j) - y); if (d < bd) { bd = d; b = j * w + i; } } return b; };
+let DOM_SIATKA = null;   // wolne pola wnętrza (co 0.3): A = z zapasem od ścian i mebli, B = na styk; liczone raz na układ domu
+function domSiatka() { const kl = pokojeKlucz(); if (DOM_SIATKA && DOM_SIATKA.kl === kl) return DOM_SIATKA; const P = planK(), S = 0.3, w = Math.ceil((P.maxX - P.minX) / S), h = Math.ceil((P.maxY - P.minY) / S), A = new Uint8Array(w * h), B = new Uint8Array(w * h);
+  for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) { const x = P.minX + (i + 0.5) * S, y = P.minY + (j + 0.5) * S; B[j * w + i] = wPokoju(x, y) ? 1 : 0; A[j * w + i] = B[j * w + i] && wPokoju(x, y, false, 0.33) ? 1 : 0; }
+  return DOM_SIATKA = { kl, P, S, w, h, A, B }; }
+function sciezkaDom(x0, y0, x1, y1) { const G = domSiatka(); return sciezkaDomR(G, G.A, x0, y0, x1, y1) || sciezkaDomR(G, G.B, x0, y0, x1, y1); }   // najpierw z zapasem, a jak się nie da – na styk
+function sciezkaDomR(G, wolne, x0, y0, x1, y1) {
+  const { P, S, w, h } = G, gx = i => P.minX + (i + 0.5) * S, gy = j => P.minY + (j + 0.5) * S;
+  const najbl = (x, y, r) => { let b = -1, bd = r; const i0 = Math.floor((x - P.minX) / S), j0 = Math.floor((y - P.minY) / S), z = Math.ceil(r / S) + 1; for (let j = Math.max(0, j0 - z); j <= Math.min(h - 1, j0 + z); j++) for (let i = Math.max(0, i0 - z); i <= Math.min(w - 1, i0 + z); i++) if (wolne[j * w + i]) { const d = Math.hypot(gx(i) - x, gy(j) - y); if (d < bd) { bd = d; b = j * w + i; } } return b; };
   const a = najbl(x0, y0, 1.6), b = najbl(x1, y1, 1.6); if (a < 0 || b < 0) return null; if (a === b) return [];
   const skad = new Int32Array(w * h).fill(-1), Q = [a]; skad[a] = a;
   for (let q = 0; q < Q.length && skad[b] < 0; q++) { const c = Q[q], ci = c % w, cj = (c / w) | 0;
     for (const [di, dj] of SAS8) { const ni = ci + di, nj = cj + dj; if (ni < 0 || nj < 0 || ni >= w || nj >= h) continue; const n = nj * w + ni; if (!wolne[n] || skad[n] >= 0) continue; if (di && dj && (!wolne[cj * w + ni] || !wolne[nj * w + ci])) continue; skad[n] = c; Q.push(n); } }
-  if (skad[b] < 0) return null; const L = []; for (let c = b; c !== a; c = skad[c]) L.push([gx(c % w), gy((c / w) | 0)]); L.reverse(); L.unshift([gx(a % w), gy((a / w) | 0)]);
-  const widac = (ax, ay, bx, by) => { const d = Math.hypot(bx - ax, by - ay), n = Math.ceil(d / 0.1); for (let k = 1; k < n; k++) if (!wPokoju(ax + (bx - ax) * k / n, ay + (by - ay) * k / n, false, rr)) return false; return true; };
-  const W2 = []; let px = L[0][0], py = L[0][1], k = 1; W2.push(L[0]); while (k < L.length) { let m = k; for (let q = L.length - 1; q > k; q--) if (widac(px, py, L[q][0], L[q][1])) { m = q; break; } W2.push(L[m]); px = L[m][0]; py = L[m][1]; k = m + 1; }
+  if (skad[b] < 0) return null; const L = []; for (let c = b; c !== a; c = skad[c]) L.push([gx(c % w), gy((c / w) | 0)]); L.push([gx(a % w), gy((a / w) | 0)]); L.reverse();
+  // prostowanie: z każdego punktu idziemy prosto do najdalszego, do którego da się przejść bez zahaczania (zapas 0.25 – ciut więcej, niż wymaga sam chód)
+  const widac = (ax, ay, bx, by) => { const d = Math.hypot(bx - ax, by - ay), n = Math.ceil(d / 0.1); for (let k = 1; k <= n; k++) if (!wPokoju(ax + (bx - ax) * k / n, ay + (by - ay) * k / n, false, 0.25)) return false; return true; };
+  const W2 = []; let k = 0; if (!widac(x0, y0, L[0][0], L[0][1])) W2.push(L[0]); let px = W2.length ? L[0][0] : x0, py = W2.length ? L[0][1] : y0;
+  while (k < L.length - 1) { let m = k + 1; while (m + 1 < L.length && widac(px, py, L[m + 1][0], L[m + 1][1])) m++; W2.push(L[m]); px = L[m][0]; py = L[m][1]; k = m; }
   return W2;
 }
 function idzDom(x, y, s) { const ja = K.pl.get(K.id); if (!ja || ja.x === undefined) return; const D = sciezkaDom(ja.x, ja.y, x, y); K.celStoi = 0; if (D && D.length) { K.celQ = D.map(p => [p[0], p[1], -1]); K.celQ.push([x, y, s]); K.cel = K.celQ.shift(); } else { K.cel = [x, y, s]; K.celQ = null; } }
@@ -3681,11 +3718,11 @@ function wejdzMorze(typ) {
 }
 function wyjdzMorze(m) { K.ms = null; K.fx.length = 0; const ja = K.pl.get(K.id); if (ja) { ja.x = ja.tx = m.x; ja.y = ja.ty = m.y; ja.z = ''; } K.cam.x = m.x; K.cam.y = m.y; K.follow = true; K.recznie = 0; K.kol.clear(); pasek(); }
 function morzeStan(m) {
-  const ms = K.ms; if (!ms) return; const S = ms.S, now = performance.now();
+  const ms = K.ms; if (!ms) return; const S = ms.S, now = performance.now(), ts = m.k === undefined ? now : czasSrv(m.k);
   for (const [typ, x, y, kat, v, hp, zag, zal, siec, kotw, pokl] of m.s) { let s = S.statki.get(typ); if (!s) { s = { typ, o: budujStatek(typ), x: x / 10, y: y / 10, kat: kat / 100 }; S.sc.add(s.o.g); S.statki.set(typ, s); }
-    s.tx = x / 10; s.ty = y / 10; s.tk = kat / 100; s.v = v / 10; s.hp = hp; s.zag = zag; s.zal = zal; s.siec = siec; s.kotw = kotw; s.pokl = pokl; s.st = 1; s.widz = now; }
+    s.tx = x / 10; s.ty = y / 10; s.tk = kat / 100; s.v = v / 10; s.tOd = ts; s.hp = hp; s.zag = zag; s.zal = zal; s.siec = siec; s.kotw = kotw; s.pokl = pokl; s.st = 1; s.widz = now; }
   const moj = S.statki.get(ms.moj); if (moj) { const k = STATKI[ms.moj].st.findIndex((n, j) => moj.zal[j] === K.id); ms.stan = k >= 0 ? STATKI[ms.moj].st[k] : 'pas'; }
-  for (const [id, typ, x, y, hp, kat] of m.w) { let e = S.wrogowie.get(id); if (!e) { e = { id, typ, g: budujWroga(typ), x: x / 10, y: y / 10, kat: kat / 100, hpM: MORZE[typ].hp }; S.sc.add(e.g); S.wrogowie.set(id, e); } e.tx = x / 10; e.ty = y / 10; e.tk = kat / 100; e.hp = hp; e.widz = now; }
+  for (const [id, typ, x, y, hp, kat] of m.w) { let e = S.wrogowie.get(id); if (!e) { e = { id, typ, g: budujWroga(typ), x: x / 10, y: y / 10, kat: kat / 100, hpM: MORZE[typ].hp }; S.sc.add(e.g); S.wrogowie.set(id, e); } e.ve = e.tx !== undefined && Math.hypot(x / 10 - e.tx, y / 10 - e.ty) > 0.04 ? (MORZE[typ].v || 0) : 0; e.tx = x / 10; e.ty = y / 10; e.tk = kat / 100; e.tOd = ts; e.hp = hp; e.widz = now; }
   const wb = new Set(); for (const [id, x, y] of m.b || []) { wb.add(id); if (!S.beczki.has(id)) { const q = { id, g: budujBeczke(), x: x / 10, y: y / 10 }; S.sc.add(q.g); S.beczki.set(id, q); } }
   for (const q of [...S.beczki.values()]) if (!wb.has(q.id)) { S.sc.remove(q.g); S.beczki.delete(q.id); }
   for (const e of m.e) { const [co, a, b, c, d, f] = e;
