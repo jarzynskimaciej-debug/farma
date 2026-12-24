@@ -217,7 +217,7 @@ label{font-size:13px;font-weight:bold;color:#e9cf9a}
 </script>
 <script>
 // ===================== §DANE =====================
-const WERSJA = 'F7.6';
+const WERSJA = 'F7.7';
 const N = 56, CH = 8, NCH = N / CH;            // mapa 56×56, działki 8×8 (7×7 działek; od 21.12.2026 dodatkowy pierścień)
 const STARE_N = 40, PRZES = 8;                  // stare zapisy 40×40 przesuwamy o 8 pól
 const SEZ = ['Wiosna', 'Lato', 'Jesień', 'Zima'], SEZ_IC = ['🌱', '☀️', '🍂', '❄️'];
@@ -491,10 +491,12 @@ const WEZ = {
 // mat = materiały do stoczni, praca = uderzenia młotkiem (wspólnie), v = prędkość, zas = jak daleko od portu wypłynie,
 // st = stanowiska (ster, żagle, działa), zal = minimalna załoga, msc = ile osób się zmieści, siec = połów [od, do]
 const STATKI = {
-  lodka:  { n: 'Łódka',  e: '🛶', mat: { drewno: 30, lina: 3 },                                                  praca: 30,  hp: 40,  v: 5.4, zas: 620,  st: ['ster'],                              zal: 1, msc: 2, siec: [6, 10],  dl: 4 },
-  sredni: { n: 'Statek', e: '⛵', mat: { drewno: 140, lina: 14, plotno: 10, sztab_m: 12 },                        praca: 150, hp: 130, v: 6.8, zas: 1350,  st: ['ster', 'zagle', 'dzialo'],           zal: 2, msc: 4, siec: [14, 22], dl: 8 },
-  duzy:   { n: 'Galeon', e: '🚢', mat: { drewno: 420, lina: 40, plotno: 30, sztab_z: 40, sztab_m: 20, srebro: 8 }, praca: 500, hp: 320, v: 7.6, zas: 9999, st: ['ster', 'zagle', 'dzialo', 'dzialo2'], zal: 2, msc: 6, siec: [30, 45], dl: 12 }
+  lodka:  { n: 'Łódka',  e: '🛶', mat: { drewno: 30, lina: 3 },                                                  praca: 30,  hp: 40,  v: 5.4, zas: 620,  st: ['ster'],                              zal: 1, msc: 2, siec: [6, 10],  dl: 4,  skrz: 1, sch: 4 },
+  sredni: { n: 'Statek', e: '⛵', mat: { drewno: 140, lina: 14, plotno: 10, sztab_m: 12 },                        praca: 150, hp: 130, v: 6.8, zas: 1350,  st: ['ster', 'zagle', 'dzialo'],           zal: 2, msc: 4, siec: [14, 22], dl: 8,  skrz: 3, sch: 8 },
+  duzy:   { n: 'Galeon', e: '🚢', mat: { drewno: 420, lina: 40, plotno: 30, sztab_z: 40, sztab_m: 20, srebro: 8 }, praca: 500, hp: 320, v: 7.6, zas: 9999, st: ['ster', 'zagle', 'dzialo', 'dzialo2'], zal: 2, msc: 6, siec: [30, 45], dl: 12, skrz: 6, sch: 14 }
 };
+// ładownia: skrz = ile skrzyń ze skarbami wejdzie na pokład, sch = ile schowków na drobnicę (jeden rodzaj rzeczy = jeden schowek). Łup jest Wasz dopiero po zacumowaniu w porcie.
+const ladNazwa = k => k === 'kasa' ? { n: 'Monety', e: '💰' } : rzNazwa(k), ladOpis = z => Object.entries(z).map(([k, n]) => n + ' ' + ladNazwa(k).e).join(' ');
 const STAN_N = { ster: ['🎡', 'Ster'], zagle: ['⛵', 'Żagle'], dzialo: ['💥', 'Działo'], dzialo2: ['💥', 'Działo 2'], pas: ['🪑', 'Pokład'] };
 const ULEP = {
   luneta:  { n: 'Luneta',      e: '🔭', opis: 'widać o 60% dalej na morzu',                              mat: { sztab_m: 4 }, dia: 1 },
@@ -1513,6 +1515,18 @@ Object.assign(Serwer.prototype, {
       if (!ok) continue; for (let dy = 0; dy < 2; dy++) for (let dx = 0; dx < 3; dx++) { const j = ix(x + dx, y + dy); W.o[j] = dx || dy ? { k: 'x', a: ix(x, y) } : { k: 'b', id: 'stocznia', p: 0 }; if (W.g[j] === 1) W.g[j] = 0; } break; }
   },
   rejsyMeta() { const o = {}; if (this.rejsy) for (const R of this.rejsy.values()) o[R.typ] = this.zalogaR(R).map(p => p.id); return o; },
+  // ---------- ładownia: skrzynie ze skarbami i schowki; wszystko leży na statku, aż zacumuje w porcie – zatonie statek, przepada łup ----------
+  lad(typ) { const St = this.W.statki[typ]; if (!St) return null; if (!St.lad) St.lad = { sk: [], sch: {} }; return St.lad; },
+  ladSchowek(R, k, n) { const L = this.lad(R.typ); if (!L || n <= 0) return false; if (!L.sch[k] && Object.keys(L.sch).length >= STATKI[R.typ].sch) return false; L.sch[k] = (L.sch[k] || 0) + n; this.metaDirty = true; this.save_dirty = true; return true; },
+  ladSkrzynia(R, n, z) { const L = this.lad(R.typ); if (!L || L.sk.length >= STATKI[R.typ].skrz) return false; L.sk.push({ n, z }); this.metaDirty = true; this.save_dirty = true; return true; },
+  ladPelne(R, k) { const L = this.lad(R.typ); return !L || (!L.sch[k] && Object.keys(L.sch).length >= STATKI[R.typ].sch); },
+  ladWszystko(L) { const z = {}; for (const s of L.sk) for (const [k, n] of Object.entries(s.z)) z[k] = (z[k] || 0) + n; for (const [k, n] of Object.entries(L.sch)) z[k] = (z[k] || 0) + n; return z; },
+  ladRozladuj(R) {   // port: skrzynie otwarte, monety do kasy, ryby na stragan, reszta do skrzyni w domu
+    const L = this.lad(R.typ); if (!L || (!L.sk.length && !Object.keys(L.sch).length)) return; const z = this.ladWszystko(L), ile = L.sk.length; L.sk = []; L.sch = {};
+    for (const [k, n] of Object.entries(z)) { if (k === 'kasa') this.kasa(n); else if (/^ryba\d$/.test(k)) { for (let i = 0; i < n; i++) this.doStr(k); } else this.mag(k, n); }
+    this.dodajXp(ile * 25); this.doWsz({ t: 'info', s: '⚓ Rozładunek w porcie' + (ile ? ' – ' + ile + ' 🧰 ' + (ile === 1 ? 'skrzynia otwarta' : 'skrzynie otwarte') : '') + ': ' + ladOpis(z), big: 1 });
+  },
+  ladStrata(R) { const L = this.lad(R.typ); if (!L || (!L.sk.length && !Object.keys(L.sch).length)) return ''; const s = (L.sk.length ? L.sk.length + ' 🧰 ' : '') + ladOpis(this.ladWszystko(L)); L.sk = []; L.sch = {}; return s; },
   zalogaR(R) { const L = []; for (const p of this.gr.values()) if (p.rs === R.typ) L.push(p); return L; },
   stoczniaPoz() { const z = this.W.o.findIndex(o => o && o.k === 'b' && o.id === 'stocznia'); return z < 0 ? null : [z % N + 1.5, ((z / N) | 0) + 1]; },
   morzeWiad(p, m) {
@@ -1567,9 +1581,10 @@ Object.assign(Serwer.prototype, {
     const St = this.W.statki[R.typ], S = STATKI[R.typ], now = Date.now(); if (!St.ul.sieci) { this.info(p, 'Na pokładzie nie ma sieci – zbudujcie je w stoczni'); return; }
     if (!R.siec) { if (Math.hypot(R.x, R.y) < 60) { this.info(p, 'Za blisko portu – wypłyńcie dalej'); return; } R.siec = { do: now + (180 + Math.random() * 180) * 1000 }; R.ev.push(['siec', 1]); return; }
     if (now < R.siec.do) { this.info(p, 'Sieci jeszcze pracują: ' + czas((R.siec.do - now) / 1000)); return; }
-    const n = S.siec[0] + ((Math.random() * (S.siec[1] - S.siec[0] + 1)) | 0), ile = {}; for (let k = 0; k < n; k++) { let r = Math.random() * 0.98, f = 0; for (let q = 0; q < 4; q++) { if (r < RYBY[q][3]) { f = q; break; } r -= RYBY[q][3]; } ile[f] = (ile[f] || 0) + 1; this.doStr('ryba' + f); }
+    const n = S.siec[0] + ((Math.random() * (S.siec[1] - S.siec[0] + 1)) | 0), ile = {}; for (let k = 0; k < n; k++) { let r = Math.random() * 0.98, f = 0; for (let q = 0; q < 4; q++) { if (r < RYBY[q][3]) { f = q; break; } r -= RYBY[q][3]; } ile[f] = (ile[f] || 0) + 1; }
+    let zostalo = 0; for (const [f, c] of Object.entries(ile)) if (!this.ladSchowek(R, 'ryba' + f, c)) { zostalo += c; delete ile[f]; }
     R.siec = null; this.dodajXp(n * 2); let s = Object.entries(ile).map(([f, c]) => c + '× ' + RYBY[f][1]).join(' '); if (Math.random() < 0.3 && this.nowaWskazowka()) s += ' + 🍾 butelka z mapą skarbu!';
-    R.ev.push(['siec', 0]); this.doWsz({ t: 'info', s: '🕸️ Sieci wyciągnięte: ' + s + ' → 🧺 stragan', big: 1 });
+    R.ev.push(['siec', 0]); this.doWsz({ t: 'info', s: '🕸️ Sieci wyciągnięte: ' + (s || 'nic nie weszło') + ' → 🧰 ładownia' + (zostalo ? ' (' + zostalo + ' ryb nie zmieściło się w schowkach)' : '') + '. Na stragan trafią po zacumowaniu.', big: 1 });
   },
   nowaWskazowka() {   // mapa skarbu: miejsce na jednej ze znanych wysp
     const W = this.W, zn = WYSPY.map((_, i) => i).filter(i => (i === 0 || W.mapy[i]) && W.wsk.filter(s => s.i === i).length < 2); if (!zn.length || W.wsk.length >= 6) return null;
@@ -1578,12 +1593,12 @@ Object.assign(Serwer.prototype, {
   },
   koniecRejsu(R, powod) {
     const W = this.W, St = W.statki[R.typ]; if (St) St.hp = Math.max(0, Math.round(R.hp)); this.rejsy.delete(R.typ);
-    if (powod === 'port') { let n = W.mag.perla || 0; if (n) this.mag('perla', -n); for (const q of this.zalogaR(R)) if (q.plecak && q.plecak.perla) { n += q.plecak.perla; delete q.plecak.perla; q.jaD = 1; } if (n) { this.kasa(n * 150); this.doWsz({ t: 'info', s: '🦪 Kupcy w porcie biorą perły: ' + n + ' szt. → +' + n * 150 + ' 💰' }); } }
+    if (powod === 'port') { this.ladRozladuj(R); let n = W.mag.perla || 0; if (n) this.mag('perla', -n); for (const q of this.zalogaR(R)) if (q.plecak && q.plecak.perla) { n += q.plecak.perla; delete q.plecak.perla; q.jaD = 1; } if (n) { this.kasa(n * 150); this.doWsz({ t: 'info', s: '🦪 Kupcy w porcie biorą perły: ' + n + ' szt. → +' + n * 150 + ' 💰' }); } }
     for (const p of this.zalogaR(R)) { if (p.z !== 'm') continue; p.z = ''; p.rs = ''; if (powod === 'wrak') { p.x = 27.5; p.y = 28.5; } else { p.x = 52.6 + Math.random(); p.y = 27.5; } p.pozAt = Date.now(); try { p.conn.send({ t: 'MX', x: p.x, y: p.y }); } catch (e) {} }
-    if (powod === 'wrak') this.doWsz({ t: 'info', s: '🌊 ' + STATKI[R.typ].n + ' rozbity! Załogę wyłowili rybacy. Naprawicie go w stoczni.', big: 1 });
+    if (powod === 'wrak') { const strata = this.ladStrata(R); this.doWsz({ t: 'info', s: '🌊 Wrak: ' + STATKI[R.typ].n + '! Załogę wyłowili rybacy, naprawa w stoczni.' + (strata ? ' Łup poszedł na dno: ' + strata : ''), big: 1 }); }
     this.metaDirty = true; this.save_dirty = true;
   },
-  statekStan(r) { const S = STATKI[r.typ]; return [r.typ, Math.round(r.x * 10), Math.round(r.y * 10), Math.round(r.kat * 100), Math.round(r.v * 10), Math.round(r.hp), r.zag, S.st.map(k => r.zal[k] || 0), r.siec ? Math.max(0, Math.round((r.siec.do - Date.now()) / 1000)) : -1, r.kotw, this.zalogaR(r).filter(p => p.z === 'm').map(p => p.id)]; },
+  statekStan(r) { const S = STATKI[r.typ]; return [r.typ, Math.round(r.x * 10), Math.round(r.y * 10), Math.round(r.kat * 100), Math.round(r.v * 10), Math.round(r.hp), r.zag, S.st.map(k => r.zal[k] || 0), r.siec ? Math.max(0, Math.round((r.siec.do - Date.now()) / 1000)) : -1, r.kotw, this.zalogaR(r).filter(p => p.z === 'm').map(p => p.id), (L => [L.sk.length, Object.keys(L.sch).length])(this.lad(r.typ) || { sk: [], sch: {} })]; },
   morzeTick(dt, now) {
     for (const R of [...this.rejsy.values()]) {
       const S = STATKI[R.typ], poklad = this.zalogaR(R).filter(p => p.z === 'm'), lodka = R.typ === 'lodka'; let vCel = 0;
@@ -1626,21 +1641,20 @@ Object.assign(Serwer.prototype, {
     const dPort = Math.hypot(R.x, R.y); R.bk = R.bk || [];
     if (R.kotw < 0 && ludzi && dPort > 70 && R.bk.length < 3 && now > (R.bkAt || 0)) { const a = R.kat + (Math.random() - 0.5) * 1.7, d = 46 + Math.random() * 26; R.bk.push({ id: this.wid++, x: R.x + Math.cos(a) * d, y: R.y + Math.sin(a) * d }); R.bkAt = now + (14 + Math.random() * 20) * 1000; }
     for (const b of [...R.bk]) { const d = Math.hypot(b.x - R.x, b.y - R.y); if (d > 150) { R.bk.splice(R.bk.indexOf(b), 1); continue; }
-      if (d < S.dl / 2 + 2.4 && R.kotw < 0) { R.bk.splice(R.bk.indexOf(b), 1); const r = Math.random(); let s;
-        if (r < 0.45) { const n = 4 + ((Math.random() * 6) | 0); this.mag('drewno', n); s = '+' + n + ' 🪵'; }
-        else if (r < 0.65) { const n = 1 + ((Math.random() * 2) | 0); this.mag('lina', n); s = '+' + n + ' 🪢'; }
-        else if (r < 0.78) { this.mag('plotno', 1); s = '+1 🧵'; }
-        else if (r < 0.93) { const k = 30 + ((Math.random() * 70) | 0); this.kasa(k); s = '+' + k + ' 💰'; }
-        else if (this.nowaWskazowka()) s = '🍾 butelka z mapą skarbu!'; else { this.mag('perla', 1); s = '+1 🦪'; }
+      if (d < S.dl / 2 + 2.4 && R.kotw < 0) {
+        if (!b.co) { const r = Math.random(); b.co = r < 0.45 ? ['drewno', 4 + ((Math.random() * 6) | 0)] : r < 0.65 ? ['lina', 1 + ((Math.random() * 2) | 0)] : r < 0.78 ? ['plotno', 1] : r < 0.93 ? ['kasa', 30 + ((Math.random() * 70) | 0)] : ['mapa', 1]; }
+        let s; if (b.co[0] === 'mapa') { if (this.nowaWskazowka()) s = '🍾 butelka z mapą skarbu!'; else b.co = ['perla', 1]; }
+        if (!s) { if (!this.ladSchowek(R, b.co[0], b.co[1])) { if (now > (b.pelAt || 0)) { b.pelAt = now + 6000; for (const p of this.zalogaR(R)) if (p.z === 'm') this.info(p, '🧰 Schowki pełne – ' + ladNazwa(b.co[0]).e + ' zostaje na wodzie. Odwieźcie łup do portu.'); } continue; } s = '+' + b.co[1] + ' ' + ladNazwa(b.co[0]).e + ' → 🧰'; }
+        R.bk.splice(R.bk.indexOf(b), 1);
         R.ev.push(['bk', b.id, s]); } }
   },
   statekBol(R, dmg, kto) { R.hp -= dmg; R.ev.push(['bol', dmg, kto]); },
   wrogCios(R, e, dmg) {
     e.hp -= dmg; e.uc = Date.now() + 5000; R.ev.push(['traf', e.id, dmg]); if (e.typ === 'kraken') this.krakenHp = e.hp; if (e.hp > 0) return;
     R.wr.splice(R.wr.indexOf(e), 1); this.dodajXp(MORZE[e.typ].xp); let s = '';
-    if (e.typ === 'pirat') { const k = 120 + ((Math.random() * 180) | 0); this.kasa(k); this.mag('lina', 2); this.mag('plotno', 1); s = '+' + k + ' 💰 +2 🪢 +1 🧵'; if (Math.random() < 0.35 && this.nowaWskazowka()) s += ' +🍾 mapa skarbu'; }
-    else if (e.typ === 'kraken') { this.mag('dia', 5); this.mag('kok', 5); s = '+5 💎 +5 🎀'; this.doWsz({ t: 'info', s: '🐙 Kraken pokonany! +5 💎 +5 🎀 – droga na ostatnią wyspę wolna', big: 1 }); }
-    else { this.doStr('ryba2'); s = '+1 🐡'; }
+    if (e.typ === 'pirat') { const k = 120 + ((Math.random() * 180) | 0); if (this.ladSkrzynia(R, 'Łup piratów', { kasa: k, lina: 2, plotno: 1 })) s = '🧰 skrzynia piratów na pokładzie!'; else { this.ladSchowek(R, 'lina', 2); s = '🧰 brak miejsca – skrzynia piratów poszła na dno'; } if (Math.random() < 0.35 && this.nowaWskazowka()) s += ' +🍾 mapa skarbu'; }
+    else if (e.typ === 'kraken') { const naP = this.ladSkrzynia(R, 'Skarb Krakena', { dia: 5, kok: 5 }); if (!naP) { this.mag('dia', 5); this.mag('kok', 5); } s = naP ? '🧰 Skarb Krakena na pokładzie!' : '+5 💎 +5 🎀'; this.doWsz({ t: 'info', s: '🐙 Kraken pokonany! ' + (naP ? 'Jego skarb (5 💎 5 🎀) leży w ładowni – dowieźcie go do portu.' : '+5 💎 +5 🎀') + ' Droga na ostatnią wyspę wolna', big: 1 }); }
+    else { s = this.ladSchowek(R, 'ryba2', 1) ? '+1 🐡 → 🧰' : ''; }
     R.ev.push(['zat', e.id, s]);
   },
   // ---------- wyspy: powrót na statek, flaga, skarb ----------
@@ -1654,8 +1668,11 @@ Object.assign(Serwer.prototype, {
       W.wyspy[i] = 1; const L = Z.L; this.mag('kok', 5); this.mag('dia', 2); this.kasa(400 * L); this.dodajXp(100 * L); for (const q of [...Z.potw.values()]) { Z.potw.delete(q.id); Z.ev.push(['um', q.id, '']); } Z.ev.push(['flaga', 1]);
       this.doWsz({ t: 'info', s: '🚩 Wyspa zdobyta: ' + WYSPY[i].n + '! +5 🎀 +2 💎 +' + 400 * L + ' 💰 · co dzień przyśle daninę', big: 1 }); }
     else if (a === 'skarb') { const k = W.wsk.findIndex(s => s.i === i && Math.hypot(s.x - p.x, s.y - p.y) < 1.8); if (k < 0) { this.info(p, 'Tu nic nie ma – szukaj znaku ❌ na ziemi'); return; }
-      W.wsk.splice(k, 1); const L = Z.L, kasa = 300 * L + ((Math.random() * 300 * L) | 0), dia = 1 + ((Math.random() * 2) | 0); this.kasa(kasa); this.mag('dia', dia); this.mag('kok', 2); this.mag('srebro', 2 + L); Z.ev.push(['skarb', Math.round(p.x * 10), Math.round(p.y * 10)]);
-      this.doWsz({ t: 'info', s: '💰 ' + p.n + ' wykopuje skarb na wyspie ' + WYSPY[i].n + ': +' + kasa + ' 💰 +' + dia + ' 💎 +2 🎀', big: 1 }); }
+      const R = this.rejsy.get(p.rs), Ld = R && this.lad(R.typ);
+      if (Ld && Ld.sk.length >= STATKI[R.typ].skrz) { this.info(p, '🧰 Na pokładzie nie ma miejsca na kolejną skrzynię (' + STATKI[R.typ].n + ' mieści ' + STATKI[R.typ].skrz + '). Skarb zostaje w ziemi – odwieźcie łup do portu i wróćcie.'); return; }
+      W.wsk.splice(k, 1); const L = Z.L, kasa = 300 * L + ((Math.random() * 300 * L) | 0), dia = 1 + ((Math.random() * 2) | 0), z = { kasa, dia, kok: 2, srebro: 2 + L }; Z.ev.push(['skarb', Math.round(p.x * 10), Math.round(p.y * 10)]);
+      if (R && this.ladSkrzynia(R, 'Skarb z wyspy ' + WYSPY[i].n, z)) this.doWsz({ t: 'info', s: '💰 ' + p.n + ' wykopuje skarb na wyspie ' + WYSPY[i].n + '! 🧰 Skrzynia trafia na pokład (' + Ld.sk.length + '/' + STATKI[R.typ].skrz + ') – będzie Wasza, gdy dowieziecie ją do portu.', big: 1 });
+      else { this.kasa(kasa); this.mag('dia', dia); this.mag('kok', 2); this.mag('srebro', 2 + L); this.doWsz({ t: 'info', s: '💰 ' + p.n + ' wykopuje skarb na wyspie ' + WYSPY[i].n + ': ' + ladOpis(z), big: 1 }); } }
     this.metaDirty = true; this.save_dirty = true;
   },
   morzeSim(dt) {   // co sekundę: porządek w załogach, danina z wysp raz na dzień
@@ -2822,6 +2839,7 @@ function budujWybrzeze() {   // raz: ocean za wschodnią krawędzią mapy i molo
 }
 function oceanSezon(se) { if (OCEAN) OCEAN.material.color.setHex(se === 3 ? 0xbfdcee : 0x2a7fc0); }
 // statek: dziób w stronę +x; zwraca też miejsca dla załogi (x, y, z w układzie statku)
+function budujSkrzynke() { const m = siatka([BX(0.78, 0.42, 0.54, 0, 0.21, 0, 0x8a5a2b), BX(0.82, 0.18, 0.58, 0, 0.5, 0, 0x6b4423), BX(0.09, 0.62, 0.6, -0.25, 0.31, 0, 0xd9a520), BX(0.09, 0.62, 0.6, 0.25, 0.31, 0, 0xd9a520), BX(0.16, 0.18, 0.08, 0, 0.38, 0.29, 0xf2c14e)]); m.castShadow = false; return m; }
 function budujStatek(typ, ciemny) {
   const g = new THREE.Group(), P = [], dr = ciemny ? 0x3a2f2a : 0x7a4e25, dr2 = ciemny ? 0x2a2220 : 0x8a5a33, pok = ciemny ? 0x4a3f38 : 0xc9a06b, o = { g, zagle: [], wiosla: [], st: {}, pas: [] };
   const zagiel = (x, y, wys, szer) => { const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, wys, szer), new THREE.MeshLambertMaterial({ color: ciemny ? 0x2b2b30 : 0xf7f2e4 })); m.geometry.translate(0, -wys / 2, 0); m.position.set(x, y, 0); g.add(m); o.zagle.push(m); };
@@ -2829,14 +2847,14 @@ function budujStatek(typ, ciemny) {
     P.push(BX(3.0, 0.5, 1.5, -0.1, 0.22, 0, dr2)); P.push(BX(1.06, 0.5, 1.06, 1.4, 0.22, 0, dr2, 0, Math.PI / 4)); P.push(BX(2.8, 0.06, 1.2, -0.1, 0.42, 0, 0x6B4423)); P.push(BX(3.0, 0.12, 0.1, -0.1, 0.52, 0.72, dr)); P.push(BX(3.0, 0.12, 0.1, -0.1, 0.52, -0.72, dr));
     P.push(BX(0.3, 0.07, 1.3, -0.8, 0.5, 0, pok)); P.push(BX(0.3, 0.07, 1.3, 0.5, 0.5, 0, pok));
     for (const s of [-1, 1]) { const w = new THREE.Group(); w.position.set(0, 0.6, s * 0.74); const m = siatka([BX(0.07, 0.06, 1.7, 0, 0, s * 0.75, 0x9a6a3f), BX(0.3, 0.04, 0.5, 0, 0, s * 1.6, 0x9a6a3f)]); m.castShadow = false; w.add(m); g.add(w); o.wiosla.push(w); }
-    o.st.ster = [-0.8, 0.0, 0]; o.pas = [[0.5, 0.0, 0]];
+    o.st.ster = [-0.8, 0.0, 0]; o.pas = [[0.5, 0.0, 0]]; o.skrz = [[1.22, 0.45, 0]];
   } else if (typ === 'sredni') {
     P.push(BX(6.2, 1.2, 3.0, -0.2, 0.5, 0, dr)); P.push(BX(2.12, 1.2, 2.12, 2.9, 0.5, 0, dr, 0, Math.PI / 4)); P.push(BX(6.2, 0.1, 2.8, -0.2, 1.12, 0, pok)); P.push(BX(1.7, 0.6, 3.0, -2.45, 1.45, 0, dr2));
     P.push(BX(6.2, 0.3, 0.1, -0.2, 1.3, 1.45, 0x5D3A1A)); P.push(BX(6.2, 0.3, 0.1, -0.2, 1.3, -1.45, 0x5D3A1A)); P.push(CY(0.16, 0.2, 7, 0.4, 4.6, 0, 0x6b4a2a, 8)); P.push(BX(0.14, 0.14, 4.4, 0.4, 6.7, 0, 0x6b4a2a));
     P.push(CY(0.32, 0.32, 0.08, -2.3, 2.3, 0, 0x8a5a33, 10, 0)); P.push(BX(0.1, 0.6, 0.1, -2.3, 2.0, 0, 0x5D3A1A));
     const lufa = new THREE.CylinderGeometry(0.16, 0.2, 1.2, 8); lufa.rotateZ(-Math.PI / 2); lufa.translate(3.0, 1.42, 0); P.push([lufa, 0x2a2a2e]); P.push(BX(0.6, 0.25, 0.7, 2.6, 1.25, 0, 0x4E342E));
     P.push(BX(0.9, 0.5, 0.04, 0.9, 7.9, 0, ciemny ? 0x111111 : 0xc0392b));
-    zagiel(0.55, 6.6, 4.4, 4.0); o.st.ster = [-2.6, 1.0, 0]; o.st.zagle = [0.3, 0.42, 0.9]; o.st.dzialo = [2.0, 0.42, 0]; o.pas = [[-0.9, 0.42, -0.8]];
+    zagiel(0.55, 6.6, 4.4, 4.0); o.st.ster = [-2.6, 1.0, 0]; o.st.zagle = [0.3, 0.42, 0.9]; o.st.dzialo = [2.0, 0.42, 0]; o.pas = [[-0.9, 0.42, -0.8]]; o.skrz = [[1.15, 1.17, -0.95], [1.15, 1.17, 0.95], [-1.55, 1.17, 0.9]];
   } else {
     P.push(BX(9.4, 1.7, 4.2, -0.3, 0.7, 0, dr)); P.push(BX(2.97, 1.7, 2.97, 4.4, 0.7, 0, dr, 0, Math.PI / 4)); P.push(BX(9.4, 0.1, 4.0, -0.3, 1.57, 0, pok)); P.push(BX(2.8, 1.2, 4.2, -3.6, 2.2, 0, dr2)); P.push(BX(2.8, 0.1, 4.0, -3.6, 2.82, 0, pok)); P.push(BX(1.6, 0.6, 3.4, 3.6, 1.9, 0, dr2));
     P.push(BX(9.4, 0.35, 0.12, -0.3, 1.8, 2.05, 0x5D3A1A)); P.push(BX(9.4, 0.35, 0.12, -0.3, 1.8, -2.05, 0x5D3A1A)); P.push(BX(9.6, 0.25, 4.3, -0.3, 1.05, 0, 0xd9a520));
@@ -2844,9 +2862,11 @@ function budujStatek(typ, ciemny) {
     for (const s of [-1, 1]) { const lufa = new THREE.CylinderGeometry(0.18, 0.22, 1.3, 8); lufa.rotateX(s * Math.PI / 2); lufa.translate(2.0, 1.95, s * 2.2); P.push([lufa, 0x2a2a2e]); P.push(BX(0.7, 0.3, 0.7, 2.0, 1.75, s * 1.7, 0x4E342E)); }
     P.push(CY(0.36, 0.36, 0.08, -3.9, 3.55, 0, 0x8a5a33, 10)); P.push(BX(0.1, 0.7, 0.1, -3.9, 3.2, 0, 0x5D3A1A)); P.push(BX(1.2, 0.7, 0.04, 2.5, 11.2, 0, 0xc0392b));
     zagiel(2.05, 9.3, 5.0, 5.4); zagiel(-1.15, 9.3, 5.0, 5.4);
-    o.st.ster = [-3.9, 2.12, 0]; o.st.zagle = [0.3, 0.87, 0]; o.st.dzialo = [2.0, 0.87, -1.2]; o.st.dzialo2 = [2.0, 0.87, 1.2]; o.pas = [[-1.4, 0.87, -1.2], [-1.4, 0.87, 1.2]];
+    o.st.ster = [-3.9, 2.12, 0]; o.st.zagle = [0.3, 0.87, 0]; o.st.dzialo = [2.0, 0.87, -1.2]; o.st.dzialo2 = [2.0, 0.87, 1.2]; o.pas = [[-1.4, 0.87, -1.2], [-1.4, 0.87, 1.2]]; o.skrz = [[0.95, 1.62, -1.55], [0.95, 1.62, 1.55], [0.1, 1.62, -1.55], [0.1, 1.62, 1.55], [-0.75, 1.62, -1.55], [-0.75, 1.62, 1.55]];
   }
-  const m = siatka(P); m.receiveShadow = false; g.add(m); return o;
+  const m = siatka(P); m.receiveShadow = false; g.add(m);
+  o.skrzM = ciemny ? [] : (o.skrz || []).map(p => { const c = budujSkrzynke(); c.position.set(p[0], p[1], p[2]); c.visible = false; g.add(c); return c; });   // skrzynie ze skarbami widać na pokładzie
+  return o;
 }
 // statki zacumowane przy molo (te, których nie ma teraz na morzu)
 function syncStatkiFarma() {
@@ -2972,6 +2992,7 @@ function morzeKlatka(dt, t) {
   for (const s of S.statki.values()) { if (now - s.widz > 1500) { S.sc.remove(s.o.g); if (s.slad) { S.sc.remove(s.slad.m); s.slad.m.geometry.dispose(); } S.statki.delete(s.typ); continue; }
     plynnie(s, dt, now, Math.cos(s.tk) * (s.v || 0), Math.sin(s.tk) * (s.v || 0)); const k = 1 - Math.exp(-dt * 8); let d = s.tk - s.kat; d = Math.atan2(Math.sin(d), Math.cos(d)); s.kat += d * k;
     s.o.g.position.set(s.x, (s.typ === 'lodka' ? -0.1 : s.typ === 'sredni' ? -0.28 : -0.4) + Math.sin(t * 1.6 + s.x * 0.1) * 0.07, s.y); s.o.g.rotation.set(Math.sin(t * 1.3) * 0.025, -s.kat, Math.sin(t * 1.7 + 1) * 0.02);
+    if (s.o.skrzM.length) { const n = (s.lad || [0])[0]; for (let i = 0; i < s.o.skrzM.length; i++) s.o.skrzM[i].visible = i < n; }
     const zg = s.typ === 'lodka' ? 0 : 0.18 + 0.41 * s.zag; s.o.zagle.forEach(q => q.scale.y += (zg - q.scale.y) * Math.min(1, dt * 4));
     s.o.wiosla.forEach((w, j) => { w.rotation.y = s.v > 0.4 ? Math.sin(t * 5) * 0.5 * (j ? -1 : 1) : 0; w.rotation.x = s.v > 0.4 ? Math.cos(t * 5) * 0.12 * (j ? -1 : 1) : 0; });
     if (s.siec >= 0) { if (!s.siecM) { const P = []; for (let q = 0; q < 10; q++) { const a = q * 0.628; P.push(SP(0.3, -STATKI[s.typ].dl / 2 - 4 + Math.cos(a) * 3, 0.25, Math.sin(a) * 3, q % 2 ? 0xf2c14e : 0xe8402e)); } s.siecM = siatka(P); s.siecM.castShadow = false; s.o.g.add(s.siecM); } s.siecM.visible = true; } else if (s.siecM) s.siecM.visible = false; }
@@ -3607,7 +3628,7 @@ function hudZdrowie() {
   const p = $('pHp'); p.textContent = '❤️ ' + J.hp + (J.hpM > HP_BAZA || J.hp < J.hpM ? '/' + J.hpM : ''); p.style.borderColor = f < 0.35 ? '#ff6a55' : '';
 }
 function goraPrzyg() { const m = K.meta; if (!m || m.dia === undefined) return; $('pSkarb').textContent = '💎 ' + m.dia + ' 🎀 ' + m.kok; }
-function przygMeta() { goraPrzyg(); if ($('panel').classList.contains('hid')) return; if (K.panel === 'mag') panelMagazyn(); else if (K.panel === 'rzem') panelRzemioslo(K.rzSt); else if (K.panel === 'kop') panelKopalnia(); else if (K.panel === 'dom') panelDom(); else if (K.panel === 'stocz') panelStocznia(); else if (K.panel === 'molo') panelPrzystan(); }
+function przygMeta() { goraPrzyg(); if ($('panel').classList.contains('hid')) return; if (K.panel === 'lad') panelLadownia(); else if (K.panel === 'mag') panelMagazyn(); else if (K.panel === 'rzem') panelRzemioslo(K.rzSt); else if (K.panel === 'kop') panelKopalnia(); else if (K.panel === 'dom') panelDom(); else if (K.panel === 'stocz') panelStocznia(); else if (K.panel === 'molo') panelPrzystan(); }
 function stoczniaK() { const now = performance.now(); if (K._stz !== undefined && now - K._stzAt < 2500) return K._stz; K._stzAt = now; return K._stz = K.o.findIndex(o => o && o.k === 'b' && o.id === 'stocznia'); }
 function goryNaZiemi() { const now = performance.now(); if (K._gory && now - K._goryAt < 2500) return K._gory; const L = []; for (let i = 0; i < N * N; i++) { const o = K.o[i]; if (o && o.k === 'g' && odblokK(i % N + 1, ((i / N) | 0) + 1)) L.push([i % N, (i / N) | 0]); } K._gory = L; K._goryAt = now; return L; }
 function najblizszaGora(ja) { let b = null; for (const [ax, ay] of goryNaZiemi()) { const d = Math.hypot(ax + 1.5 - ja.x, ay + 1.5 - ja.y); if (!b || d < b.d) b = { ax, ay, x: ax + 1.5, y: ay + 1.5, d }; } return b; }
@@ -3719,8 +3740,8 @@ function wejdzMorze(typ) {
 function wyjdzMorze(m) { K.ms = null; K.fx.length = 0; const ja = K.pl.get(K.id); if (ja) { ja.x = ja.tx = m.x; ja.y = ja.ty = m.y; ja.z = ''; } K.cam.x = m.x; K.cam.y = m.y; K.follow = true; K.recznie = 0; K.kol.clear(); pasek(); }
 function morzeStan(m) {
   const ms = K.ms; if (!ms) return; const S = ms.S, now = performance.now(), ts = m.k === undefined ? now : czasSrv(m.k);
-  for (const [typ, x, y, kat, v, hp, zag, zal, siec, kotw, pokl] of m.s) { let s = S.statki.get(typ); if (!s) { s = { typ, o: budujStatek(typ), x: x / 10, y: y / 10, kat: kat / 100 }; S.sc.add(s.o.g); S.statki.set(typ, s); }
-    s.tx = x / 10; s.ty = y / 10; s.tk = kat / 100; s.v = v / 10; s.tOd = ts; s.hp = hp; s.zag = zag; s.zal = zal; s.siec = siec; s.kotw = kotw; s.pokl = pokl; s.st = 1; s.widz = now; }
+  for (const [typ, x, y, kat, v, hp, zag, zal, siec, kotw, pokl, lad] of m.s) { let s = S.statki.get(typ); if (!s) { s = { typ, o: budujStatek(typ), x: x / 10, y: y / 10, kat: kat / 100 }; S.sc.add(s.o.g); S.statki.set(typ, s); }
+    s.tx = x / 10; s.ty = y / 10; s.tk = kat / 100; s.v = v / 10; s.tOd = ts; s.lad = lad || [0, 0]; s.hp = hp; s.zag = zag; s.zal = zal; s.siec = siec; s.kotw = kotw; s.pokl = pokl; s.st = 1; s.widz = now; }
   const moj = S.statki.get(ms.moj); if (moj) { const k = STATKI[ms.moj].st.findIndex((n, j) => moj.zal[j] === K.id); ms.stan = k >= 0 ? STATKI[ms.moj].st[k] : 'pas'; }
   for (const [id, typ, x, y, hp, kat] of m.w) { let e = S.wrogowie.get(id); if (!e) { e = { id, typ, g: budujWroga(typ), x: x / 10, y: y / 10, kat: kat / 100, hpM: MORZE[typ].hp }; S.sc.add(e.g); S.wrogowie.set(id, e); } e.ve = e.tx !== undefined && Math.hypot(x / 10 - e.tx, y / 10 - e.ty) > 0.04 ? (MORZE[typ].v || 0) : 0; e.tx = x / 10; e.ty = y / 10; e.tk = kat / 100; e.tOd = ts; e.hp = hp; e.widz = now; }
   const wb = new Set(); for (const [id, x, y] of m.b || []) { wb.add(id); if (!S.beczki.has(id)) { const q = { id, g: budujBeczke(), x: x / 10, y: y / 10 }; S.sc.add(q.g); S.beczki.set(id, q); } }
@@ -3760,10 +3781,10 @@ addEventListener('keydown', e => { const ms = K.ms; if (!K.gotowe || !ms || e.ta
 // ---------- pasek i przyciski na morzu ----------
 (function () {
   const d = document.createElement('div'); d.id = 'mHud'; d.className = 'hid';
-  d.innerHTML = '<div id="mNazwa"></div><div id="mHp"><i></i><span></span></div><div id="mStan"></div><div id="mZagle" class="hid"><button class="btn w" data-z="-1">▼</button><b></b><button class="btn w" data-z="1">▲</button></div><button id="mOgnia" class="hid">💥</button><div id="mPrzyc"><button class="btn w" id="mMapa">🗺️ Mapa</button><button class="btn w hid" id="mSiec"></button><button class="btn g hid" id="mAkcja"></button></div>';
+  d.innerHTML = '<div id="mNazwa"></div><div id="mHp"><i></i><span></span></div><div id="mStan"></div><div id="mZagle" class="hid"><button class="btn w" data-z="-1">▼</button><b></b><button class="btn w" data-z="1">▲</button></div><button id="mOgnia" class="hid">💥</button><div id="mPrzyc"><button class="btn w" id="mMapa">🗺️ Mapa</button><button class="btn w" id="mLad">🧰</button><button class="btn w hid" id="mSiec"></button><button class="btn g hid" id="mAkcja"></button></div>';
   document.body.appendChild(d);
   for (const [id, tx] of [['bStocz', '🔨 Stocznia'], ['bMolo', '⛵ Przystań']]) { const b = document.createElement('button'); b.id = id; b.className = 'btn g pbtn hid'; b.textContent = tx; document.body.appendChild(b); }
-  $('bStocz').onclick = () => panelStocznia(); $('bMolo').onclick = () => panelPrzystan(); $('mMapa').onclick = () => panelMapaMorza(); $('mSiec').onclick = () => wyslij({ t: 'rejs', a: 'siec' });
+  $('bStocz').onclick = () => panelStocznia(); $('bMolo').onclick = () => panelPrzystan(); $('mMapa').onclick = () => panelMapaMorza(); $('mLad').onclick = () => panelLadownia(); $('mSiec').onclick = () => wyslij({ t: 'rejs', a: 'siec' });
   $('mOgnia').addEventListener('pointerdown', e => { e.preventDefault(); morzeOgnia(); });
   $('mZagle').querySelectorAll('button').forEach(b => b.onclick = () => { const ms = K.ms, moj = ms && ms.S.statki.get(ms.moj); if (moj) wyslij({ t: 'rejs', a: 'zagle', v: clamp(moj.zag + (+b.dataset.z), 0, 2) }); });
   // znaki i mapa w kopalni
@@ -3783,6 +3804,7 @@ function hudMorze() {
     el.querySelectorAll('button').forEach(b => b.onclick = () => { wyslij({ t: 'rejs', a: 'stan', st: b.dataset.st }); dzwiek('klik'); }); }
   const zg = $('mZagle'); zg.classList.toggle('hid', ms.stan !== 'zagle'); if (ms.stan === 'zagle') zg.querySelector('b').textContent = '⛵ Żagle: ' + ['zwinięte', 'pół', 'pełne'][moj.zag];
   const og = $('mOgnia'), strz = ms.stan === 'dzialo' || ms.stan === 'dzialo2' || typ === 'lodka'; og.classList.toggle('hid', !strz); if (strz) og.textContent = typ === 'lodka' ? '🏏' : '💥';
+  { const ld = moj.lad || [0, 0], tl = '🧰 ' + ld[0] + '/' + S.skrz + (ld[1] ? ' · schowki ' + ld[1] + '/' + S.sch : ''), b = $('mLad'); if (b.textContent !== tl) { b.textContent = tl; b.className = ld[0] ? 'btn' : 'btn w'; } }
   const si = $('mSiec'); si.classList.toggle('hid', !St.ul.sieci); if (St.ul.sieci) { const t = moj.siec < 0 ? '🕸️ Zarzuć sieci' : moj.siec > 0 ? '⏳ Sieci: ' + czas(moj.siec) : '🕸️ Wyciągnij sieci!'; if (si.textContent !== t) { si.textContent = t; si.className = 'btn ' + (moj.siec === 0 ? 'g' : 'w'); } }
   const ak = $('mAkcja'); let txt = '', fn = ''; if (dP < PORT_R) { txt = '⚓ Zacumuj – wróć na farmę'; fn = 'cumuj'; } else for (let i = 0; i < WYSPY.length; i++) { if (i > 0 && !(K.meta.mapy || []).includes(i)) continue; if (Math.hypot(moj.x - WYSPY[i].x, moj.y - WYSPY[i].y) < WYSPA_R + LAD_R) { txt = '🏝️ Zejdź na ląd: ' + WYSPY[i].n; fn = 'lad'; } }
   if (ak._t !== txt) { ak._t = txt; ak.textContent = txt; ak.className = 'btn g' + (txt ? '' : ' hid'); ak.onclick = fn ? () => wyslij({ t: 'rejs', a: fn }) : null; }
@@ -3821,13 +3843,24 @@ function panelDodatki(typ) {
   otworz('<h2>' + S.e + ' ' + S.n + ' – dodatki <button class="x">✕</button></h2>' + Object.entries(ULEP).map(([u, U]) => '<div class="ord"><span class="ic">' + U.e + '</span><div style="flex:1"><b>' + U.n + '</b><br><span class="small">' + U.opis + '</span><br>' + matHtml(U.mat) + (U.dia ? ' &nbsp;<span style="font-size:12px;font-weight:bold;color:' + (m.dia >= U.dia ? '#b9f09a' : '#ff9d8a') + '">💎 ' + m.dia + '/' + U.dia + '</span>' : '') + '</div>' + (St.ul[u] ? '<b>✅</b>' : m.stocz ? '<span class="small">trwa inna<br>budowa</span>' : '<button class="btn g" data-u="' + u + '">Buduj</button>') + '</div>').join('') + '<div class="row"><button class="btn w" id="dWr">← Stocznia</button></div>', 'dod');
   $('panel').querySelectorAll('[data-u]').forEach(b => b.onclick = () => { wyslij({ t: 'stocz', a: 'start', co: typ + ':' + b.dataset.u }); setTimeout(panelStocznia, 300); }); $('dWr').onclick = panelStocznia;
 }
+// ładownia statku: skrzynie ze skarbami i schowki – łup jest Wasz dopiero po zacumowaniu
+function panelLadownia() {
+  const ms = K.ms, m = K.meta; if (!ms || !m) return; const typ = ms.moj, S = STATKI[typ], L = ((m.statki || {})[typ] || {}).lad || { sk: [], sch: {} }, sch = Object.entries(L.sch);
+  const sl = (e, n, pus) => '<div class="sl' + (pus ? ' pus' : '') + '">' + (e || '') + (n > 1 ? '<b>' + n + '</b>' : '') + '</div>';
+  let h = '<h2>🧰 Ładownia – ' + S.n + ' <button class="x">✕</button></h2><div class="small">Wszystko, co zdobędziecie na morzu i na wyspach, leży tutaj. <b>Wasze będzie dopiero po zacumowaniu w porcie.</b> Jeśli statek zatonie, łup idzie na dno razem z nim.</div>';
+  h += '<div class="small" style="margin:10px 0 3px"><b>Skrzynie ze skarbami</b> ' + L.sk.length + '/' + S.skrz + (S.skrz === 1 ? ' – na łódkę wejdzie tylko jedna' : '') + '</div><div class="slots">' + L.sk.map(() => sl('🧰', 1)).join('') + Array.from({ length: Math.max(0, S.skrz - L.sk.length) }, () => sl('', 0, 1)).join('') + '</div>';
+  h += L.sk.map(s => '<div class="ord"><span class="ic">🧰</span><div><b>' + esc(s.n) + '</b><br><span class="small">zamknięta – otworzycie ją w porcie</span></div></div>').join('');
+  h += '<div class="small" style="margin:10px 0 3px"><b>Schowki</b> ' + sch.length + '/' + S.sch + ' – drobnica z beczek, sieci i walki; jeden rodzaj rzeczy zajmuje jeden schowek</div><div class="slots">' + sch.map(([k, n]) => sl(ladNazwa(k).e, n)).join('') + Array.from({ length: Math.max(0, S.sch - sch.length) }, () => sl('', 0, 1)).join('') + '</div>';
+  if (sch.length) h += '<div class="small" style="margin-top:6px">' + sch.map(([k, n]) => n + '× ' + ladNazwa(k).n).join(', ') + '</div>';
+  otworz(h, 'lad');
+}
 function panelPrzystan() {
   const m = K.meta; if (!m || !m.statki) return; const typy = Object.keys(STATKI).filter(t => m.statki[t]);
   let h = '<h2>⛵ Przystań <button class="x">✕</button></h2>';
   if (!typy.length) h += '<p>Przy molo nie ma jeszcze żadnej łodzi. Zbudujcie ją w <b>stoczni</b> – to budynek przy plaży. Łódka: 30 🪵 drewna i 3 🪢 liny (trzy liny dostaliście na start, kolejne robi się z lnu na krośnie w domu).</p>';
   for (const typ of typy) { const S = STATKI[typ], St = m.statki[typ], zal = (m.rej || {})[typ];
-    h += '<div class="ord"><span class="ic">' + S.e + '</span><div style="flex:1"><b>' + S.n + '</b> · kadłub ' + St.hp + '/' + statekHp(typ, St.ul) + '<br><span class="small">' + (S.zal > 1 ? 'min. 2 osoby: ster i żagle' + (S.st.length > 3 ? ', dwa działa' : ', jedno działo') : '1–2 osoby, wiosła') + ' · zasięg ' + (S.zas > 5000 ? 'cały ocean' : S.zas) + (zal && zal.length ? '<br>załoga: ' + esc(zal.map(id => (K.pl.get(id) || {}).n || '?').join(', ')) : '') + '</span></div>' + (St.hp <= 0 ? '<span class="small">rozbity –<br>napraw w stoczni</span>' : '<button class="btn g" data-ws="' + typ + '">Wsiądź</button>') + '</div>'; }
-  h += '<div class="row"><button class="btn w" id="pMap">🗺️ Mapa morska</button></div><div class="small">Wyspy poznajecie z map – pierwszą zna stocznia, kolejne mapy zostawiają bossowie kopalni. Macie mapy: ' + (1 + (m.mapy || []).filter(i => i > 0 && i < WYSPY.length).length) + '/' + WYSPY.length + ', zdobyte wyspy: ' + (m.wyspy || []).length + ', mapy skarbów: ' + (m.wsk || []).length + '.</div>';
+    h += '<div class="ord"><span class="ic">' + S.e + '</span><div style="flex:1"><b>' + S.n + '</b> · kadłub ' + St.hp + '/' + statekHp(typ, St.ul) + '<br><span class="small">' + (S.zal > 1 ? 'min. 2 osoby: ster i żagle' + (S.st.length > 3 ? ', dwa działa' : ', jedno działo') : '1–2 osoby, wiosła') + ' · zasięg ' + (S.zas > 5000 ? 'cały ocean' : S.zas) + ' · 🧰 ' + S.skrz + (S.skrz === 1 ? ' skrzynia' : S.skrz < 5 ? ' skrzynie' : ' skrzyń') + ', ' + S.sch + ' schowków' + (St.lad && (St.lad.sk.length || Object.keys(St.lad.sch).length) ? '<br><b>W ładowni czeka łup</b> – wsiądź i zacumuj, żeby go rozładować' : '') + (zal && zal.length ? '<br>załoga: ' + esc(zal.map(id => (K.pl.get(id) || {}).n || '?').join(', ')) : '') + '</span></div>' + (St.hp <= 0 ? '<span class="small">rozbity –<br>napraw w stoczni</span>' : '<button class="btn g" data-ws="' + typ + '">Wsiądź</button>') + '</div>'; }
+  h += '<div class="row"><button class="btn w" id="pMap">🗺️ Mapa morska</button></div><div class="small">Wyspy poznajecie z map – pierwszą zna stocznia, kolejne mapy zostawiają bossowie kopalni. Macie mapy: ' + (1 + (m.mapy || []).filter(i => i > 0 && i < WYSPY.length).length) + '/' + WYSPY.length + ', zdobyte wyspy: ' + (m.wyspy || []).length + ', mapy skarbów: ' + (m.wsk || []).length + '. <b>Ładownia:</b> skarby i wszystko, co wyłowicie, leży na statku – Wasze jest dopiero po zacumowaniu, a gdy statek zatonie, przepada. Łódka uniesie jedną skrzynię, statek trzy, galeon sześć.</div>';
   otworz(h, 'molo'); $('panel').querySelectorAll('[data-ws]').forEach(b => b.onclick = () => { zamknij(); wsiadz(b.dataset.ws); }); $('pMap').onclick = panelMapaMorza;
 }
 function wsiadz(typ) { const ja = K.pl.get(K.id); if (!ja || ja.x === undefined) return; if (Math.hypot(ja.x - 53.5, ja.y - 27.5) < 7.5) { wyslij({ t: 'rejs', a: 'wsiadz', s: typ }); return; } K.rejsPo = typ; wyslij({ t: 'mv', x: 53, y: DROGA_Y }); K.kol.clear(); K.follow = true; toast('⛵ Idę na molo'); }
